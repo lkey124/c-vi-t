@@ -296,16 +296,82 @@
 }
 
 @media (max-width: 1024px) {
+  .brand-strip {
+    justify-content: flex-start;
+    padding: 0 16px;
+  }
+  .brand-strip__home-track,
+  .brand-strip__products-track,
+  .brand-strip__detail-inner {
+    gap: 20px;
+    animation: brandStripMarquee 18s linear infinite;
+    width: max-content;
+    max-width: none;
+    padding: 0;
+  }
   .site-footer__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
   }
   .site-footer__brand-col {
     grid-column: 1 / -1;
+    padding-right: 0;
   }
 }
 
 @media (max-width: 640px) {
+  .brand-strip {
+    height: 48px;
+  }
+  .brand-strip__word,
+  .brand-strip__products-track,
+  .brand-strip__detail-inner {
+    font-size: 13px;
+    letter-spacing: 1.1px;
+  }
+  .site-footer {
+    padding-top: 40px;
+    padding-bottom: 28px;
+  }
   .site-footer__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+    padding-bottom: 32px;
+  }
+  .site-footer__brand-col {
+    grid-column: 1 / -1;
+  }
+  .site-footer__col:nth-child(4) {
+    grid-column: 1 / -1;
+  }
+  .site-footer__status-pill {
+    max-width: 100%;
+  }
+  .site-footer__status-text {
+    font-size: 10.5px;
+    letter-spacing: 0.3px;
+    white-space: normal;
+  }
+  .site-footer__subfooter {
+    padding-top: 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .site-footer__legal {
+    gap: 10px;
+    font-size: 11px;
+  }
+}
+
+@keyframes brandStripMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-28%);
+  }
+  100% {
+    transform: translateX(0);
   }
 }

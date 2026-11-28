@@ -688,24 +688,180 @@
   .prod-filter__search-box {
     width: 100%;
   }
+  .prod-filter__categories {
+    overflow-x: auto;
+    justify-content: flex-start;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .prod-filter__categories::-webkit-scrollbar {
+    display: none;
+  }
+  .prod-cat-btn {
+    flex: 0 0 auto;
+  }
   .prod-catalog__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 960px) {
+  .prod-custombox__card {
+    padding: 36px 28px;
+  }
   .prod-custombox__grid {
     grid-template-columns: 1fr;
+    min-height: auto;
+    gap: 28px;
   }
   .prod-custombox__left,
   .prod-custombox__right {
     grid-column: 1;
     padding-left: 0;
   }
+  .prod-custombox__top-spacer {
+    display: none;
+  }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
+  .prod-filter-wrap {
+    padding-top: 20px;
+  }
+  .prod-filter {
+    min-height: auto;
+    padding: 14px;
+    border-radius: var(--radius-20);
+    gap: 12px;
+  }
+  .prod-filter__top-row {
+    gap: 8px;
+  }
+  .prod-filter__search-box {
+    height: 46px;
+    padding: 0 14px;
+  }
+  .prod-filter__search-box input {
+    font-size: 13px;
+  }
+  .prod-filter__kbd {
+    display: none;
+  }
+  .prod-filter__pill-select,
+  .prod-filter__pill-select--sort {
+    flex: 1 1 calc(50% - 4px);
+    width: auto;
+    min-width: 0;
+    height: 42px;
+    padding: 0 10px;
+    gap: 6px;
+    font-size: 10px;
+  }
+  .prod-filter__pill-select span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .prod-cat-btn {
+    height: 48px;
+    padding: 0 14px;
+    border-radius: var(--radius-16);
+    font-size: 10.5px;
+  }
+
+  /* TỰ PHỐI HỘP 6 BÁNH */
+  .prod-custombox {
+    padding: 28px 0;
+  }
+  .prod-custombox__card {
+    padding: 24px 16px;
+    border-radius: var(--radius-20);
+  }
+  .prod-custombox__left {
+    margin-bottom: 12px;
+  }
+  .prod-custombox__photo-viewport {
+    height: 215px;
+  }
+  .prod-custombox__photo-img {
+    width: 100%;
+    left: 0;
+    object-fit: cover;
+  }
+  .prod-custombox__sticker-wrap {
+    right: 4px;
+    bottom: -14px;
+  }
+  .prod-custombox__sticker {
+    padding: 8px 12px;
+    border-radius: var(--radius-12);
+    gap: 6px;
+  }
+  .prod-custombox__sticker-heart {
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .prod-custombox__sticker-text {
+    font-size: 10.5px;
+  }
+  .prod-custombox__headline {
+    font-size: 34px;
+    line-height: 38px;
+  }
+  .prod-custombox__desc {
+    font-size: 14.5px;
+    line-height: 22px;
+    margin-bottom: 18px;
+  }
+  .prod-custombox__stats {
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .prod-custombox__stat {
+    padding: 12px;
+  }
+  .prod-custombox__cta {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* LƯỚI SẢN PHẨM */
+  .prod-catalog {
+    padding: 32px 0;
+    gap: 40px;
+  }
+  .prod-catalog__group {
+    gap: 22px;
+  }
+  .prod-catalog__heading {
+    font-size: 24px;
+    line-height: 28px;
+  }
   .prod-catalog__grid {
     grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .catalog-card {
+    padding: 14px;
+    gap: 16px;
+  }
+  .catalog-card__photo-box {
+    aspect-ratio: 16 / 11;
+    padding: 10px;
+  }
+  .catalog-card__photo-viewport img {
+    width: 100% !important;
+    left: 0 !important;
+    object-fit: cover;
+  }
+  .catalog-card__stepper button {
+    width: 28px;
+    height: 28px;
+  }
+  .catalog-card__add-btn {
+    padding: 12px 0;
+  }
+  .prod-cream {
+    padding-bottom: 40px;
   }
 }

@@ -280,3 +280,30 @@
   color: var(--eclero-crimson);
   flex-shrink: 0;
 }
+
+@media (max-width: 640px) {
+  .cart-drawer {
+    width: 100vw;
+    height: 100dvh;
+  }
+  .cart-drawer__header {
+    padding: 18px 16px;
+  }
+  .cart-drawer__body {
+    padding: 16px;
+  }
+  .cart-drawer__footer {
+    padding: 16px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+  .search-dialog {
+    margin: 16px auto auto;
+    width: calc(100vw - 24px);
+    border-radius: var(--radius-20);
+  }
+  .search-dialog__input-row {
+    padding: 13px 14px;
+  }
+  .search-dialog__results {
+    max-height: 65dvh;
+  }
+}

@@ -901,10 +901,16 @@
 }
 
 @media (max-width: 960px) {
+  .home-atelier__card,
+  .home-cream__card {
+    padding: 36px 28px;
+  }
   .home-atelier__grid,
   .home-cream__grid,
   .home-story__grid {
     grid-template-columns: 1fr;
+    min-height: auto;
+    gap: 28px;
   }
   .home-atelier__left,
   .home-atelier__right,
@@ -916,21 +922,270 @@
     padding-left: 0;
   }
   .home-atelier__right {
-    margin-top: 24px;
+    margin-top: 8px;
   }
   .home-newsletter__form {
     flex-direction: column;
     border-radius: var(--radius-20);
+    padding: 12px;
+    gap: 10px;
+  }
+  .home-newsletter__input-group {
+    width: 100%;
+    padding: 0 6px;
   }
   .home-newsletter__submit {
     width: 100%;
   }
 }
 
-@media (max-width: 600px) {
-  .home-bestsellers__grid,
-  .home-cream__macro-pair {
-    grid-template-columns: 1fr;
+@media (max-width: 640px) {
+  .home-atelier {
+    padding-top: 32px;
+    padding-bottom: 20px;
+  }
+  .home-atelier__card,
+  .home-cream__card,
+  .home-newsletter__card {
+    padding: 24px 16px;
+    border-radius: var(--radius-20);
+  }
+  .home-atelier__bg-heart,
+  .home-newsletter__bg-heart {
+    font-size: 44px;
+    line-height: 44px;
+    right: 16px;
+    top: 14px;
+  }
+  .home-atelier__left {
+    margin-bottom: 12px;
+  }
+  .home-atelier__photo-viewport {
+    height: 220px;
+  }
+  .home-atelier__photo-img {
+    width: 100%;
+    left: 0;
+    object-fit: cover;
+  }
+  .home-atelier__coffee-tag {
+    left: 10px;
+    top: 10px;
+    padding: 6px 8px;
+  }
+  .home-atelier__yellow-pill {
+    left: 10px;
+    bottom: 10px;
+    max-width: calc(100% - 20px);
+    padding: 5px 12px;
+    font-size: 9.5px;
+    line-height: 13.5px;
+    border-radius: var(--radius-12);
+    white-space: normal;
+  }
+  .home-atelier__sticker-wrap {
+    right: 4px;
+    bottom: -14px;
+  }
+  .home-atelier__sticker {
+    padding: 8px 12px;
+    border-radius: var(--radius-12);
+    gap: 6px;
+  }
+  .home-atelier__sticker-heart {
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .home-atelier__sticker-text {
+    font-size: 10.5px;
+  }
+  .home-atelier__eyebrow-pill {
+    max-width: 100%;
+  }
+  .home-atelier__eyebrow-pill span {
+    font-size: 10px;
+    letter-spacing: 0.6px;
+    white-space: normal;
+  }
+  .home-atelier__headline {
+    font-size: 34px;
+    line-height: 36px;
+  }
+  .home-atelier__desc {
+    font-size: 14.5px;
+    line-height: 23px;
+    margin-bottom: 18px;
+  }
+  .home-atelier__stats {
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .home-atelier__stat-box {
+    padding: 12px;
+  }
+  .home-atelier__stat-box strong {
+    font-size: 18px;
+    line-height: 24px;
+  }
+  .home-atelier__stat-box span {
+    font-size: 11px;
+  }
+  .home-atelier__cta,
+  .home-bestsellers__menu-btn,
+  .home-story__cta {
+    width: 100%;
+    justify-content: center;
+    padding: 14px 20px;
+  }
+
+  /* BÁNH BÁN CHẠY NHẤT */
+  .home-bestsellers {
+    padding-top: 24px;
+    padding-bottom: 32px;
+  }
+  .home-bestsellers__inner {
+    gap: 24px;
+  }
+  .home-bestsellers__header {
     flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .home-bestsellers__title {
+    font-size: 24px;
+    line-height: 28px;
+    white-space: normal;
+  }
+  .home-bestsellers__line {
+    display: none;
+  }
+  .home-bestsellers__grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .home-prod-card {
+    min-height: auto;
+    padding: 14px;
+  }
+  .home-prod-card__studio-box {
+    aspect-ratio: 16 / 11;
+    padding: 10px;
+  }
+  .home-prod-card__img-viewport img {
+    width: 100% !important;
+    left: 0 !important;
+    object-fit: cover;
+  }
+  .home-prod-card__name {
+    font-size: 16px;
+    line-height: 22px;
+    padding-top: 10px;
+  }
+  .home-prod-card__add-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  /* TẤT CẢ VÌ LỚP KEM */
+  .home-cream {
+    padding: 24px 0 36px;
+  }
+  .home-cream__sparks {
+    right: 16px;
+    top: 16px;
+    width: 32px;
+    height: 32px;
+  }
+  .home-cream__sparks img {
+    width: 32px;
+    height: 32px;
+  }
+  .home-cream__eyebrow-pill {
+    max-width: calc(100% - 40px);
+  }
+  .home-cream__eyebrow-pill span {
+    font-size: 10px;
+    white-space: normal;
+  }
+  .home-cream__headline {
+    font-size: 44px;
+    line-height: 48px;
+  }
+  .home-cream__desc {
+    font-size: 14.5px;
+    line-height: 23px;
+    margin-bottom: 18px;
+  }
+  .home-cream__bullets li {
+    font-size: 11px;
+    line-height: 16px;
+    align-items: flex-start;
+  }
+  .home-cream__bullet-dot {
+    margin-top: 5px;
+  }
+  .home-cream__macro-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .home-cream__macro-viewport {
+    height: 185px;
+  }
+  .home-cream__macro-caption {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    padding: 4px 8px;
+    font-size: 9.5px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* HƠN CẢ MỘT MÓN TRÁNG MIỆNG */
+  .home-story {
+    padding: 36px 0;
+  }
+  .home-story__headline {
+    font-size: 38px;
+    line-height: 40px;
+  }
+  .home-story__desc {
+    font-size: 15px;
+    line-height: 23px;
+  }
+  .home-story__photo-viewport {
+    height: 235px;
+  }
+  .home-story__photo-img {
+    width: 100%;
+    left: 0;
+    object-fit: cover;
+  }
+
+  /* BẢN TIN MẺ BÁNH MỚI */
+  .home-newsletter {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+  .home-newsletter__headline {
+    font-size: 27px;
+    line-height: 31px;
+  }
+  .home-newsletter__desc {
+    font-size: 14px;
+    line-height: 21px;
+    margin-bottom: 20px;
+  }
+  .home-newsletter__input-group input {
+    font-size: 13px;
+    padding: 8px 6px;
+  }
+  .home-newsletter__privacy {
+    font-size: 10.5px;
+    line-height: 15px;
+    align-items: flex-start;
   }
 }

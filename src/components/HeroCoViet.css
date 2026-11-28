@@ -146,14 +146,43 @@
 @media (max-width: 860px) {
   .hero-coviet__canvas {
     grid-template-columns: 1fr;
+    min-height: auto;
+    padding: 28px var(--container-padding-x) 36px;
+    gap: 12px;
+  }
+  .hero-coviet__eyebrow {
+    font-size: 12px;
+    line-height: 18px;
+  }
+  .hero-coviet__headline {
+    font-size: clamp(42px, 12vw, 54px);
+    line-height: 1.06;
+    letter-spacing: -1.6px;
+    margin-top: 2px;
   }
   .hero-coviet__artwork {
     grid-column: 1;
-    grid-row: auto;
-    height: 320px;
+    grid-row: 3;
+    height: 250px;
+    max-width: 310px;
+    margin: 4px auto;
   }
-  .hero-coviet__headline {
-    font-size: 48px;
-    line-height: 54px;
+  .hero-coviet__subheadline {
+    font-size: 19px;
+    line-height: 26px;
+  }
+  .hero-coviet__body {
+    font-size: 15px;
+    line-height: 23px;
+  }
+  .hero-coviet__cta {
+    width: 100%;
+    min-height: 46px;
+    margin-top: 6px;
+    font-size: 15px;
+  }
+  .hero-coviet__caption {
+    font-size: 13px;
+    text-align: center;
   }
 }

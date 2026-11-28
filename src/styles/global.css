@@ -12,6 +12,7 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
 body {
@@ -19,6 +20,8 @@ body {
   color: var(--eclero-espresso);
   font-family: var(--font-sans);
   overflow-x: hidden;
+  max-width: 100vw;
+  -webkit-tap-highlight-color: transparent;
 }
 
 a {
@@ -144,8 +147,38 @@ ol {
   }
 }
 
+@media (max-width: 768px) {
+  /* Nối liền các dòng văn bản chia sẵn cho Desktop để tự động xuống dòng mượt trên điện thoại */
+  .home-atelier__desc p,
+  .home-cream__desc p,
+  .home-story__desc p,
+  .home-newsletter__desc p,
+  .prod-custombox__desc p,
+  .site-footer__mission p {
+    display: inline;
+  }
+
+  .home-atelier__desc p + p::before,
+  .home-cream__desc p + p::before,
+  .home-story__desc p + p::before,
+  .home-newsletter__desc p + p::before,
+  .prod-custombox__desc p + p::before,
+  .site-footer__mission p + p::before {
+    content: ' ';
+  }
+}
+
 @media (max-width: 640px) {
   :root {
     --container-padding-x: 16px;
+  }
+
+  .toast-banner {
+    left: 12px;
+    right: 12px;
+    bottom: 16px;
+    padding: 12px 14px;
+    font-size: 12px;
+    border-radius: var(--radius-12);
   }
 }
