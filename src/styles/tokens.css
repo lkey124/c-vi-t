@@ -1,0 +1,90 @@
+/* ==========================================================================
+   HỆ THỐNG DESIGN TOKENS — TRÍCH XUẤT CHÍNH XÁC TỪ FIGMA CỔ VIỆT × ECLERO
+   ========================================================================== */
+
+@font-face {
+  font-family: 'UTM Swiss 721 Black Condensed';
+  src: local('UTM Swiss 721 Black Condensed'),
+       url('/fonts/UTM-Swiss-721-Black-Condensed.ttf') format('truetype');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'UTM Swiss Condensed';
+  src: local('UTM Swiss Condensed'),
+       url('/fonts/UTM-Swiss-Condensed.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'UTM Swiss Condensed';
+  src: local('UTM Swiss CondensedBold'),
+       url('/fonts/UTM-Swiss-CondensedBold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Bảng màu Cổ Việt — Hero Đoàn Viên */
+  --brand-red-lacquer: #991d20;
+  --surface-soft: #f6f3ed;
+  --text-secondary-warm: #5c5347;
+  --neutral-black: #000000;
+  --neutral-white: #ffffff;
+
+  /* Bảng màu ECLERO — Atelier Pâtisserie */
+  --eclero-crimson: #c81d25;
+  --eclero-crimson-dark: #b51f1f;
+  --eclero-espresso: #161210;
+  --eclero-espresso-card: #241d1a;
+  --eclero-espresso-pill: #2c2621;
+  --eclero-gold: #f5c438;
+  --eclero-cream-bg: #f4f0ea;
+  --eclero-brown-muted: #6e5648;
+  --eclero-border-warm: #e1d8ce;
+  --eclero-border-stone: #ddd5cc;
+  --eclero-footer-text: #cbc3ba;
+  --eclero-footer-divider: #3e342b;
+  --eclero-emerald: #34d399;
+
+  /* Hệ thống Typography */
+  --font-editorial: 'Be Vietnam Pro', sans-serif;
+  --font-display: 'Syne', 'Be Vietnam Pro', sans-serif;
+  --font-condensed-black: 'UTM Swiss 721 Black Condensed', 'Be Vietnam Pro', sans-serif;
+  --font-condensed: 'UTM Swiss Condensed', 'Plus Jakarta Sans', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Be Vietnam Pro', sans-serif;
+  --font-script: 'Caveat', cursive;
+  --font-quote: 'Noto Sans', 'Be Vietnam Pro', sans-serif;
+
+  /* Kích thước khung chuẩn thiết kế */
+  --canvas-max-width: 1440px;
+  --container-width: 1040px;
+  --container-padding-x: 200px;
+
+  /* Bo góc (Border Radius) */
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-20: 20px;
+  --radius-24: 24px;
+  --radius-25: 25px;
+  --radius-55: 55px;
+  --radius-hero-btn: 68.201px;
+  --radius-pill: 9999px;
+
+  /* Đổ bóng (Box Shadows) chuẩn Figma */
+  --shadow-xs: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
+  --shadow-btn: 0px 4px 6px -1px rgba(0, 0, 0, 0.1), 0px 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-cta-lg: 0px 10px 15px -3px rgba(0, 0, 0, 0.1), 0px 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --shadow-frame-xl: 0px 20px 25px -5px rgba(0, 0, 0, 0.1), 0px 8px 10px -6px rgba(0, 0, 0, 0.1);
+  --shadow-section-2xl: 0px 25px 50px -12px rgba(0, 0, 0, 0.25);
+  --shadow-inset-stepper: inset 0px 2px 4px 0px rgba(0, 0, 0, 0.05);
+
+  /* Hiệu ứng chuyển động mượt mà */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
