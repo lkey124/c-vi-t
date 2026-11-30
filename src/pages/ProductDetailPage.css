@@ -1,60 +1,55 @@
 /* ==========================================================================
-   TRANG CHI TIẾT SẢN PHẨM (NODE 1001:1242) — PIXEL-PERFECT THEO THIẾT KẾ FIGMA
+   TRANG CHI TIẾT SẢN PHẨM (NODE 1194:4230) — PIXEL-PERFECT THEO FIGMA V2
    ========================================================================== */
 
-.detail-breadcrumb {
-  background-color: var(--eclero-cream-bg);
-  height: 70px;
+.detail-hero-wrap {
+  background-color: var(--surface-cream);
   padding-top: 24px;
+  padding-bottom: 36px;
 }
 
-.detail-breadcrumb__inner {
-  height: 24px;
+.detail-breadcrumb {
   display: flex;
   align-items: center;
   gap: 15px;
+  flex-wrap: wrap;
+  min-height: 24px;
+  margin-bottom: 24px;
   font-family: var(--font-sans);
   font-size: 12px;
   line-height: 18px;
   color: var(--eclero-brown-muted);
 }
 
-.detail-breadcrumb__inner a:hover {
-  color: var(--eclero-espresso);
+.detail-breadcrumb a:hover {
+  color: var(--brand-red);
 }
 
-.detail-breadcrumb__inner strong {
+.detail-breadcrumb strong {
   font-weight: 700;
-  color: var(--eclero-espresso);
+  color: var(--text-primary-dark);
 }
 
-/* HERO ĐẶT BÁNH */
-.detail-hero {
-  background-color: var(--eclero-cream-bg);
-  padding-top: 8px;
-  padding-bottom: 24px;
-}
-
-.detail-hero__grid {
-  display: flex;
-  align-items: flex-start;
+.detail-hero-grid {
+  display: grid;
+  grid-template-columns: 500px minmax(0, 1fr);
   gap: 48px;
+  align-items: start;
 }
 
 .detail-gallery {
-  width: 500px;
-  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   gap: 15px;
 }
 
 .detail-gallery__main {
-  width: 500px;
+  width: 100%;
   height: 446px;
   border-radius: var(--radius-25);
-  position: relative;
   overflow: hidden;
+  position: relative;
+  background-color: var(--eclero-cream-bg);
 }
 
 .detail-gallery__main-img {
@@ -65,44 +60,26 @@
   transition: transform 0.35s var(--ease-smooth);
 }
 
-.detail-gallery__main-img--zoomed {
-  transform: scale(1.45) translate(-4%, -6%);
+.detail-gallery__main-img--zoom {
+  transform: scale(1.45);
 }
 
 .detail-gallery__badge {
   position: absolute;
   left: 20px;
   top: 20px;
-  width: 176px;
   height: 30px;
+  padding: 0 18px;
   border-radius: var(--radius-55);
-  background-color: var(--eclero-espresso);
+  background-color: var(--text-primary-dark);
   color: #ffffff;
   font-family: var(--font-sans);
   font-weight: 700;
   font-size: 12px;
   line-height: 18px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-}
-
-.detail-gallery__wishlist {
-  position: absolute;
-  right: 20px;
-  top: 20px;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-55);
-  background-color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: var(--shadow-xs);
-}
-
-.detail-gallery__wishlist--active {
-  background-color: #ffe4e6;
 }
 
 .detail-gallery__counter {
@@ -113,23 +90,22 @@
   height: 28px;
   border-radius: var(--radius-55);
   background-color: #ffffff;
-  color: var(--eclero-espresso);
+  color: var(--text-primary-dark);
   font-family: var(--font-sans);
   font-weight: 700;
   font-size: 12px;
-  line-height: 18px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
 .detail-gallery__thumbs {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 15px;
 }
 
-.detail-gallery__thumb {
-  width: 156.667px;
+.detail-thumb {
   height: 104px;
   border-radius: var(--radius-20);
   overflow: hidden;
@@ -137,177 +113,75 @@
   border: 2px solid transparent;
 }
 
-.detail-gallery__thumb--active {
-  border-color: var(--eclero-crimson);
+.detail-thumb.is-active {
+  border-color: var(--brand-red);
 }
 
-.detail-gallery__thumb-img-wrap {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-}
-
-.detail-gallery__thumb-img-wrap img {
+.detail-thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-.detail-gallery__thumb-zoomed {
-  transform: scale(1.6) translate(-8%, -10%);
+.detail-thumb__zoom {
+  transform: scale(1.55);
 }
 
-.detail-gallery__thumb-label {
+.detail-thumb__label {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
   height: 25px;
   background-color: rgba(255, 255, 255, 0.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   font-family: var(--font-sans);
   font-weight: 700;
   font-size: 10px;
-  line-height: 15px;
-  color: var(--eclero-espresso);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  color: var(--text-primary-dark);
 }
 
-.detail-gallery__quote {
-  width: 500px;
-  font-family: var(--font-quote);
-  font-weight: 700;
-  font-size: 24px;
-  line-height: 36px;
-  color: var(--eclero-crimson);
-  text-align: center;
-}
-
-/* CỘT PHẢI ĐẶT HÀNG */
+/* Cột đặt bánh bên phải */
 .detail-order {
-  width: 492px;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 15px;
-}
-
-.detail-order__status-row {
-  display: flex;
-  gap: 10px;
-}
-
-.detail-order__origin-pill {
-  width: 142px;
-  height: 28px;
-  border-radius: var(--radius-55);
-  background-color: var(--eclero-espresso);
-  color: #ffffff;
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 12px;
-  line-height: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.detail-order__stock-pill {
-  min-width: 118px;
-  padding: 0 14px;
-  height: 28px;
-  border-radius: var(--radius-55);
-  background-color: #ffffff;
-  color: var(--eclero-brown-muted);
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 12px;
-  line-height: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  gap: 18px;
 }
 
 .detail-order__title {
   display: flex;
   flex-direction: column;
-  font-family: var(--font-display);
+  font-family: var(--font-editorial);
   font-weight: 800;
-  font-size: 48px;
-  line-height: 48px;
+  font-size: 52px;
+  line-height: 62px;
   letter-spacing: -0.96px;
-  text-transform: uppercase;
-  color: var(--eclero-espresso);
+  color: var(--text-primary-dark);
 }
 
 .detail-order__desc {
   font-family: var(--font-sans);
   font-weight: 400;
-  font-size: 15px;
-  line-height: 23px;
+  font-size: 16px;
+  line-height: 25px;
   color: var(--eclero-brown-muted);
-}
-
-.detail-order__flavor-pills {
-  display: flex;
-  gap: 10px;
-}
-
-.detail-order__flavor-pill {
-  min-width: 126px;
-  padding: 0 14px;
-  height: 28px;
-  border-radius: var(--radius-55);
-  background-color: #ffffff;
-  color: var(--eclero-brown-muted);
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 10px;
-  line-height: 15px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  white-space: nowrap;
-}
-
-.detail-order__flavor-pill--wide {
-  min-width: 180px;
-}
-
-.detail-order__sweet-dots {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-}
-
-.detail-order__sweet-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 9999px;
-  background-color: var(--eclero-brown-muted);
-}
-
-.detail-order__sweet-dot--empty {
-  background-color: transparent;
-  border: 1.25px solid var(--eclero-brown-muted);
 }
 
 .detail-order__price-row {
-  height: 48px;
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 10px;
 }
 
 .detail-order__price {
-  font-family: var(--font-display);
+  font-family: var(--font-editorial);
   font-weight: 800;
-  font-size: 32px;
-  line-height: 48px;
-  color: var(--eclero-crimson);
+  font-size: 34px;
+  line-height: 44px;
+  color: var(--brand-red);
 }
 
 .detail-order__unit {
@@ -317,110 +191,73 @@
   color: var(--eclero-brown-muted);
 }
 
-.detail-order__divider {
-  width: 100%;
-  height: 1px;
-  background-color: var(--eclero-border-stone);
-}
-
-.detail-order__packs {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.detail-order__packs-label {
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 11px;
-  line-height: 17px;
-  color: var(--eclero-espresso);
-}
-
-.detail-order__packs-row {
-  display: flex;
-  gap: 10px;
-}
-
-.detail-order__pack-btn {
-  width: 110px;
-  height: 44px;
-  border-radius: var(--radius-55);
-  background-color: #ffffff;
-  border: 1px solid var(--eclero-border-stone);
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 12px;
-  line-height: 18px;
-  color: var(--eclero-espresso);
-}
-
-.detail-order__pack-btn--active {
-  background-color: var(--eclero-espresso);
-  border-color: var(--eclero-espresso);
-  color: #ffffff;
-}
-
-.detail-order__action-row {
-  width: 100%;
+.detail-order__actions {
   display: flex;
   gap: 15px;
+  height: 56px;
 }
 
-.detail-order__qty-box {
+.detail-order__qty-pill {
   width: 132px;
   height: 56px;
-  border-radius: var(--radius-55);
   background-color: #ffffff;
+  border-radius: var(--radius-55);
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 20px;
+  flex-shrink: 0;
 }
 
-.detail-order__qty-box button {
+.detail-order__qty-pill button {
+  width: 28px;
+  height: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.detail-order__qty-box span {
+.detail-order__qty-pill span {
   font-family: var(--font-sans);
   font-weight: 700;
   font-size: 14px;
-  line-height: 21px;
-  color: var(--eclero-espresso);
+  color: var(--text-primary-dark);
+  min-width: 16px;
+  text-align: center;
 }
 
 .detail-order__add-btn {
   flex: 1;
   height: 56px;
   border-radius: var(--radius-55);
-  background-color: var(--eclero-crimson);
-  color: #ffffff;
+  background-color: var(--brand-red);
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 12px;
-  line-height: 18px;
+  font-size: 14px;
+  color: #ffffff;
 }
 
 .detail-order__buy-now {
   width: 100%;
   height: 48px;
   border-radius: var(--radius-55);
-  background-color: var(--eclero-cream-bg);
-  border: 1px solid var(--eclero-espresso);
+  background-color: var(--surface-cream);
+  border: 1px solid var(--text-primary-dark);
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 12px;
-  line-height: 18px;
-  color: var(--eclero-espresso);
-  white-space: pre;
+  font-size: 14px;
+  color: var(--text-primary-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.detail-order__buy-now:hover {
+  background-color: #ffffff;
 }
 
 .detail-order__delivery-note {
@@ -433,134 +270,131 @@
   font-family: var(--font-sans);
   font-weight: 700;
   font-size: 13px;
-  line-height: 20px;
-  color: var(--eclero-espresso);
+  color: var(--text-primary-dark);
 }
 
-.detail-order__delivery-note p {
+.detail-order__delivery-note span {
   font-family: var(--font-sans);
   font-size: 12px;
-  line-height: 18px;
   color: var(--eclero-brown-muted);
 }
 
-/* CAM KẾT TỪ BẾP */
+/* Ba cam kết từ bếp bánh */
 .detail-commitments {
   background-color: #ffffff;
-  padding: 28px 0;
+  padding-top: 40px;
 }
 
 .detail-commitments__bar {
-  width: 100%;
-  min-height: 64px;
-  background-color: var(--eclero-cream-bg);
+  background-color: var(--surface-sand);
   border-radius: var(--radius-20);
+  min-height: 64px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: center;
 }
 
 .detail-commitments__item {
-  height: 64px;
+  padding: 12px 20px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 15px;
 }
 
-.detail-commitments__item strong {
+.detail-commitments__num {
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 26px;
   line-height: 39px;
-  color: var(--eclero-crimson);
+  color: var(--brand-red);
 }
 
-.detail-commitments__item h4 {
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 11px;
-  line-height: 17px;
-  color: var(--eclero-espresso);
-}
-
-.detail-commitments__item p {
+.detail-commitments__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   font-family: var(--font-sans);
   font-size: 12px;
   line-height: 18px;
+}
+
+.detail-commitments__text strong {
+  font-weight: 700;
+  color: var(--text-primary-dark);
+}
+
+.detail-commitments__text span {
   color: var(--eclero-brown-muted);
 }
 
-/* CÂU CHUYỆN & THÔNG TIN */
-.detail-specs {
+/* Thông tin chiếc bánh */
+.detail-story {
   background-color: #ffffff;
-  padding: 48px 0 32px;
+  padding-top: 48px;
+  padding-bottom: 24px;
 }
 
-.detail-specs__grid {
-  display: flex;
-  align-items: flex-start;
+.detail-story__grid {
+  display: grid;
+  grid-template-columns: 420px minmax(0, 1fr);
   gap: 60px;
+  align-items: start;
 }
 
-.detail-specs__left {
-  width: 420px;
-  flex-shrink: 0;
+.detail-story__left {
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
-.detail-specs__eyebrow {
+.detail-story__eyebrow {
   font-family: var(--font-sans);
   font-weight: 700;
   font-size: 11px;
   line-height: 17px;
-  color: var(--eclero-crimson);
+  color: var(--brand-red);
 }
 
-.detail-specs__headline {
+.detail-story__headline {
   display: flex;
   flex-direction: column;
-  font-family: var(--font-display);
+  font-family: var(--font-editorial);
   font-weight: 800;
   font-size: 36px;
-  line-height: 40px;
-  color: var(--eclero-espresso);
+  line-height: 44px;
+  color: var(--text-primary-dark);
 }
 
-.detail-specs__body {
-  max-width: 400px;
+.detail-story__copy {
   font-family: var(--font-sans);
-  font-size: 14px;
-  line-height: 21px;
+  font-size: 15px;
+  line-height: 24px;
   color: var(--eclero-brown-muted);
 }
 
-.detail-specs__script {
+.detail-story__script {
   font-family: var(--font-script);
   font-weight: 700;
   font-size: 25px;
   line-height: 38px;
-  color: var(--eclero-crimson);
+  color: var(--brand-red);
 }
 
-.detail-specs__right {
-  flex: 1;
+.detail-story__right {
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
-.detail-specs__block {
+.detail-spec-item {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--eclero-border-stone);
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--eclero-border-stone);
 }
 
-.detail-specs__block-title {
+.detail-spec-item__head {
   display: flex;
   align-items: center;
   gap: 15px;
@@ -570,43 +404,38 @@
   line-height: 18px;
 }
 
-.detail-specs__block-title span {
-  color: var(--eclero-crimson);
+.detail-spec-item__num {
+  color: var(--brand-red);
 }
 
-.detail-specs__block-title h3 {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--eclero-espresso);
+.detail-spec-item__head strong {
+  color: var(--text-primary-dark);
 }
 
-.detail-specs__block p {
+.detail-spec-item p {
   font-family: var(--font-sans);
-  font-size: 13px;
-  line-height: 20px;
+  font-size: 14px;
+  line-height: 23px;
   color: var(--eclero-brown-muted);
 }
 
-/* BANNER NGUYÊN LIỆU */
+/* Câu chuyện nguyên liệu */
 .detail-ingredient {
   background-color: #ffffff;
-  padding: 16px 0 48px;
+  padding: 24px 0;
 }
 
 .detail-ingredient__card {
-  width: 100%;
-  min-height: 356px;
-  background-color: var(--eclero-crimson);
+  background-color: var(--brand-red);
   border-radius: var(--radius-25);
-  padding: 36px 40px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  padding: 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 448px;
   gap: 40px;
+  align-items: center;
 }
 
 .detail-ingredient__left {
-  max-width: 462px;
   display: flex;
   flex-direction: column;
   gap: 15px;
@@ -615,464 +444,231 @@
 .detail-ingredient__eyebrow {
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 10px;
-  line-height: 15px;
+  font-size: 11px;
+  line-height: 17px;
   color: var(--eclero-gold);
 }
 
 .detail-ingredient__headline {
   display: flex;
   flex-direction: column;
-  font-family: var(--font-display);
+  font-family: var(--font-editorial);
   font-weight: 800;
-  font-size: 32px;
-  line-height: 36px;
+  font-size: 36px;
+  line-height: 44px;
   color: #ffffff;
 }
 
-.detail-ingredient__body {
+.detail-ingredient__desc {
   max-width: 420px;
   font-family: var(--font-sans);
-  font-size: 14px;
-  line-height: 21px;
+  font-size: 15px;
+  line-height: 24px;
   color: #ffffff;
 }
 
 .detail-ingredient__stats {
-  display: flex;
-  gap: 48px;
   padding-top: 4px;
+  display: flex;
+  gap: 20px;
 }
 
-.detail-ingredient__stats div {
+.detail-ingredient__stats > div {
+  width: 180px;
   display: flex;
   flex-direction: column;
 }
 
 .detail-ingredient__stats strong {
-  font-family: var(--font-display);
+  font-family: var(--font-editorial);
   font-weight: 800;
-  font-size: 21px;
-  line-height: 32px;
+  font-size: 22px;
+  line-height: 30px;
   color: var(--eclero-gold);
 }
 
 .detail-ingredient__stats span {
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 9px;
-  line-height: 14px;
+  font-size: 11px;
+  line-height: 17px;
   color: #ffffff;
 }
 
-.detail-ingredient__photo-wrap {
-  width: 448px;
-  height: 284px;
+.detail-ingredient__photo {
+  height: 304px;
   border-radius: var(--radius-20);
   overflow: hidden;
   position: relative;
-  flex-shrink: 0;
 }
 
-.detail-ingredient__photo-wrap img {
+.detail-ingredient__photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-.detail-ingredient__photo-pill {
+.detail-ingredient__caption {
   position: absolute;
   left: 24px;
   right: 24px;
   bottom: 24px;
   height: 28px;
   border-radius: var(--radius-55);
-  background-color: var(--eclero-espresso);
+  background-color: var(--text-primary-dark);
   color: #ffffff;
   font-family: var(--font-sans);
   font-weight: 700;
   font-size: 10px;
-  line-height: 15px;
   display: flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
 }
 
-/* CÓ THỂ BẠN CŨNG THÍCH */
-.detail-related {
+/* Có thể bạn cũng thích */
+.detail-recommend {
   background-color: #ffffff;
-  padding: 24px 0 80px;
+  padding-top: 32px;
+  padding-bottom: 64px;
 }
 
-.detail-related__inner {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-}
-
-.detail-related__header {
+.detail-recommend__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
 }
 
-.detail-related__eyebrow {
+.detail-recommend__eyebrow {
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 10px;
-  line-height: 15px;
-  color: var(--eclero-crimson);
-  display: block;
-  margin-bottom: 10px;
+  font-size: 11px;
+  line-height: 17px;
+  color: var(--brand-red);
+  margin-bottom: 8px;
 }
 
-.detail-related__title {
-  font-family: var(--font-display);
+.detail-recommend__title {
+  font-family: var(--font-editorial);
   font-weight: 800;
-  font-size: 32px;
-  line-height: 38px;
-  color: var(--eclero-espresso);
+  font-size: 36px;
+  line-height: 44px;
+  color: var(--text-primary-dark);
 }
 
-.detail-related__viewall {
+.detail-recommend__menu-link {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 11px;
-  line-height: 17px;
-  color: var(--eclero-espresso);
+  font-size: 12px;
+  color: var(--text-primary-dark);
+  white-space: nowrap;
 }
 
-.detail-related__grid {
+.detail-recommend__menu-link:hover {
+  color: var(--brand-red);
+}
+
+.detail-recommend__grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
 }
 
-.detail-rec-card {
-  height: 444px;
-  background-color: #ffffff;
-  border: 1px solid var(--eclero-border-stone);
-  border-radius: var(--radius-20);
-  padding: 7px;
-  display: flex;
-  flex-direction: column;
-}
-
-.detail-rec-card__img-wrap {
+.detail-recommend__grid .catalog-card {
   width: 100%;
-  height: 200px;
-  border-radius: var(--radius-20);
-  overflow: hidden;
-  flex-shrink: 0;
 }
 
-.detail-rec-card__img-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.detail-rec-card__body {
-  flex: 1;
-  padding: 16px 8px 8px;
-  display: flex;
-  flex-direction: column;
-}
-
-.detail-rec-card__eyebrow {
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 9px;
-  line-height: 14px;
-  color: var(--eclero-brown-muted);
-  margin-bottom: 10px;
-}
-
-.detail-rec-card__name {
-  display: flex;
-  flex-direction: column;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 17px;
-  line-height: 21px;
-  color: var(--eclero-espresso);
-  margin-bottom: 16px;
-}
-
-.detail-rec-card__desc {
-  font-family: var(--font-sans);
-  font-size: 11px;
-  line-height: 17px;
-  color: var(--eclero-brown-muted);
-  margin-bottom: auto;
-}
-
-.detail-rec-card__price-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 6px;
-}
-
-.detail-rec-card__price-row strong {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 21px;
-  line-height: 32px;
-  color: var(--eclero-crimson);
-}
-
-.detail-rec-card__price-row span {
-  font-family: var(--font-sans);
-  font-size: 10px;
-  color: var(--eclero-brown-muted);
-}
-
-.detail-rec-card__btn {
-  width: 100%;
-  height: 34px;
-  border-radius: var(--radius-55);
-  background-color: var(--eclero-crimson);
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 10px;
-  line-height: 15px;
-}
-
-@media (max-width: 1120px) {
-  .detail-hero__grid,
-  .detail-specs__grid,
+@media (max-width: 1180px) {
+  .detail-hero-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
   .detail-ingredient__card {
-    flex-direction: column;
+    grid-template-columns: 1fr;
   }
-  .detail-gallery,
-  .detail-gallery__main,
-  .detail-gallery__quote,
-  .detail-order,
-  .detail-specs__left,
-  .detail-ingredient__left,
-  .detail-ingredient__photo-wrap {
-    width: 100%;
-    max-width: 100%;
-  }
-  .detail-gallery__thumbs {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    width: 100%;
-  }
-  .detail-gallery__thumb {
-    width: 100%;
-  }
-  .detail-related__grid {
+  .detail-recommend__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 680px) {
-  .detail-breadcrumb {
-    height: auto;
-    padding: 12px 0;
+@media (max-width: 860px) {
+  .detail-hero-grid,
+  .detail-story__grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
   }
-  .detail-breadcrumb__inner {
-    height: auto;
-    gap: 8px;
-    font-size: 11px;
-    overflow-x: auto;
-    white-space: nowrap;
-    scrollbar-width: none;
+  .detail-commitments__bar {
+    grid-template-columns: 1fr;
+    padding: 8px 0;
   }
-  .detail-breadcrumb__inner::-webkit-scrollbar {
-    display: none;
+  .detail-commitments__item {
+    justify-content: flex-start;
   }
-  .detail-hero {
-    padding-top: 4px;
-    padding-bottom: 20px;
-  }
-  .detail-hero__grid {
-    gap: 24px;
-  }
-  .detail-gallery {
-    gap: 12px;
-  }
+}
+
+@media (max-width: 640px) {
   .detail-gallery__main {
-    height: auto;
-    aspect-ratio: 500 / 446;
-    border-radius: var(--radius-20);
-  }
-  .detail-gallery__badge {
-    left: 12px;
-    top: 12px;
-    width: auto;
-    padding: 0 14px;
-    height: 28px;
-    font-size: 10.5px;
-  }
-  .detail-gallery__wishlist {
-    right: 12px;
-    top: 12px;
-  }
-  .detail-gallery__counter {
-    right: 12px;
-    bottom: 12px;
+    height: 300px;
   }
   .detail-gallery__thumbs {
     gap: 8px;
   }
-  .detail-gallery__thumb {
-    height: 86px;
-    border-radius: 14px;
+  .detail-thumb {
+    height: 82px;
+    border-radius: var(--radius-12);
   }
-  .detail-gallery__thumb-label {
-    height: 22px;
+  .detail-thumb__label {
     font-size: 9px;
-  }
-  .detail-gallery__quote {
-    font-size: 17px;
-    line-height: 25px;
-  }
-
-  /* THÔNG TIN ĐẶT BÁNH */
-  .detail-order {
-    gap: 12px;
-  }
-  .detail-order__status-row,
-  .detail-order__flavor-pills {
-    flex-wrap: wrap;
-    gap: 8px;
+    height: 22px;
   }
   .detail-order__title {
-    font-size: 34px;
-    line-height: 36px;
+    font-size: 36px;
+    line-height: 44px;
   }
-  .detail-order__desc {
-    font-size: 14px;
-    line-height: 22px;
-  }
-  .detail-order__price {
-    font-size: 28px;
-    line-height: 36px;
-  }
-  .detail-order__packs-row {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .detail-order__pack-btn {
-    width: 100%;
-    height: 42px;
-  }
-  .detail-order__action-row {
-    gap: 10px;
-  }
-  .detail-order__qty-box {
-    width: 116px;
-    height: 50px;
-    gap: 14px;
-  }
-  .detail-order__add-btn {
-    height: 50px;
-  }
-
-  /* CAM KẾT TỪ BẾP */
-  .detail-commitments {
-    padding: 20px 0;
-  }
-  .detail-commitments__bar {
-    grid-template-columns: 1fr;
-    padding: 16px 18px;
-    gap: 14px;
-  }
-  .detail-commitments__item {
+  .detail-order__actions {
+    flex-direction: column;
     height: auto;
-    justify-content: flex-start;
   }
-
-  /* THÔNG TIN SẢN PHẨM */
-  .detail-specs {
-    padding: 24px 0;
+  .detail-order__qty-pill,
+  .detail-order__add-btn {
+    width: 100%;
+    height: 50px;
   }
-  .detail-specs__grid {
-    gap: 24px;
-  }
-  .detail-specs__headline {
+  .detail-story__headline,
+  .detail-ingredient__headline,
+  .detail-recommend__title {
     font-size: 28px;
-    line-height: 32px;
-  }
-  .detail-specs__script {
-    font-size: 22px;
-    line-height: 32px;
-  }
-
-  /* NGUYÊN LIỆU */
-  .detail-ingredient {
-    padding: 12px 0 32px;
+    line-height: 36px;
   }
   .detail-ingredient__card {
-    min-height: auto;
-    padding: 24px 18px;
-    border-radius: var(--radius-20);
-    gap: 20px;
+    padding: 24px 16px;
   }
-  .detail-ingredient__headline {
-    font-size: 26px;
-    line-height: 30px;
+  .detail-ingredient__stats > div {
+    width: auto;
+    flex: 1;
   }
-  .detail-ingredient__photo-wrap {
-    height: 215px;
-    border-radius: var(--radius-16);
+  .detail-ingredient__photo {
+    height: 220px;
   }
-  .detail-ingredient__photo-pill {
+  .detail-ingredient__caption {
     left: 10px;
     right: 10px;
     bottom: 10px;
-    height: auto;
-    min-height: 28px;
-    padding: 4px 10px;
     font-size: 9px;
-    text-align: center;
-    white-space: normal;
+    padding: 0 8px;
   }
-
-  /* CÓ THỂ BẠN CŨNG THÍCH */
-  .detail-related {
-    padding: 16px 0 44px;
-  }
-  .detail-related__inner {
-    gap: 22px;
-  }
-  .detail-related__header {
+  .detail-recommend__header {
     flex-direction: column;
     align-items: flex-start;
-    gap: 10px;
+    gap: 12px;
   }
-  .detail-related__title {
-    font-size: 24px;
-    line-height: 28px;
-  }
-  .detail-related__grid {
+  .detail-recommend__grid {
     grid-template-columns: 1fr;
-    gap: 14px;
-  }
-  .detail-rec-card {
-    height: auto;
-    padding: 10px;
-  }
-  .detail-rec-card__desc {
-    margin-bottom: 14px;
-  }
-  .detail-rec-card__btn {
-    height: 40px;
-    font-size: 11px;
   }
 }

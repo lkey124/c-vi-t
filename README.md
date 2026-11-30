@@ -1,22 +1,31 @@
-# CỔ VIỆT × ECLERO — Website Dựng Lại Từ Thiết Kế Figma
+# CỔ VIỆT — Tiệm Bánh Thủ Công & Quà Tặng Đoàn Viên
 
-Dự án dựng lại chuẩn **Pixel-Perfect** toàn bộ luồng giao diện từ file Figma **CỔ VIỆT**:
-- **Trang Chủ (`/`)**: Dựng chính xác từ node `1008:6918` (`Trang Chủ`)
-- **Trang Sản Phẩm (`/san-pham`)**: Dựng chính xác từ node `950:3754` (`Sản Phẩm`)
-- **Trang Chi Tiết Sản Phẩm (`/chi-tiet-san-pham/:slug`)**: Dựng chính xác từ node `1001:1242` (`Chi tiết sản phẩm`)
+Dự án giao diện web **Cổ Việt** (React 19 + TypeScript + Vite + React Router v7 + Pure CSS Design Tokens), được dựng lại chuẩn xác 100% từ toàn bộ 12 màn hình thiết kế trên Figma (`Page 5. THIẾT KẾ`) và tối ưu hiển thị mượt mà trên cả máy tính (`1440px`) lẫn điện thoại di động (`375px` – `430px`).
 
-## Công nghệ sử dụng
-- **React 19 + TypeScript + Vite**
-- **React Router v7** điều hướng mượt giữa các trang
-- **Pure CSS + Design Tokens** (`src/styles/tokens.css`) trích xuất 100% mã màu, khoảng cách, đổ bóng và kiểu chữ từ Figma (`Be Vietnam Pro`, `Syne`, `Plus Jakarta Sans`, `UTM Swiss 721 Black Condensed`, `UTM Swiss Condensed`, `Caveat`, `Noto Sans`)
-- **Toàn bộ tài nguyên gốc**: Tất cả hình ảnh `.png` và vector `.svg` được tải trực tiếp về `public/assets/`, không phụ thuộc vào đường dẫn tạm thời của Figma.
+## Danh sách 12 màn hình đã triển khai
 
-## Hướng dẫn khởi chạy
+1. **Trang Chủ** (`/`) — Node `1194:11016`
+2. **Tất cả sản phẩm** (`/san-pham`) — Node `1194:1802`
+3. **Chi tiết sản phẩm** (`/chi-tiet-san-pham/:slug`) — Node `1194:4230`, `1194:6492`, `1194:8754`
+4. **Giới thiệu** (`/gioi-thieu`) — Node `1194:13357`
+5. **Liên hệ — Thông tin liên hệ** (`/lien-he` + menu xổ xuống `1194:17740`) — Node `1194:15545`
+6. **Liên hệ — Hướng dẫn đặt hàng** (`/lien-he/huong-dan-dat-hang`) — Node `1194:18787`
+7. **Liên hệ — Chính sách đổi trả** (`/lien-he/chinh-sach-doi-tra`) — Node `1194:21995`
+8. **Liên hệ — Câu hỏi thường gặp** (`/lien-he/cau-hoi-thuong-gap`) — Node `1194:25206`
+9. **Đăng nhập** (`/dang-nhap`) — Node `1203:1088`
+10. **Đăng ký** (`/dang-ky`) — Node `1203:3246`
+11. **Thanh toán** (`/thanh-toan`) — Node `1203:5412`
+12. **Hoàn tất — Đặt hàng thành công** (`/dat-hang-thanh-cong`) — Node `1203:7654`
+
+## Cài đặt & Chạy dự án
 
 ```bash
-cd "C:\Users\binhl\.gemini\antigravity\scratch\co-viet"
 npm install
 npm run dev
 ```
 
-Mở trình duyệt tại địa chỉ `http://localhost:5173`.
+Biên dịch bản Production:
+
+```bash
+npm run build
+```

@@ -12,7 +12,7 @@ export const HomePage: React.FC = () => {
   const { addToCart, showToast } = useCart();
   const [email, setEmail] = useState('');
 
-  // 4 bánh bán chạy nhất trên Trang Chủ (1008:6958)
+  // 4 bánh bán chạy nhất trên Trang Chủ (1194:11063)
   const bestSellers = PRODUCTS.slice(0, 4);
 
   const handleNewsletterSubmit = (e: React.FormEvent) => {
@@ -21,84 +21,60 @@ export const HomePage: React.FC = () => {
       showToast('Vui lòng nhập địa chỉ Gmail hợp lệ để nhận ưu đãi 15%.');
       return;
     }
-    showToast(`Đăng ký thành công! Mã ưu đãi 15% đã gửi tới ${email.trim()}`);
+    showToast(`Đăng ký thành công! Ưu đãi 15% đã gửi tới ${email.trim()}`);
     setEmail('');
   };
 
   return (
-    <div className="page-shell" data-node-id="1008:6918">
-      <Header variant="logo-emblem" />
+    <div className="page-shell" data-node-id="1194:11016">
+      <Header />
 
       <main>
-        {/* HERO — Vẹn vị đoàn viên (1032:1385) */}
-        <HeroCoViet variant="home" />
+        {/* HERO — Vẹn vị đoàn viên (1194:13349) */}
+        <HeroCoViet />
 
-        {/* SECTION 1 — Hộp 4 Bánh Atelier & Lớp Kem Nói Lên Tất Cả (1008:6920) */}
-        <section className="home-atelier" data-node-id="1008:6920">
+        {/* SECTION 1 — Lớp Kem Nói Lên Tất Cả (1194:11017) */}
+        <section className="home-atelier" data-node-id="1194:11017">
           <div className="section-inner-1440">
-            <div className="home-atelier__card" data-node-id="1008:6921">
-              <div className="home-atelier__bg-heart" aria-hidden="true" data-node-id="1008:6922">
-                ♥
-              </div>
-
-              <div className="home-atelier__grid" data-node-id="1008:6924">
-                {/* Cột trái: Ảnh hộp bánh éclair + sticker nổi */}
-                <div className="home-atelier__left" data-node-id="1008:6925">
-                  <div className="home-atelier__photo-frame" data-node-id="1008:6926">
-                    <div className="home-atelier__photo-viewport" data-node-id="1008:7482">
+            <div className="home-atelier__card" data-node-id="1194:11018">
+              <div className="home-atelier__grid" data-node-id="1194:11019">
+                {/* Cột trái: Hộp bánh mở nắp tối giản tinh tế */}
+                <div className="home-atelier__left" data-node-id="1194:11020">
+                  <div className="home-atelier__photo-frame" data-node-id="1194:11021">
+                    <div className="home-atelier__photo-viewport" data-node-id="1194:11022">
                       <img
                         src={ASSETS.homeBoxAtelier}
-                        alt="Hộp 4 bánh Atelier đóng gói thủ công"
+                        alt="Hộp bánh éclair thủ công Crumb & Crème"
                         className="home-atelier__photo-img"
                       />
-                    </div>
-
-                    {/* Nhãn mờ góc trên trái: dùng kèm cà phê */}
-                    <div className="home-atelier__coffee-tag" data-node-id="1008:7483">
-                      <img src={ASSETS.iconCoffeeCup} alt="" className="svg-native" />
-                      <span>dùng kèm cà phê</span>
-                    </div>
-
-                    {/* Nhãn vàng góc dưới trái */}
-                    <div className="home-atelier__yellow-pill" data-node-id="1008:7489">
-                      <p>HỘP 4 BÁNH ATELIER • ĐÓNG GÓI THỦ</p>
-                      <p>CÔNG</p>
-                    </div>
-                  </div>
-
-                  {/* Nhãn sticker nghiêng 3 độ góc dưới phải */}
-                  <div className="home-atelier__sticker-wrap" data-node-id="1008:7492">
-                    <div className="home-atelier__sticker">
-                      <span className="home-atelier__sticker-heart">♥</span>
-                      <span className="home-atelier__sticker-text">100% BƠ TƯƠI NORMANDY</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Cột phải: Tiêu đề 2 tông màu + câu chuyện + thống kê */}
-                <div className="home-atelier__right" data-node-id="1008:6931">
-                  <div className="home-atelier__eyebrow-pill" data-node-id="1008:7500">
+                <div className="home-atelier__right" data-node-id="1194:11038">
+                  <div className="home-atelier__eyebrow-pill" data-node-id="1194:11040">
                     <span>NGHỆ THUẬT &amp; CÔNG THỨC THỦ CÔNG</span>
                   </div>
 
-                  <h2 className="home-atelier__headline" data-node-id="1008:6935">
+                  <h2 className="home-atelier__headline" data-node-id="1194:11044">
                     <span>LỚP KEM</span>
                     <span>NÓI LÊN</span>
                     <span className="home-atelier__headline-crimson">TẤT CẢ</span>
                   </h2>
 
-                  <div className="home-atelier__desc" data-node-id="1008:6937">
+                  <div className="home-atelier__desc" data-node-id="1194:11046">
                     <p>Không đường tắt, không hương liệu nhân tạo. Chỉ dùng</p>
                     <p>84% bơ tươi Charentes-Poitou, bột mì hữu cơ xay cối đá và</p>
                     <p>vỏ su nướng giòn bơm đầy kem tươi đánh mịn.</p>
                   </div>
 
-                  <div className="home-atelier__stats" data-node-id="1008:6939">
-                    <div className="home-atelier__stat-box" data-node-id="1008:7509">
+                  <div className="home-atelier__stats" data-node-id="1194:11048">
+                    <div className="home-atelier__stat-box" data-node-id="1194:11049">
                       <strong>84%</strong>
                       <span>Bơ tươi béo chuẩn AOP</span>
                     </div>
-                    <div className="home-atelier__stat-box" data-node-id="1008:7513">
+                    <div className="home-atelier__stat-box" data-node-id="1194:11053">
                       <strong>4 Giờ</strong>
                       <span>Chu kỳ nướng mẻ mới</span>
                     </div>
@@ -107,7 +83,7 @@ export const HomePage: React.FC = () => {
                   <Link
                     to="/san-pham"
                     className="home-atelier__cta interactive-pill"
-                    data-node-id="1008:6942"
+                    data-node-id="1194:11057"
                   >
                     <span>KHÁM PHÁ CÁC VỊ BÁNH</span>
                     <span className="home-atelier__cta-heart">♥</span>
@@ -118,25 +94,18 @@ export const HomePage: React.FC = () => {
           </div>
         </section>
 
-        {/* SECTION 2 — Bánh Bán Chạy Nhất (1008:6948) */}
-        <section className="home-bestsellers" data-node-id="1008:6948">
-          <div className="section-inner-1440 home-bestsellers__inner" data-node-id="1008:6949">
-            {/* Thanh tiêu đề kèm đường kẻ ngang màu đỏ */}
-            <div className="home-bestsellers__header" data-node-id="1008:6950">
-              <h2 className="home-bestsellers__title" data-node-id="1008:6952">
+        {/* SECTION 2 — Bánh Bán Chạy Nhất (1194:11063) */}
+        <section className="home-bestsellers" data-node-id="1194:11063">
+          <div className="section-inner-1440 home-bestsellers__inner" data-node-id="1194:11064">
+            <div className="home-bestsellers__header" data-node-id="1194:11065">
+              <h2 className="home-bestsellers__title" data-node-id="1194:11067">
                 BÁNH BÁN CHẠY NHẤT
               </h2>
-              <div className="home-bestsellers__line" data-node-id="1008:6953" />
-              <div className="home-bestsellers__batch-tag" data-node-id="1008:6954">
-                <span className="home-bestsellers__batch-dot" />
-                <span className="home-bestsellers__batch-label">MẺ NHỎ MỖI NGÀY</span>
-              </div>
+              <div className="home-bestsellers__line" data-node-id="1194:11068" />
             </div>
 
-            {/* Lưới 4 cột sản phẩm (1008:6958) */}
-            <div className="home-bestsellers__grid" data-node-id="1008:6958">
+            <div className="home-bestsellers__grid" data-node-id="1194:11069">
               {bestSellers.map((product, index) => {
-                // Tên hiển thị chuẩn 1 dòng hoặc 2 dòng y hệt Trang Chủ Figma
                 const homeTitleLines =
                   index === 0
                     ? ['VALRHONA CỔ ĐIỂN']
@@ -147,10 +116,7 @@ export const HomePage: React.FC = () => {
                         : ['CARAMEL MUỐI', 'GUÉRANDE'];
 
                 return (
-                  <article
-                    key={product.id}
-                    className="home-prod-card interactive-card"
-                  >
+                  <article key={product.id} className="home-prod-card interactive-card">
                     <div className="home-prod-card__top">
                       <Link
                         to={`/chi-tiet-san-pham/${product.slug}`}
@@ -207,49 +173,38 @@ export const HomePage: React.FC = () => {
               })}
             </div>
 
-            {/* Nút xem toàn bộ thực đơn căn giữa (1008:7027) */}
-            <div className="home-bestsellers__cta-row" data-node-id="1008:7027">
-              <Link
-                to="/san-pham"
-                className="home-bestsellers__menu-btn interactive-pill"
-                data-node-id="1008:7028"
-              >
-                <span>XEM TOÀN BỘ THỰC ĐƠN</span>
-                <span className="home-bestsellers__menu-heart">♥</span>
-              </Link>
-            </div>
+            <div className="home-bestsellers__spacer" data-node-id="1194:11138" aria-hidden="true" />
           </div>
         </section>
 
-        {/* SECTION 3 — Tất Cả Vì Lớp Kem (1008:7034) */}
-        <section className="home-cream" data-node-id="1008:7034">
+        {/* SECTION 3 — Tất Cả Vì Lớp Kem (1194:11139) */}
+        <section className="home-cream" data-node-id="1194:11139">
           <div className="section-inner-1440">
-            <div className="home-cream__card" data-node-id="1008:7035">
-              <div className="home-cream__sparks" data-node-id="1008:7036">
+            <div className="home-cream__card" data-node-id="1194:11140">
+              <div className="home-cream__sparks" data-node-id="1194:11141">
                 <img src={ASSETS.iconDoodleSparks} alt="" className="svg-native" />
               </div>
 
-              <div className="home-cream__grid" data-node-id="1008:7039">
-                {/* Cột trái 5 cột */}
-                <div className="home-cream__left" data-node-id="1008:7040">
-                  <div className="home-cream__eyebrow-pill" data-node-id="1008:7042">
+              <div className="home-cream__grid" data-node-id="1194:11144">
+                <div className="home-cream__left" data-node-id="1194:11145">
+                  <div className="home-cream__eyebrow-pill" data-node-id="1194:11147">
                     <img src={ASSETS.iconCreamBadge} alt="" className="svg-native" />
                     <span>KẾT CẤU HOÀN HẢO KHÔNG THỎA HIỆP</span>
                   </div>
 
-                  <h2 className="home-cream__headline" data-node-id="1008:7048">
+                  <h2 className="home-cream__headline" data-node-id="1194:11153">
                     <span>TẤT CẢ VÌ</span>
                     <span className="home-cream__headline-gold">LỚP KEM</span>
                   </h2>
 
-                  <div className="home-cream__desc" data-node-id="1008:7050">
+                  <div className="home-cream__desc" data-node-id="1194:11155">
                     <p>Mịn màng, óng ả và được đánh tươi mỗi sáng. Sữa</p>
                     <p>tươi nguyên kem Normandy ủ chậm cùng hạt vani</p>
                     <p>tươi và ganache sô-cô-la Valrhona 70% sánh</p>
                     <p>mượt như lụa.</p>
                   </div>
 
-                  <ul className="home-cream__bullets" data-node-id="1008:7051">
+                  <ul className="home-cream__bullets" data-node-id="1194:11156">
                     <li>
                       <span className="home-cream__bullet-dot" />
                       <span>100% TRÁI VANI TAHITI TƯƠI NGUYÊN BẢN</span>
@@ -265,10 +220,9 @@ export const HomePage: React.FC = () => {
                   </ul>
                 </div>
 
-                {/* Cột phải 7 cột: 2 khung ảnh cận cảnh nguyên liệu */}
-                <div className="home-cream__right" data-node-id="1008:7064">
-                  <div className="home-cream__macro-pair" data-node-id="1008:7065">
-                    <div className="home-cream__macro-frame" data-node-id="1008:7066">
+                <div className="home-cream__right" data-node-id="1194:11169">
+                  <div className="home-cream__macro-pair" data-node-id="1194:11170">
+                    <div className="home-cream__macro-frame" data-node-id="1194:11171">
                       <div className="home-cream__macro-viewport">
                         <img
                           src={ASSETS.homeMacroCream}
@@ -279,7 +233,7 @@ export const HomePage: React.FC = () => {
                       <span className="home-cream__macro-caption">KEM TRỨNG VANI</span>
                     </div>
 
-                    <div className="home-cream__macro-frame" data-node-id="1008:7070">
+                    <div className="home-cream__macro-frame" data-node-id="1194:11175">
                       <div className="home-cream__macro-viewport">
                         <img
                           src={ASSETS.homeMacroButter}
@@ -296,37 +250,38 @@ export const HomePage: React.FC = () => {
           </div>
         </section>
 
-        {/* SECTION 4 — Hơn Cả Một Món Tráng Miệng (1008:7081) */}
-        <section id="cau-chuyen" className="home-story" data-node-id="1008:7081">
+        {/* SECTION 4 — Hơn Cả Một Món Tráng Miệng (1194:11179) */}
+        <section id="cau-chuyen" className="home-story" data-node-id="1194:11179">
           <div className="section-inner-1440">
-            <div className="home-story__grid" data-node-id="1008:7082">
-              <div className="home-story__left" data-node-id="1008:7083">
-                <h2 className="home-story__headline" data-node-id="1008:7085">
+            <div className="home-story__grid" data-node-id="1194:11180">
+              <div className="home-story__left" data-node-id="1194:11181">
+                <h2 className="home-story__headline" data-node-id="1194:11183">
                   <span>HƠN CẢ MỘT</span>
                   <span className="home-story__headline-crimson">MÓN TRÁNG</span>
                   <span className="home-story__headline-crimson">MIỆNG</span>
                 </h2>
 
-                <div className="home-story__desc" data-node-id="1008:7087">
-                  <p>Eclero ra đời với niềm tin rằng khoảnh khắc mỗi ngày đều xứng đáng</p>
-                  <p>với hương vị bánh Pháp cao cấp. Từng mẻ nướng giới hạn đảm bảo</p>
-                  <p>mỗi miếng cắn mang trọn vẹn trải nghiệm trà chiều goûter chuẩn</p>
-                  <p>Paris.</p>
+                <div className="home-story__desc" data-node-id="1194:11185">
+                  <p>
+                    Eclero ra đời với niềm tin rằng khoảnh khắc mỗi ngày đều xứng đáng với hương vị
+                    bánh Pháp cao cấp. Từng mẻ nướng giới hạn đảm bảo mỗi miếng cắn mang trọn vẹn
+                    trải nghiệm trà chiều goûter chuẩn Paris.
+                  </p>
                 </div>
 
                 <Link
-                  to="/chi-tiet-san-pham/valrhona-co-dien"
+                  to="/gioi-thieu"
                   className="home-story__cta interactive-pill"
-                  data-node-id="1008:7104"
+                  data-node-id="1194:11186"
                 >
                   <span>CÂU CHUYỆN &amp; NGHỆ NHÂN</span>
                   <img src={ASSETS.iconArrowRightWhite} alt="" className="svg-native" />
                 </Link>
               </div>
 
-              <div className="home-story__right" data-node-id="1008:7110">
-                <div className="home-story__photo-frame" data-node-id="1008:7111">
-                  <div className="home-story__photo-viewport" data-node-id="1008:7112">
+              <div className="home-story__right" data-node-id="1194:11192">
+                <div className="home-story__photo-frame" data-node-id="1194:11193">
+                  <div className="home-story__photo-viewport" data-node-id="1194:11194">
                     <img
                       src={ASSETS.homeStoryBasket}
                       alt="Giỏ bánh gỗ thủ công Crumb & Crème"
@@ -339,31 +294,26 @@ export const HomePage: React.FC = () => {
           </div>
         </section>
 
-        {/* SECTION 5 — Đăng Ký Nhận Ưu Đãi & Bản Tin Mẻ Bánh Mới (1008:7122) */}
-        <section id="dang-ky-ban-tin" className="home-newsletter" data-node-id="1008:7122">
+        {/* SECTION 5 — Đăng Ký Để Nhận Ưu Đãi (1194:11195) */}
+        <section id="dang-ky-ban-tin" className="home-newsletter" data-node-id="1194:11195">
           <div className="section-inner-1440">
-            <div className="home-newsletter__card" data-node-id="1008:7123">
-              <div className="home-newsletter__bg-heart" aria-hidden="true" data-node-id="1008:7124">
-                ♥
-              </div>
-
-              <div className="home-newsletter__inner" data-node-id="1008:7126">
-                <h2 className="home-newsletter__headline" data-node-id="1008:7135">
-                  <span>ĐĂNG KÝ NHẬN ƯU ĐÃI</span>
-                  <span>
-                    &amp; <em className="home-newsletter__headline-gold">BẢN TIN MẺ BÁNH MỚI</em>
-                  </span>
+            <div className="home-newsletter__card" data-node-id="1194:11196">
+              <div className="home-newsletter__inner" data-node-id="1194:11197">
+                <h2 className="home-newsletter__headline" data-node-id="1194:11200">
+                  ĐĂNG KÝ ĐỂ NHẬN ƯU ĐÃI
                 </h2>
 
-                <div className="home-newsletter__desc" data-node-id="1008:7138">
-                  <p>Nhập địa chỉ Gmail của bạn để nhận thông báo nóng hổi về các mẻ bánh mới</p>
-                  <p>ra lò, vị bánh giới hạn và ưu đãi độc quyền 15% cho đơn hàng đầu tiên.</p>
+                <div className="home-newsletter__desc" data-node-id="1194:11203">
+                  <p>
+                    Nhập địa chỉ Gmail của bạn để nhận thông báo nóng hổi về các mẻ bánh mới ra lò,
+                    vị bánh giới hạn và ưu đãi độc quyền 15% cho đơn hàng đầu tiên.
+                  </p>
                 </div>
 
                 <form
                   className="home-newsletter__form"
                   onSubmit={handleNewsletterSubmit}
-                  data-node-id="1008:7139"
+                  data-node-id="1194:11204"
                 >
                   <div className="home-newsletter__input-group">
                     <img src={ASSETS.iconMail} alt="" className="svg-native" />
@@ -378,14 +328,13 @@ export const HomePage: React.FC = () => {
                   <button
                     type="submit"
                     className="home-newsletter__submit interactive-pill"
-                    data-node-id="1008:7147"
+                    data-node-id="1194:11212"
                   >
                     <span>ĐĂNG KÝ NGAY</span>
-                    <span>♥</span>
                   </button>
                 </form>
 
-                <div className="home-newsletter__privacy" data-node-id="1008:7154">
+                <div className="home-newsletter__privacy" data-node-id="1194:11217">
                   <img src={ASSETS.iconLock} alt="" className="svg-native" />
                   <span>Cam kết bảo mật thông tin. Bạn có thể hủy đăng ký bất cứ lúc nào.</span>
                 </div>

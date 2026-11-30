@@ -9,10 +9,26 @@ export interface CartEntry {
   quantity: number;
 }
 
+export interface PlacedOrderSnapshot {
+  orderCode: string;
+  items: CartEntry[];
+  totalCount: number;
+  subtotal: number;
+  shippingFee: number;
+  discount: number;
+  grandTotal: number;
+  deliveryMethod: 'delivery' | 'pickup';
+  paymentMethod: 'cod' | 'bank';
+  customerName: string;
+  customerPhone: string;
+  addressSummary: string;
+}
+
 interface CartContextValue {
   items: CartEntry[];
   totalCount: number;
   totalAmount: number;
+  lastOrder: PlacedOrderSnapshot;
   isCartOpen: boolean;
   isSearchOpen: boolean;
   toastMessage: string | null;
@@ -20,22 +36,28 @@ interface CartContextValue {
   closeCart: () => void;
   openSearch: () => void;
   closeSearch: () => void;
-  addToCart: (product: ProductItem, quantity?: number, packLabel?: string, customUnitPrice?: number) => void;
+  addToCart: (
+    product: ProductItem,
+    quantity?: number,
+    packLabel?: string,
+    customUnitPrice?: number
+  ) => void;
   updateQuantity: (key: string, delta: number) => void;
   removeItem: (key: string) => void;
+  placeOrder: (payload: Omit<PlacedOrderSnapshot, 'orderCode'>) => PlacedOrderSnapshot;
   showToast: (msg: string) => void;
 }
 
 const CartContext = createContext<CartContextValue | null>(null);
 
-// Khởi tạo sẵn 3 món khớp chính xác huy hiệu "GIỎ 3" trong thiết kế Figma gốc
+// Khởi tạo sẵn 3 sản phẩm (Valrhona × 2 + Dâu rừng hoa hồng × 1 = 211.000đ) khớp 100% Header "GIỎ HÀNG 3" và màn Thanh Toán Figma (1203:5412)
 const INITIAL_CART: CartEntry[] = [
   {
     key: `${PRODUCTS[0].id}__1 CÁI`,
     product: PRODUCTS[0],
     packLabel: '1 CÁI',
     unitPrice: PRODUCTS[0].price,
-    quantity: 1,
+    quantity: 2,
   },
   {
     key: `${PRODUCTS[1].id}__1 CÁI`,
@@ -44,17 +66,26 @@ const INITIAL_CART: CartEntry[] = [
     unitPrice: PRODUCTS[1].price,
     quantity: 1,
   },
-  {
-    key: `${PRODUCTS[2].id}__1 CÁI`,
-    product: PRODUCTS[2],
-    packLabel: '1 CÁI',
-    unitPrice: PRODUCTS[2].price,
-    quantity: 1,
-  },
 ];
+
+const DEFAULT_PLACED_ORDER: PlacedOrderSnapshot = {
+  orderCode: 'CV-001248',
+  items: INITIAL_CART,
+  totalCount: 3,
+  subtotal: 211000,
+  shippingFee: 30000,
+  discount: 0,
+  grandTotal: 241000,
+  deliveryMethod: 'delivery',
+  paymentMethod: 'cod',
+  customerName: '',
+  customerPhone: '',
+  addressSummary: '',
+};
 
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [items, setItems] = useState<CartEntry[]>(INITIAL_CART);
+  const [lastOrder, setLastOrder] = useState<PlacedOrderSnapshot>(DEFAULT_PLACED_ORDER);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -79,7 +110,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
         return [...prev, { key, product, packLabel, unitPrice, quantity }];
       });
-      showToast(`Đã thêm ${quantity} × ${product.fullName} (${packLabel}) vào giỏ bánh`);
+      showToast(`Đã thêm ${quantity} × ${product.fullName} vào giỏ hàng`);
     },
     [showToast]
   );
@@ -96,6 +127,16 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setItems((prev) => prev.filter((item) => item.key !== key));
   }, []);
 
+  const placeOrder = useCallback((payload: Omit<PlacedOrderSnapshot, 'orderCode'>) => {
+    const snapshot: PlacedOrderSnapshot = {
+      ...payload,
+      orderCode: 'CV-001248',
+    };
+    setLastOrder(snapshot);
+    setItems([]);
+    return snapshot;
+  }, []);
+
   const totalCount = items.reduce((sum, item) => sum + item.quantity, 0);
   const totalAmount = items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
 
@@ -105,6 +146,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         items,
         totalCount,
         totalAmount,
+        lastOrder,
         isCartOpen,
         isSearchOpen,
         toastMessage,
@@ -115,6 +157,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         addToCart,
         updateQuantity,
         removeItem,
+        placeOrder,
         showToast,
       }}
     >

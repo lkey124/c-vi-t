@@ -1,628 +1,449 @@
 import React, { useState, useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Header } from '../components/Header';
-import { HeroCoViet } from '../components/HeroCoViet';
 import { Footer } from '../components/Footer';
 import { ASSETS } from '../data/assets';
-import { PRODUCTS, ProductItem, formatCurrencyVND } from '../data/products';
+import { CATALOG_GRID_9, ProductItem } from '../data/products';
 import { useCart } from '../context/CartContext';
 import './ProductsPage.css';
 
-type CategoryKey = 'all' | 'eclair' | 'choux' | 'giftbox' | 'viennoiserie' | 'drinks';
+type CategoryKey = 'all' | 'eclair' | 'choux' | 'giftbox' | 'viennoiserie' | 'drink';
+type SortKey = 'newest' | 'price-asc' | 'price-desc';
+
+const CATEGORIES: Array<{ key: CategoryKey; label: string }> = [
+  { key: 'all', label: 'Tất cả' },
+  { key: 'eclair', label: 'Éclair đặc trưng' },
+  { key: 'choux', label: 'Bánh choux giòn' },
+  { key: 'giftbox', label: 'Hộp quà tặng (4/6/12)' },
+  { key: 'viennoiserie', label: 'Bánh sừng bò & Viennoiserie' },
+  { key: 'drink', label: 'Cà phê & thức uống' },
+];
 
 export const ProductsPage: React.FC = () => {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const initialCat = (searchParams.get('cat') as CategoryKey) || 'all';
 
-  const { addToCart, openSearch, showToast } = useCart();
-  const [searchQuery, setSearchQuery] = useState('');
-  const [activeCategory, setActiveCategory] = useState<CategoryKey>(initialCat);
-  const [sortOrder, setSortOrder] = useState<'fresh' | 'price-asc' | 'price-desc'>('fresh');
-  const [quantities, setQuantities] = useState<Record<string, number>>({});
-  const [selectedPacks, setSelectedPacks] = useState<Record<string, string>>({});
+  const { addToCart } = useCart();
+  const [activeCategory, setActiveCategory] = useState<CategoryKey>(
+    CATEGORIES.some((c) => c.key === initialCat) ? initialCat : 'all'
+  );
 
-  const getQty = (id: string) => quantities[id] ?? 1;
-  const changeQty = (id: string, delta: number) => {
-    setQuantities((prev) => ({
+  React.useEffect(() => {
+    const paramCat = (searchParams.get('cat') as CategoryKey) || 'all';
+    setActiveCategory(CATEGORIES.some((c) => c.key === paramCat) ? paramCat : 'all');
+  }, [searchParams]);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [sortBy, setSortBy] = useState<SortKey>('newest');
+  const [sortOpen, setSortOpen] = useState(false);
+  const [catOpen, setCatOpen] = useState(true);
+  const [openExtraGroup, setOpenExtraGroup] = useState<string | null>(null);
+  const [selectedFlavor, setSelectedFlavor] = useState<string>('all');
+  const [selectedPriceRange, setSelectedPriceRange] = useState<string>('all');
+  const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+  const [cardQuantities, setCardQuantities] = useState<Record<string, number>>({});
+
+  const getQty = (key: string) => cardQuantities[key] ?? 1;
+  const adjustQty = (key: string, delta: number) => {
+    setCardQuantities((prev) => ({
       ...prev,
-      [id]: Math.max(1, (prev[id] ?? 1) + delta),
+      [key]: Math.max(1, (prev[key] ?? 1) + delta),
     }));
   };
 
-  const getPack = (product: ProductItem) =>
-    selectedPacks[product.id] ?? (product.packOptions?.[0] || '1 Cái');
-
-  const getPackMultiplier = (pack: string): number => {
-    if (pack.includes('Combo 3')) return 2.85;
-    if (pack.includes('Hộp 4')) return 3.8;
-    if (pack.includes('Hộp 6')) return 5.6;
-    if (pack.includes('Hộp 8')) return 7.4;
-    return 1;
+  const handleCategorySelect = (cat: CategoryKey) => {
+    setActiveCategory(cat);
+    if (cat === 'all') {
+      setSearchParams({});
+    } else {
+      setSearchParams({ cat });
+    }
   };
 
-  const filterList = (list: ProductItem[]) => {
-    let result = list.filter((p) => {
+  const filteredEntries = useMemo(() => {
+    let list = CATALOG_GRID_9.filter(({ product, extraCategory }) => {
+      if (activeCategory !== 'all') {
+        if (product.category !== activeCategory && extraCategory !== activeCategory) {
+          return false;
+        }
+      }
+      if (selectedFlavor !== 'all' && product.flavor !== selectedFlavor) {
+        return false;
+      }
+      if (selectedPriceRange === 'under-60' && product.price >= 60000) {
+        return false;
+      }
+      if (selectedPriceRange === 'from-60' && product.price < 60000) {
+        return false;
+      }
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
-        const match =
-          p.fullName.toLowerCase().includes(q) ||
-          p.catalogSummaryLines.join(' ').toLowerCase().includes(q) ||
-          p.badgeText.toLowerCase().includes(q);
-        if (!match) return false;
+        return (
+          product.fullName.toLowerCase().includes(q) ||
+          product.catalogSummary.toLowerCase().includes(q)
+        );
       }
-      if (activeCategory === 'all' || activeCategory === 'giftbox' || activeCategory === 'drinks') {
-        return true;
-      }
-      return p.category === activeCategory;
+      return true;
     });
 
-    if (sortOrder === 'price-asc') {
-      result = [...result].sort((a, b) => a.price - b.price);
-    } else if (sortOrder === 'price-desc') {
-      result = [...result].sort((a, b) => b.price - a.price);
+    if (sortBy === 'price-asc') {
+      list = [...list].sort((a, b) => a.product.price - b.product.price);
+    } else if (sortBy === 'price-desc') {
+      list = [...list].sort((a, b) => b.product.price - a.product.price);
     }
-    return result;
-  };
-
-  const eclairProducts = useMemo(() => filterList(PRODUCTS.slice(0, 4)), [
-    searchQuery,
-    activeCategory,
-    sortOrder,
-  ]);
-
-  const viennoiserieProducts = useMemo(() => filterList(PRODUCTS.slice(4, 8)), [
-    searchQuery,
-    activeCategory,
-    sortOrder,
-  ]);
-
-  const cycleSortOrder = () => {
-    setSortOrder((prev) =>
-      prev === 'fresh' ? 'price-asc' : prev === 'price-asc' ? 'price-desc' : 'fresh'
-    );
-  };
+    return list;
+  }, [activeCategory, selectedFlavor, selectedPriceRange, searchQuery, sortBy]);
 
   const sortLabel =
-    sortOrder === 'fresh'
-      ? 'SẮP XẾP: MỚI RA LÒ NHẤT'
-      : sortOrder === 'price-asc'
-        ? 'SẮP XẾP: GIÁ THẤP ĐẾN CAO'
-        : 'SẮP XẾP: GIÁ CAO ĐẾN THẤP';
+    sortBy === 'price-asc'
+      ? 'SẮP XẾP: GIÁ THẤP ĐẾN CAO'
+      : sortBy === 'price-desc'
+        ? 'SẮP XẾP: GIÁ CAO ĐẾN THẤP'
+        : 'SẮP XẾP: MỚI RA LÒ NHẤT';
+
+  const handleAddCard = (product: ProductItem, gridKey: string) => {
+    addToCart(product, getQty(gridKey), '1 CÁI');
+  };
+
+  const toggleGroup = (name: string) => {
+    setOpenExtraGroup((prev) => (prev === name ? null : name));
+  };
 
   return (
-    <div className="page-shell" data-node-id="950:3754">
-      <Header variant="logo-emblem" />
+    <div className="page-shell products-page" data-node-id="1194:1802">
+      <Header />
 
-      <main>
-        {/* HERO — Vẹn vị đoàn viên (1025:1310) */}
-        <HeroCoViet variant="products" />
+      <main className="products-main" data-node-id="1194:3935">
+        <div className="products-canvas">
+          {/* Đường dẫn trang */}
+          <nav className="products-breadcrumb" aria-label="Đường dẫn" data-node-id="1194:3936">
+            <Link to="/">Trang chủ</Link>
+            <span>/</span>
+            <span>Sản phẩm</span>
+          </nav>
 
-        {/* THANH TÌM KIẾM & LỌC MÓN — ECLERO (950:3837) */}
-        <section id="bo-suu-tap-banh" className="prod-filter-wrap">
-          <div className="section-inner-1440">
-            <div className="prod-filter" data-node-id="950:3837">
-              {/* Hàng trên: Tìm kiếm + Lọc mẻ mới + Sắp xếp */}
-              <div className="prod-filter__top-row" data-node-id="1003:1273">
-                <div className="prod-filter__search-box" data-node-id="1003:1274">
-                  <img src={ASSETS.iconSearchMagnifier} alt="" className="svg-native" />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Tìm kiếm vị bánh, nguyên liệu (vani, bơ, chocolate)..."
-                    aria-label="Tìm kiếm vị bánh và nguyên liệu"
-                  />
-                  <button
-                    type="button"
-                    className="prod-filter__kbd"
-                    onClick={openSearch}
-                    title="Mở hộp thoại tìm kiếm nhanh"
-                  >
-                    ⌘K
-                  </button>
-                </div>
+          {/* Tiêu đề & Thanh sắp xếp */}
+          <div className="products-top-bar">
+            <h1 className="products-heading" data-node-id="1194:3937">
+              Tất cả sản phẩm
+            </h1>
 
+            <div className="products-toolbar-actions">
+              <button
+                type="button"
+                className="products-mobile-filter-btn"
+                onClick={() => setMobileFilterOpen((v) => !v)}
+              >
+                <span>Bộ lọc danh mục</span>
+                <span>{mobileFilterOpen ? '−' : '+'}</span>
+              </button>
+
+              <div className="products-sort-wrap">
                 <button
                   type="button"
-                  className="prod-filter__pill-select"
-                  onClick={() => {
-                    setActiveCategory('all');
-                    showToast('Đang hiển thị các mẻ bánh nướng mới trong ngày hôm nay');
-                  }}
-                  data-node-id="1003:1281"
-                >
-                  <img src={ASSETS.iconFreshDot} alt="" className="svg-native" />
-                  <span>MỚI RA LÒ HÔM NAY</span>
-                  <img src={ASSETS.iconArrowDown} alt="" className="svg-native" />
-                </button>
-
-                <button
-                  type="button"
-                  className="prod-filter__pill-select prod-filter__pill-select--sort"
-                  onClick={cycleSortOrder}
-                  data-node-id="1003:1286"
+                  className="products-sort-pill"
+                  onClick={() => setSortOpen((v) => !v)}
+                  data-node-id="1194:3938"
                 >
                   <span>{sortLabel}</span>
-                  <img src={ASSETS.iconArrowDown} alt="" className="svg-native" />
-                </button>
-              </div>
-
-              {/* Hàng dưới: 6 danh mục bánh và thức uống */}
-              <div className="prod-filter__categories" data-node-id="1003:1290">
-                <button
-                  type="button"
-                  onClick={() => setActiveCategory('all')}
-                  className={`prod-cat-btn prod-cat-btn--w124 ${
-                    activeCategory === 'all' ? 'prod-cat-btn--active' : ''
-                  }`}
-                >
-                  <span>TẤT CẢ</span>
-                  <span className="prod-cat-btn__count">18</span>
+                  <img src={ASSETS.iconSortChevronDown} alt="" className="svg-native" />
                 </button>
 
-                <button
-                  type="button"
-                  onClick={() => setActiveCategory('eclair')}
-                  className={`prod-cat-btn prod-cat-btn--w164 ${
-                    activeCategory === 'eclair' ? 'prod-cat-btn--active' : ''
-                  }`}
-                >
-                  <span className="prod-cat-btn__lines">
-                    <span>ÉCLAIR</span>
-                    <span>ĐẶC TRƯNG</span>
-                  </span>
-                  <span className="prod-cat-btn__count">8</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setActiveCategory('choux')}
-                  className={`prod-cat-btn prod-cat-btn--w164 ${
-                    activeCategory === 'choux' ? 'prod-cat-btn--active' : ''
-                  }`}
-                >
-                  <span className="prod-cat-btn__lines">
-                    <span>BÁNH CHOUX</span>
-                    <span>GIÒN</span>
-                  </span>
-                  <span className="prod-cat-btn__count">4</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveCategory('giftbox');
-                    document.getElementById('tu-phoi-hop-6')?.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                  className={`prod-cat-btn prod-cat-btn--w176 ${
-                    activeCategory === 'giftbox' ? 'prod-cat-btn--active' : ''
-                  }`}
-                >
-                  <span className="prod-cat-btn__lines">
-                    <span>HỘP QUÀ TẶNG</span>
-                    <span>(4/6/12)</span>
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setActiveCategory('viennoiserie')}
-                  className={`prod-cat-btn prod-cat-btn--w210 ${
-                    activeCategory === 'viennoiserie' ? 'prod-cat-btn--active' : ''
-                  }`}
-                >
-                  <span className="prod-cat-btn__lines">
-                    <span>BÁNH SỪNG BÒ &amp;</span>
-                    <span>VIENNOISERIE</span>
-                  </span>
-                  <span className="prod-cat-btn__count">4</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveCategory('all');
-                    showToast('Thực đơn cà phê specialty dùng kèm bánh có phục vụ trực tiếp tại quầy.');
-                  }}
-                  className="prod-cat-btn prod-cat-btn--w122"
-                >
-                  <span className="prod-cat-btn__lines">
-                    <span>CÀ PHÊ &amp;</span>
-                    <span>THỨC UỐNG</span>
-                  </span>
-                </button>
+                {sortOpen && (
+                  <div className="products-sort-menu">
+                    <button
+                      type="button"
+                      className={sortBy === 'newest' ? 'is-active' : ''}
+                      onClick={() => {
+                        setSortBy('newest');
+                        setSortOpen(false);
+                      }}
+                    >
+                      Mới ra lò nhất
+                    </button>
+                    <button
+                      type="button"
+                      className={sortBy === 'price-asc' ? 'is-active' : ''}
+                      onClick={() => {
+                        setSortBy('price-asc');
+                        setSortOpen(false);
+                      }}
+                    >
+                      Giá: Thấp đến cao
+                    </button>
+                    <button
+                      type="button"
+                      className={sortBy === 'price-desc' ? 'is-active' : ''}
+                      onClick={() => {
+                        setSortBy('price-desc');
+                        setSortOpen(false);
+                      }}
+                    >
+                      Giá: Cao đến thấp
+                    </button>
+                  </div>
+                )}
               </div>
             </div>
           </div>
-        </section>
 
-        {/* SECTION HỘP QUÀ — Tự Phối Hộp 6 Bánh Theo Vị Bạn Thích (950:3890) */}
-        <section id="tu-phoi-hop-6" className="prod-custombox" data-node-id="950:3890">
-          <div className="section-inner-1440">
-            <div className="prod-custombox__card" data-node-id="950:3891">
-              <div className="prod-custombox__grid" data-node-id="950:3894">
-                <div className="prod-custombox__left" data-node-id="950:3895">
-                  <div className="prod-custombox__photo-frame" data-node-id="950:3896">
-                    <div className="prod-custombox__photo-viewport">
-                      <img
-                        src={ASSETS.prodBox6}
-                        alt="Hộp quà bánh su kem Pháp thượng hạng"
-                        className="prod-custombox__photo-img"
-                      />
-                    </div>
+          {/* Bố cục chính: Cột lọc 270px + Lưới 3 cột 882px */}
+          <div className="products-layout">
+            <aside
+              className={`products-sidebar ${mobileFilterOpen ? 'is-open' : ''}`}
+              data-node-id="1194:3941"
+            >
+              {/* Ô tìm kiếm */}
+              <div className="products-search-box" data-node-id="1194:3942">
+                <img src={ASSETS.iconSearchMagnifier} alt="" className="svg-native" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Tìm kiếm sản phẩm"
+                  aria-label="Tìm kiếm sản phẩm"
+                />
+              </div>
+
+              {/* Nhóm Danh mục */}
+              <div className="products-filter-section products-filter-section--categories">
+                <button
+                  type="button"
+                  className="products-filter-heading"
+                  onClick={() => setCatOpen((v) => !v)}
+                >
+                  <span>Danh mục</span>
+                  <img
+                    src={ASSETS.iconFilterChevronUp}
+                    alt=""
+                    className={`svg-native products-chevron ${catOpen ? 'is-up' : ''}`}
+                  />
+                </button>
+                <div className="products-filter-divider" />
+
+                {catOpen && (
+                  <ul className="products-category-list">
+                    {CATEGORIES.map((cat) => (
+                      <li key={cat.key}>
+                        <button
+                          type="button"
+                          onClick={() => handleCategorySelect(cat.key)}
+                          className={`products-category-btn ${
+                            activeCategory === cat.key ? 'is-active' : ''
+                          }`}
+                        >
+                          {cat.label}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+
+              <div className="products-filter-divider" />
+
+              {/* Hương vị */}
+              <div className="products-accordion-block">
+                <button
+                  type="button"
+                  className="products-accordion-trigger"
+                  onClick={() => toggleGroup('flavor')}
+                >
+                  <span>Hương vị</span>
+                  <img src={ASSETS.iconFilterChevronDown} alt="" className="svg-native" />
+                </button>
+                {openExtraGroup === 'flavor' && (
+                  <div className="products-accordion-options">
+                    {[
+                      { k: 'all', l: 'Tất cả hương vị' },
+                      { k: 'chocolate', l: 'Sô-cô-la Valrhona' },
+                      { k: 'berry', l: 'Dâu rừng & Hoa hồng' },
+                      { k: 'vanilla', l: 'Vani Tahiti' },
+                      { k: 'caramel', l: 'Caramel muối biển' },
+                      { k: 'butter', l: 'Bơ tươi Normandy' },
+                    ].map((opt) => (
+                      <button
+                        key={opt.k}
+                        type="button"
+                        className={selectedFlavor === opt.k ? 'is-selected' : ''}
+                        onClick={() => setSelectedFlavor(opt.k)}
+                      >
+                        {opt.l}
+                      </button>
+                    ))}
                   </div>
-                  <div className="prod-custombox__sticker-wrap">
-                    <div className="prod-custombox__sticker">
-                      <span className="prod-custombox__sticker-heart">♥</span>
-                      <span className="prod-custombox__sticker-text">100% BƠ TƯƠI NORMANDY</span>
-                    </div>
+                )}
+              </div>
+              <div className="products-filter-divider" />
+
+              {/* Khoảng giá */}
+              <div className="products-accordion-block">
+                <button
+                  type="button"
+                  className="products-accordion-trigger"
+                  onClick={() => toggleGroup('price')}
+                >
+                  <span>Khoảng giá</span>
+                  <img src={ASSETS.iconFilterChevronDown} alt="" className="svg-native" />
+                </button>
+                {openExtraGroup === 'price' && (
+                  <div className="products-accordion-options">
+                    {[
+                      { k: 'all', l: 'Mọi mức giá' },
+                      { k: 'under-60', l: 'Dưới 60.000đ' },
+                      { k: 'from-60', l: 'Từ 60.000đ trở lên' },
+                    ].map((opt) => (
+                      <button
+                        key={opt.k}
+                        type="button"
+                        className={selectedPriceRange === opt.k ? 'is-selected' : ''}
+                        onClick={() => setSelectedPriceRange(opt.k)}
+                      >
+                        {opt.l}
+                      </button>
+                    ))}
                   </div>
-                </div>
+                )}
+              </div>
+              <div className="products-filter-divider" />
 
-                <div className="prod-custombox__right" data-node-id="950:3913">
-                  <div className="prod-custombox__top-spacer" />
-                  <h2 className="prod-custombox__headline" data-node-id="950:3919">
-                    TỰ PHỐI HỘP 6 BÁNH{' '}
-                    <span className="prod-custombox__headline-crimson">THEO VỊ BẠN THÍCH</span>
-                  </h2>
-
-                  <div className="prod-custombox__desc" data-node-id="950:3921">
-                    <p>Không đường tắt, không hương liệu nhân tạo. Tùy chọn 6 vị</p>
-                    <p>éclair và choux giòn rụm trong ngày, đóng hộp bảo ôn giữ</p>
-                    <p>lạnh tinh tế cùng thiệp viết tay đề tặng người thương.</p>
+              {/* Thành phần */}
+              <div className="products-accordion-block">
+                <button
+                  type="button"
+                  className="products-accordion-trigger"
+                  onClick={() => toggleGroup('ingredient')}
+                >
+                  <span>Thành phần</span>
+                  <img src={ASSETS.iconFilterChevronDown} alt="" className="svg-native" />
+                </button>
+                {openExtraGroup === 'ingredient' && (
+                  <div className="products-accordion-note">
+                    Bơ Pháp AOP 84%, sô-cô-la Guanaja 70%, trái vani Tahiti tự nhiên.
                   </div>
+                )}
+              </div>
+              <div className="products-filter-divider" />
 
-                  <div className="prod-custombox__stats">
-                    <div className="prod-custombox__stat">
-                      <strong>84%</strong>
-                      <span>Bơ tươi béo chuẩn AOP</span>
-                    </div>
-                    <div className="prod-custombox__stat">
-                      <strong>4 Giờ</strong>
-                      <span>Chu kỳ nướng mẻ mới</span>
-                    </div>
+              {/* Mới ra lò hôm nay */}
+              <div className="products-accordion-block">
+                <button
+                  type="button"
+                  className="products-accordion-trigger"
+                  onClick={() => toggleGroup('fresh')}
+                >
+                  <span>Mới ra lò hôm nay</span>
+                  <img src={ASSETS.iconFilterChevronDown} alt="" className="svg-native" />
+                </button>
+                {openExtraGroup === 'fresh' && (
+                  <div className="products-accordion-note">
+                    Toàn bộ 9 mẻ bánh đều được nướng tươi mỗi 4 giờ trong ngày.
                   </div>
+                )}
+              </div>
+              <div className="products-filter-divider" />
+            </aside>
 
+            {/* Lưới 3 cột sản phẩm */}
+            <div className="products-grid-area">
+              {filteredEntries.length === 0 ? (
+                <div className="products-empty">
+                  <p>Không tìm thấy vị bánh phù hợp với bộ lọc hiện tại.</p>
                   <button
                     type="button"
-                    className="prod-custombox__cta interactive-pill"
-                    onClick={() =>
-                      addToCart(PRODUCTS[0], 1, 'HỘP 6 BÁNH TỰ CHỌN', 385000)
-                    }
-                    data-node-id="950:3932"
+                    className="products-reset-btn"
+                    onClick={() => {
+                      handleCategorySelect('all');
+                      setSelectedFlavor('all');
+                      setSelectedPriceRange('all');
+                      setSearchQuery('');
+                    }}
                   >
-                    TỰ PHỐI HỘP BÁNH NGAY
+                    Xóa bộ lọc
                   </button>
                 </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* DANH SÁCH SẢN PHẨM CHÍNH (950:3938) */}
-        <section className="prod-catalog" data-node-id="950:3938">
-          {/* NHÓM 1: ÉCLAIR TRUYỀN THỐNG PARIS */}
-          {eclairProducts.length > 0 && (
-            <div className="section-inner-1440 prod-catalog__group" data-node-id="950:3939">
-              <h2 className="prod-catalog__heading">ÉCLAIR TRUYỀN THỐNG PARIS</h2>
-
-              <div className="prod-catalog__grid">
-                {eclairProducts.map((product, idx) => {
-                  const qty = getQty(product.id);
-                  const isCondensedPrice = idx === 3; // Sản phẩm thứ 4 dùng UTM Swiss 721 Black Condensed trong Figma
-                  return (
-                    <article key={product.id} className="catalog-card interactive-card">
-                      <div className="catalog-card__top">
-                        <Link
-                          to={`/chi-tiet-san-pham/${product.slug}`}
-                          className="catalog-card__photo-box"
-                        >
-                          <div className="catalog-card__photo-viewport">
-                            <img
-                              src={product.catalogImg}
-                              alt={product.fullName}
-                              style={{
-                                width: product.cropStyle.width,
-                                left: product.cropStyle.left,
-                              }}
-                            />
-                          </div>
-                          <span
-                            className={`catalog-card__badge catalog-card__badge--${product.badgeTheme}`}
-                          >
-                            {product.badgeText}
-                          </span>
-                        </Link>
-
-                        <Link
-                          to={`/chi-tiet-san-pham/${product.slug}`}
-                          className="catalog-card__title"
-                        >
-                          {product.nameLines.map((line) => (
-                            <span key={line}>{line}</span>
-                          ))}
-                        </Link>
-
-                        <div className="catalog-card__notes">
-                          {product.catalogSummaryLines.map((line) => (
-                            <p key={line}>{line}</p>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="catalog-card__bottom">
-                        <div className="catalog-card__price-row">
-                          <div className="catalog-card__price-block">
-                            <span className="catalog-card__price-label">GIÁ LẺ</span>
-                            <strong
-                              className={`catalog-card__price-val ${
-                                isCondensedPrice ? 'catalog-card__price-val--condensed' : ''
-                              }`}
-                            >
-                              {product.priceFormatted}
-                            </strong>
-                          </div>
-
-                          <div className="catalog-card__stepper">
-                            <button
-                              type="button"
-                              onClick={() => changeQty(product.id, -1)}
-                              aria-label="Giảm số lượng"
-                            >
-                              -
-                            </button>
-                            <span>{qty}</span>
-                            <button
-                              type="button"
-                              onClick={() => changeQty(product.id, 1)}
-                              aria-label="Tăng số lượng"
-                            >
-                              +
-                            </button>
-                          </div>
-                        </div>
-
-                        <button
-                          type="button"
-                          className="catalog-card__add-btn interactive-pill"
-                          onClick={() => addToCart(product, qty, '1 CÁI')}
-                        >
-                          <span>THÊM VÀO GIỎ</span>
-                          <span className="catalog-card__add-heart">♥</span>
-                        </button>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
-          {/* NHÓM 2: BÁNH SỪNG BÒ & VIENNOISERIE MỚI RA LÒ */}
-          {viennoiserieProducts.length > 0 && (
-            <div className="section-inner-1440 prod-catalog__group" data-node-id="950:4164">
-              <div className="prod-catalog__heading-wrap">
-                <h2 className="prod-catalog__heading">
-                  BÁNH SỪNG BÒ &amp; VIENNOISERIE MỚI RA LÒ
-                </h2>
-              </div>
-
-              <div className="prod-catalog__grid">
-                {viennoiserieProducts.map((product) => {
-                  const qty = getQty(product.id);
-                  const currentPack = getPack(product);
-                  const unitPrice = Math.round(
-                    (product.price * getPackMultiplier(currentPack)) / 1000
-                  ) * 1000;
-
-                  return (
-                    <article
-                      key={product.id}
-                      className="catalog-card catalog-card--viennoiserie interactive-card"
-                    >
-                      <div className="catalog-card__top">
-                        <div className="catalog-card__photo-box">
+              ) : (
+                <div className="products-grid" data-node-id="1194:3973">
+                  {filteredEntries.map(({ gridKey, product }) => {
+                    const qty = getQty(gridKey);
+                    return (
+                      <article
+                        key={gridKey}
+                        className="catalog-card interactive-card"
+                      >
+                        <div className="catalog-card__top">
                           <Link
                             to={`/chi-tiet-san-pham/${product.slug}`}
-                            className="catalog-card__photo-viewport"
+                            className="catalog-card__photo"
                           >
-                            <img
-                              src={product.catalogImg}
-                              alt={product.fullName}
-                              style={{
-                                width: product.cropStyle.width,
-                                left: product.cropStyle.left,
-                              }}
-                            />
+                            <img src={product.catalogImg} alt={product.fullName} />
                           </Link>
-
-                          <span
-                            className={`catalog-card__badge catalog-card__badge--${product.badgeTheme}`}
-                          >
-                            {product.badgeText}
-                          </span>
 
                           <Link
                             to={`/chi-tiet-san-pham/${product.slug}`}
-                            className="catalog-card__quickview"
-                            aria-label={`Xem chi tiết ${product.fullName}`}
+                            className="catalog-card__title"
                           >
-                            <img src={ASSETS.iconQuickViewEye} alt="" className="svg-native" />
+                            {product.fullName}
                           </Link>
 
-                          {product.batchTime && (
-                            <div className="catalog-card__batch-bar">
-                              <span className="catalog-card__batch-fresh">
-                                <span className="catalog-card__batch-dot" />
-                                {product.batchTime}
-                              </span>
-                              <span className="catalog-card__batch-stock">
-                                {product.stockText}
-                              </span>
+                          <p className="catalog-card__desc">{product.catalogSummary}</p>
+                        </div>
+
+                        <div className="catalog-card__bottom">
+                          <div className="catalog-card__price-row">
+                            <div className="catalog-card__price-col">
+                              <span className="catalog-card__price-label">GIÁ LẺ</span>
+                              <div className="catalog-card__price-line">
+                                <strong className="catalog-card__price">
+                                  {product.priceFormatted}
+                                </strong>
+                                <span className="catalog-card__unit">/ cái</span>
+                              </div>
                             </div>
-                          )}
-                        </div>
 
-                        {/* Nhãn hương vị nổi bật */}
-                        {product.tags && (
-                          <div className="catalog-card__tags">
-                            {product.tags.map((t) => (
-                              <span
-                                key={t.text}
-                                className={`catalog-card__tag catalog-card__tag--${t.variant}`}
-                              >
-                                {t.text}
-                              </span>
-                            ))}
-                          </div>
-                        )}
-
-                        <Link
-                          to={`/chi-tiet-san-pham/${product.slug}`}
-                          className="catalog-card__title"
-                        >
-                          {product.nameLines.map((line) => (
-                            <span key={line}>{line}</span>
-                          ))}
-                        </Link>
-
-                        <div className="catalog-card__notes">
-                          {product.catalogSummaryLines.map((line) => (
-                            <p key={line}>{line}</p>
-                          ))}
-                        </div>
-
-                        {/* Chọn quy cách đóng gói ngay trên thẻ */}
-                        {product.packOptions && (
-                          <div className="catalog-card__packs">
-                            {product.packOptions.map((opt) => (
+                            <div className="catalog-card__stepper">
                               <button
-                                key={opt}
                                 type="button"
-                                onClick={() =>
-                                  setSelectedPacks((prev) => ({ ...prev, [product.id]: opt }))
-                                }
-                                className={`catalog-card__pack-btn ${
-                                  currentPack === opt ? 'catalog-card__pack-btn--active' : ''
-                                }`}
+                                onClick={() => adjustQty(gridKey, -1)}
+                                aria-label="Giảm số lượng"
                               >
-                                {opt}
+                                -
                               </button>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-
-                      <div className="catalog-card__bottom">
-                        <div className="catalog-card__price-row">
-                          <div className="catalog-card__price-block">
-                            <span className="catalog-card__price-label">GIÁ LẺ</span>
-                            <strong className="catalog-card__price-val">
-                              {formatCurrencyVND(unitPrice)}
-                            </strong>
+                              <span>{qty}</span>
+                              <button
+                                type="button"
+                                onClick={() => adjustQty(gridKey, 1)}
+                                aria-label="Tăng số lượng"
+                              >
+                                +
+                              </button>
+                            </div>
                           </div>
 
-                          <div className="catalog-card__stepper">
-                            <button
-                              type="button"
-                              onClick={() => changeQty(product.id, -1)}
-                              aria-label="Giảm số lượng"
-                            >
-                              -
-                            </button>
-                            <span>{qty}</span>
-                            <button
-                              type="button"
-                              onClick={() => changeQty(product.id, 1)}
-                              aria-label="Tăng số lượng"
-                            >
-                              +
-                            </button>
-                          </div>
+                          <button
+                            type="button"
+                            className="catalog-card__add-btn interactive-pill"
+                            onClick={() => handleAddCard(product, gridKey)}
+                          >
+                            <span>THÊM VÀO GIỎ</span>
+                            <img
+                              src={ASSETS.iconCardShoppingBag}
+                              alt=""
+                              className="svg-native"
+                            />
+                          </button>
                         </div>
-
-                        <button
-                          type="button"
-                          className="catalog-card__add-btn interactive-pill"
-                          onClick={() =>
-                            addToCart(product, qty, currentPack.toUpperCase(), unitPrice)
-                          }
-                        >
-                          <span>THÊM VÀO GIỎ</span>
-                          <span className="catalog-card__add-heart">♥</span>
-                        </button>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-        </section>
-
-        {/* SECTION TẤT CẢ VÌ LỚP KEM (950:4389) */}
-        <section className="prod-cream" data-node-id="950:4389">
-          <div className="section-inner-1440">
-            <div className="home-cream__card">
-              <div className="home-cream__grid">
-                <div className="home-cream__left">
-                  <h2 className="home-cream__headline">
-                    <span>TẤT CẢ VÌ</span>
-                    <span className="home-cream__headline-gold">LỚP KEM</span>
-                  </h2>
-
-                  <div className="home-cream__desc">
-                    <p>Mịn màng, óng ả và được đánh tươi mỗi sáng. Sữa</p>
-                    <p>tươi nguyên kem Normandy ủ chậm cùng hạt vani</p>
-                    <p>tươi và ganache sô-cô-la Valrhona 70% sánh</p>
-                    <p>mượt như lụa.</p>
-                  </div>
-
-                  <ul className="home-cream__bullets">
-                    <li>
-                      <span className="home-cream__bullet-dot" />
-                      <span>100% TRÁI VANI TAHITI TƯƠI NGUYÊN BẢN</span>
-                    </li>
-                    <li>
-                      <span className="home-cream__bullet-dot" />
-                      <span>GANACHE SÔ-CÔ-LA VALRHONA GRAND CRU</span>
-                    </li>
-                    <li>
-                      <span className="home-cream__bullet-dot" />
-                      <span>BƠM KEM TƯƠI NGAY TRƯỚC KHI GIAO</span>
-                    </li>
-                  </ul>
+                      </article>
+                    );
+                  })}
                 </div>
-
-                <div className="home-cream__right">
-                  <div className="home-cream__macro-pair">
-                    <div className="home-cream__macro-frame">
-                      <div className="home-cream__macro-viewport">
-                        <img
-                          src={ASSETS.prodMacroCustard}
-                          alt="Kem trứng vani Tahiti"
-                          className="home-cream__macro-img"
-                        />
-                      </div>
-                      <span className="home-cream__macro-caption">KEM TRỨNG VANI</span>
-                    </div>
-
-                    <div className="home-cream__macro-frame">
-                      <div className="home-cream__macro-viewport">
-                        <img
-                          src={ASSETS.prodMacroGanache}
-                          alt="Bơ tươi lên men & ganache"
-                          className="home-cream__macro-img"
-                        />
-                      </div>
-                      <span className="home-cream__macro-caption">BƠ TƯƠI LÊN MEN</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              )}
             </div>
           </div>
-        </section>
+
+          <p className="products-count-footer" data-node-id="1194:4229">
+            Hiển thị {filteredEntries.length} / 9 sản phẩm
+          </p>
+        </div>
       </main>
 
       <Footer marqueeVariant="products" subfooterNote="french-motto" />

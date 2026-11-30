@@ -1,0 +1,891 @@
+/* ==========================================================================
+   BỐN TRANG LIÊN HỆ & HỖ TRỢ KHÁCH HÀNG (1194:15545, 18787, 21995, 25206)
+   ========================================================================== */
+
+.contact-eyebrow {
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--brand-red);
+}
+
+.contact-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 21px;
+  color: var(--text-secondary-warm);
+  margin-bottom: 36px;
+}
+
+.contact-breadcrumb a:hover {
+  color: var(--brand-red);
+}
+
+/* 1. TRANG THÔNG TIN LIÊN HỆ */
+.contact-hero {
+  background-color: var(--surface-cream);
+  padding: 32px 0 52px;
+}
+
+.contact-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 374px;
+  gap: 48px;
+  align-items: center;
+}
+
+.contact-hero__left {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.contact-hero__title {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-editorial);
+  font-weight: 900;
+  font-size: 52px;
+  line-height: 60px;
+  color: var(--brand-red);
+}
+
+.contact-hero__sub {
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 28px;
+  color: var(--text-secondary-warm);
+}
+
+.contact-hero__photo {
+  width: 374px;
+  height: 288px;
+  border-radius: var(--radius-20);
+  overflow: hidden;
+}
+
+.contact-hero__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Biểu mẫu & Giờ mở cửa */
+.contact-form-section {
+  background-color: #ffffff;
+  padding: 60px 0;
+}
+
+.contact-form-section__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 656px) 356px;
+  justify-content: space-between;
+  gap: 28px;
+  align-items: start;
+}
+
+.contact-form-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(22, 18, 16, 0.12);
+  border-radius: var(--radius-24);
+  padding: 28px 31px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.contact-form-card__title {
+  font-family: var(--font-editorial);
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 35px;
+  color: var(--eclero-espresso);
+}
+
+.contact-form-card__sub {
+  margin-top: -6px;
+  margin-bottom: 4px;
+  font-family: var(--font-editorial);
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--text-secondary-warm);
+}
+
+.contact-form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contact-field > span {
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--eclero-espresso);
+}
+
+.contact-field input,
+.contact-field select,
+.contact-field textarea {
+  width: 100%;
+  background-color: var(--surface-cream);
+  border: 1px solid rgba(217, 209, 196, 0.7);
+  border-radius: var(--radius-10);
+  padding: 0 15px;
+  font-family: var(--font-editorial);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--eclero-espresso);
+  outline: none;
+  transition: border-color 0.18s ease;
+}
+
+.contact-field input,
+.contact-field select {
+  height: 48px;
+}
+
+.contact-field textarea {
+  min-height: 100px;
+  padding: 13px 15px;
+  resize: vertical;
+}
+
+.contact-field input::placeholder,
+.contact-field textarea::placeholder {
+  color: var(--text-secondary-warm);
+}
+
+.contact-field input:focus,
+.contact-field select:focus,
+.contact-field textarea:focus {
+  border-color: var(--brand-red);
+}
+
+.contact-select-wrap {
+  position: relative;
+}
+
+.contact-select-wrap select {
+  appearance: none;
+  padding-right: 36px;
+  color: var(--text-secondary-warm);
+  cursor: pointer;
+}
+
+.contact-select-chevron {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-55%);
+  font-size: 18px;
+  color: var(--text-secondary-warm);
+  pointer-events: none;
+}
+
+.contact-consent {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  margin-top: 4px;
+}
+
+.contact-consent input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--brand-red);
+  flex-shrink: 0;
+}
+
+.contact-consent span {
+  font-family: var(--font-editorial);
+  font-size: 12px;
+  line-height: 19px;
+  color: var(--text-secondary-warm);
+}
+
+.contact-form-card__footer {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.contact-submit-btn {
+  width: 180px;
+  height: 46px;
+  border-radius: var(--radius-pill);
+  background-color: var(--brand-red);
+  color: #ffffff;
+  font-family: var(--font-editorial);
+  font-weight: 700;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-required-note {
+  font-family: var(--font-editorial);
+  font-size: 12px;
+  line-height: 19px;
+  color: var(--text-secondary-warm);
+}
+
+/* Cột bên phải trang Thông tin liên hệ */
+.contact-side-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.contact-visit-card {
+  background-color: var(--eclero-espresso);
+  border-radius: var(--radius-24);
+  padding: 28px;
+  min-height: 382px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.contact-visit-card__eyebrow {
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 19px;
+  color: var(--eclero-gold);
+}
+
+.contact-visit-card__title {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-editorial);
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 36px;
+  color: #ffffff;
+}
+
+.contact-visit-card__desc {
+  font-family: var(--font-editorial);
+  font-size: 14px;
+  line-height: 23px;
+  color: #d6cfc4;
+}
+
+.contact-visit-card__btn {
+  width: 260px;
+  max-width: 100%;
+  height: 46px;
+  border-radius: var(--radius-pill);
+  background-color: #ffffff;
+  color: var(--eclero-espresso);
+  font-family: var(--font-editorial);
+  font-weight: 700;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-hours-card {
+  background-color: var(--surface-cream);
+  border-radius: var(--radius-20);
+  padding: 24px 28px;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact-hours-card__time {
+  font-family: var(--font-editorial);
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 36px;
+  color: var(--eclero-espresso);
+}
+
+.contact-hours-card__note {
+  font-family: var(--font-editorial);
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--text-secondary-warm);
+}
+
+.contact-privacy-note {
+  padding: 4px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contact-privacy-note strong {
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  font-size: 11px;
+  color: var(--brand-red);
+}
+
+.contact-privacy-note p {
+  font-family: var(--font-editorial);
+  font-size: 12px;
+  line-height: 19px;
+  color: var(--text-secondary-warm);
+}
+
+/* Địa chỉ cửa hàng */
+.contact-stores {
+  background-color: var(--surface-cream);
+  padding: 42px 0 60px;
+}
+
+.contact-stores__title {
+  margin-top: 12px;
+  margin-bottom: 30px;
+  font-family: var(--font-editorial);
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 39px;
+  color: var(--eclero-espresso);
+}
+
+.contact-stores__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.contact-store-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(22, 18, 16, 0.08);
+  border-radius: var(--radius-20);
+  padding: 24px 27px;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.contact-store-card h3 {
+  font-family: var(--font-editorial);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 31px;
+  color: var(--eclero-espresso);
+}
+
+.contact-store-card__addr {
+  font-family: var(--font-editorial);
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--text-secondary-warm);
+}
+
+.contact-store-card__hours {
+  font-family: var(--font-editorial);
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--text-secondary-warm);
+}
+
+.contact-store-card__btn {
+  width: 176px;
+  height: 46px;
+  border-radius: var(--radius-pill);
+  background-color: #ffffff;
+  border: 1px solid rgba(153, 29, 32, 0.35);
+  color: var(--brand-red);
+  font-family: var(--font-editorial);
+  font-weight: 700;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Lời hẹn đỏ dưới cùng */
+.contact-red-cta-wrap {
+  background-color: #ffffff;
+  padding: 28px 0 40px;
+}
+
+.contact-red-cta {
+  background-color: var(--brand-red);
+  border-radius: var(--radius-24);
+  min-height: 184px;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.contact-red-cta h2 {
+  font-family: var(--font-editorial);
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 36px;
+  color: #ffffff;
+}
+
+.contact-red-cta p {
+  font-family: var(--font-editorial);
+  font-size: 15px;
+  line-height: 24px;
+  color: #ffffff;
+}
+
+.contact-red-cta__btn {
+  margin-top: 6px;
+  width: 248px;
+  max-width: 100%;
+  height: 46px;
+  border-radius: var(--radius-pill);
+  background-color: #ffffff;
+  color: var(--brand-red);
+  font-family: var(--font-editorial);
+  font-weight: 700;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   TIÊU ĐỀ DÙNG CHUNG CHO 3 TRANG CON (HƯỚNG DẪN, ĐỔI TRẢ, FAQ)
+   ========================================================================== */
+.contact-subpage-head {
+  background-color: var(--surface-cream);
+  padding: 34px 0 48px;
+}
+
+.contact-subpage-head__title {
+  margin-top: 16px;
+  margin-bottom: 20px;
+  font-family: var(--font-editorial);
+  font-weight: 900;
+  font-size: 46px;
+  line-height: 55px;
+  color: var(--brand-red);
+}
+
+.contact-subpage-head__desc {
+  font-family: var(--font-editorial);
+  font-size: 17px;
+  line-height: 28px;
+  color: var(--text-secondary-warm);
+}
+
+.contact-section-h2 {
+  margin-top: 12px;
+  margin-bottom: 30px;
+  font-family: var(--font-editorial);
+  font-weight: 800;
+  font-size: 34px;
+  line-height: 43px;
+  color: var(--eclero-espresso);
+}
+
+/* 2. HƯỚNG DẪN ĐẶT HÀNG */
+.guide-steps-section {
+  background-color: #ffffff;
+  padding: 48px 0 28px;
+}
+
+.guide-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.guide-step-card {
+  background-color: var(--surface-cream);
+  border-radius: var(--radius-20);
+  min-height: 218px;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.guide-step-card__num {
+  font-family: var(--font-editorial);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 26px;
+  color: var(--brand-red);
+}
+
+.guide-step-card h3 {
+  font-family: var(--font-editorial);
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 26px;
+  color: var(--eclero-espresso);
+}
+
+.guide-step-card p {
+  font-family: var(--font-editorial);
+  font-size: 14px;
+  line-height: 23px;
+  color: var(--text-secondary-warm);
+}
+
+.guide-prep-section {
+  background-color: #ffffff;
+  padding: 36px 0 24px;
+}
+
+.guide-prep-box {
+  background-color: var(--surface-cream);
+  border-radius: var(--radius-24);
+  padding: 24px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.guide-prep-box h2 {
+  font-family: var(--font-editorial);
+  font-weight: 800;
+  font-size: 26px;
+  line-height: 34px;
+  color: var(--eclero-espresso);
+}
+
+.guide-prep-box__cols {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.guide-prep-box__cols ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-editorial);
+  font-size: 15px;
+  line-height: 27px;
+  color: var(--text-secondary-warm);
+}
+
+.guide-prep-box__alert {
+  margin-top: 8px;
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 21px;
+  color: var(--brand-red);
+}
+
+/* 3. CHÍNH SÁCH ĐỔI TRẢ */
+.policy-info-section {
+  background-color: var(--surface-cream);
+  padding: 44px 0 48px;
+  border-top: 1px solid rgba(22, 18, 16, 0.05);
+}
+
+.policy-info-section__lead {
+  margin-top: -12px;
+  margin-bottom: 28px;
+  font-family: var(--font-editorial);
+  font-size: 15px;
+  line-height: 25px;
+  color: var(--text-secondary-warm);
+}
+
+.policy-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.policy-white-card {
+  background-color: #ffffff;
+  border-radius: var(--radius-20);
+  min-height: 204px;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.policy-white-card h3 {
+  font-family: var(--font-editorial);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 28px;
+  color: var(--eclero-espresso);
+}
+
+.policy-white-card ul,
+.policy-white-card p {
+  font-family: var(--font-editorial);
+  font-size: 14px;
+  line-height: 25px;
+  color: var(--text-secondary-warm);
+}
+
+.policy-info-section__footnote {
+  margin-top: 28px;
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 21px;
+  color: var(--brand-red);
+}
+
+.policy-steps-section {
+  background-color: #ffffff;
+  padding: 36px 0 18px;
+}
+
+.policy-steps-section__title {
+  margin-bottom: 26px;
+  font-family: var(--font-editorial);
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 31px;
+  color: var(--eclero-espresso);
+}
+
+.policy-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.policy-step-box {
+  background-color: var(--surface-cream);
+  border-radius: var(--radius-16);
+  min-height: 174px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.policy-step-box__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.policy-step-box__head span {
+  font-family: var(--font-editorial);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--brand-red);
+}
+
+.policy-step-box__head h3 {
+  font-family: var(--font-editorial);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 23px;
+  color: var(--eclero-espresso);
+}
+
+.policy-step-box p {
+  font-family: var(--font-editorial);
+  font-size: 14px;
+  line-height: 23px;
+  color: var(--text-secondary-warm);
+}
+
+/* 4. CÂU HỎI THƯỜNG GẶP */
+.faq-body-section {
+  background-color: #ffffff;
+  padding: 56px 0 36px;
+}
+
+.faq-body-section__grid {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 44px;
+  align-items: start;
+}
+
+.faq-body-section__left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.faq-body-section__left h2 {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-editorial);
+  font-weight: 800;
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--eclero-espresso);
+}
+
+.faq-body-section__note {
+  font-family: var(--font-editorial);
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--text-secondary-warm);
+}
+
+.faq-body-section__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.faq-item {
+  padding: 12px 0 22px;
+  border-bottom: 1px solid rgba(22, 18, 16, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.faq-item h3 {
+  font-family: var(--font-editorial);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--eclero-espresso);
+}
+
+.faq-item p {
+  font-family: var(--font-editorial);
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--text-secondary-warm);
+}
+
+.faq-item p a {
+  color: var(--brand-red);
+  font-weight: 600;
+}
+
+/* Banner hỗ trợ đen dùng chung */
+.contact-support-wrap {
+  background-color: #ffffff;
+  padding: 22px 0 48px;
+}
+
+.contact-support-card {
+  background-color: var(--eclero-espresso);
+  border-radius: var(--radius-24);
+  min-height: 166px;
+  padding: 32px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.contact-support-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-support-card__text h2 {
+  font-family: var(--font-editorial);
+  font-weight: 800;
+  font-size: 26px;
+  line-height: 34px;
+  color: #ffffff;
+}
+
+.contact-support-card__text p {
+  font-family: var(--font-editorial);
+  font-size: 14px;
+  line-height: 23px;
+  color: #d6cfc4;
+}
+
+.contact-support-card__btn {
+  width: 230px;
+  height: 46px;
+  border-radius: var(--radius-pill);
+  background-color: #ffffff;
+  color: var(--brand-red);
+  font-family: var(--font-editorial);
+  font-weight: 700;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1080px) {
+  .contact-hero__grid,
+  .contact-form-section__grid,
+  .faq-body-section__grid {
+    grid-template-columns: 1fr;
+  }
+  .contact-hero__photo {
+    width: 100%;
+    height: 280px;
+  }
+}
+
+@media (max-width: 860px) {
+  .contact-stores__grid,
+  .guide-steps-grid,
+  .guide-prep-box__cols,
+  .policy-cards-grid,
+  .policy-steps-grid {
+    grid-template-columns: 1fr;
+  }
+  .contact-support-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .contact-support-card__btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .contact-hero__title,
+  .contact-subpage-head__title {
+    font-size: 32px;
+    line-height: 40px;
+  }
+  .contact-section-h2 {
+    font-size: 26px;
+    line-height: 34px;
+  }
+  .contact-form-card {
+    padding: 20px 16px;
+  }
+  .contact-form-row-2 {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .contact-submit-btn {
+    width: 100%;
+  }
+}

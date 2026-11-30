@@ -4,31 +4,32 @@ import { ASSETS } from '../data/assets';
 import './Footer.css';
 
 interface FooterProps {
-  marqueeVariant?: 'home' | 'products' | 'detail';
-  subfooterNote?: 'baked-4h' | 'french-motto';
+  marqueeVariant?: 'home' | 'products' | 'detail' | 'coviet';
+  subfooterNote?: 'baked-4h' | 'french-motto' | 'coviet-4h';
+  hideCrumbTag?: boolean;
 }
 
 export const Footer: React.FC<FooterProps> = ({
   marqueeVariant = 'home',
   subfooterNote = 'baked-4h',
+  hideCrumbTag = false,
 }) => {
   return (
     <>
-      {/* Dải băng thông điệp thương hiệu màu đỏ Crimson */}
+      {/* Dải chữ đỏ thương hiệu (#991d20) khớp từng màn hình trên Figma */}
       {marqueeVariant === 'detail' ? (
-        <div className="brand-strip brand-strip--detail" data-node-id="1001:1250">
+        <div className="brand-strip" data-node-id="1194:5444">
           <div className="brand-strip__detail-inner">
             <span>ECLERO</span>
-            <img src={ASSETS.iconMarqueeHeart} alt="" className="svg-native" />
             <span>BÁNH TƯƠI MỖI NGÀY</span>
-            <img src={ASSETS.iconMarqueeHeart} alt="" className="svg-native" />
             <span>NƯỚNG MẺ NHỎ</span>
-            <img src={ASSETS.iconMarqueeHeart} alt="" className="svg-native" />
-            <span>THỦ CÔNG TỪ TRÁI TIM</span>
+            <span>ECLERO</span>
+            <span>BÁNH TƯƠI MỖI NGÀY</span>
+            <span>NƯỚNG MẺ NHỎ</span>
           </div>
         </div>
       ) : marqueeVariant === 'products' ? (
-        <div className="brand-strip brand-strip--bordered" data-node-id="950:4473">
+        <div className="brand-strip brand-strip--bordered" data-node-id="1194:3120">
           <div className="brand-strip__products-track">
             <span>NƯỚNG MẺ NHỎ</span>
             <span>ECLERO</span>
@@ -40,32 +41,46 @@ export const Footer: React.FC<FooterProps> = ({
             <span>NƯỚNG MẺ NHỎ</span>
           </div>
         </div>
+      ) : marqueeVariant === 'coviet' ? (
+        <div className="brand-strip brand-strip--bordered" data-node-id="1194:14449">
+          <div className="brand-strip__home-track">
+            <span className="brand-strip__word">CỔ VIỆT</span>
+            <span className="brand-strip__word">BÁNH TƯƠI MỖI NGÀY</span>
+            <span className="brand-strip__word">NƯỚNG MẺ NHỎ</span>
+            <span className="brand-strip__word">THỦ CÔNG TỪ TRÁI TIM</span>
+            <span className="brand-strip__word">CỔ VIỆT</span>
+          </div>
+        </div>
       ) : (
-        <div className="brand-strip brand-strip--bordered" data-node-id="1008:7159">
+        <div className="brand-strip brand-strip--bordered" data-node-id="1194:11222">
           <div className="brand-strip__home-track">
             <span className="brand-strip__word">ECLERO</span>
-            <span className="brand-strip__heart">♥</span>
             <span className="brand-strip__word">BÁNH TƯƠI MỖI NGÀY</span>
-            <span className="brand-strip__heart">♥</span>
             <span className="brand-strip__word">NƯỚNG MẺ NHỎ</span>
-            <span className="brand-strip__heart">♥</span>
             <span className="brand-strip__word">THỦ CÔNG TỪ TRÁI TIM</span>
-            <span className="brand-strip__heart">♥</span>
             <span className="brand-strip__word">ECLERO</span>
           </div>
         </div>
       )}
 
-      {/* Chân trang chính trên nền Espresso đậm */}
-      <footer id="lien-he-footer" className="site-footer" data-node-id="1008:7179">
+      {/* Chân trang chính trên nền Espresso đậm (#161210) */}
+      <footer id="lien-he-footer" className="site-footer" data-node-id="1194:11234">
         <div className="site-footer__container">
           <div className="site-footer__grid">
-            {/* Cột 1-2: Thương hiệu & Sứ mệnh */}
+            {/* Cột 1-2: Logo Cổ Việt & Sứ mệnh */}
             <div className="site-footer__brand-col">
               <Link to="/" className="site-footer__brand-heading">
-                <span className="site-footer__brand-name">ECLERO</span>
-                <span className="site-footer__brand-slash">/</span>
-                <span className="site-footer__brand-sub">CRUMB &amp; CRÈME</span>
+                <img
+                  src={ASSETS.logoCoVietFooter}
+                  alt="Cổ Việt"
+                  className="site-footer__logo-svg svg-native"
+                />
+                {!hideCrumbTag && (
+                  <span className="site-footer__brand-sub-group">
+                    <span className="site-footer__brand-slash">/</span>
+                    <span className="site-footer__brand-sub">CRUMB &amp; CRÈME</span>
+                  </span>
+                )}
               </Link>
 
               <div className="site-footer__mission">
@@ -116,7 +131,7 @@ export const Footer: React.FC<FooterProps> = ({
                   <strong>TP. Hồ Chí Minh Pasteur</strong>
                   <span>128 Pasteur, Quận 1, TP.HCM</span>
                 </div>
-                <Link to="/san-pham" className="site-footer__pickup-link">
+                <Link to="/thanh-toan" className="site-footer__pickup-link">
                   <span>Đặt Nhận Tại Quầy</span>
                   <img src={ASSETS.iconFooterArrow} alt="" className="svg-native" />
                 </Link>
@@ -131,19 +146,19 @@ export const Footer: React.FC<FooterProps> = ({
               </h4>
               <ul className="site-footer__list">
                 <li>
-                  <a href="#chinh-sach-giao-hang">Chính Sách Giao Hàng</a>
+                  <Link to="/lien-he/huong-dan-dat-hang">Chính Sách Giao Hàng</Link>
                 </li>
                 <li>
-                  <a href="#huong-dan-bao-quan">Hướng Dẫn Bảo Quản</a>
+                  <Link to="/lien-he/cau-hoi-thuong-gap">Hướng Dẫn Bảo Quản</Link>
                 </li>
                 <li>
-                  <a href="#dat-tiec-su-kien">Đặt Tiệc Sự Kiện</a>
+                  <Link to="/lien-he/huong-dan-dat-hang">Đặt Tiệc Sự Kiện</Link>
                 </li>
                 <li>
-                  <a href="#thiep-chuc">Thiệp Chúc Tùy Chỉnh</a>
+                  <Link to="/gioi-thieu">Thiệp Chúc Tùy Chỉnh</Link>
                 </li>
                 <li>
-                  <a href="#dang-ky-ban-tin">Liên Hệ Bếp Bánh</a>
+                  <Link to="/lien-he">Liên Hệ Bếp Bánh</Link>
                 </li>
               </ul>
             </div>
@@ -154,13 +169,15 @@ export const Footer: React.FC<FooterProps> = ({
             <p className="site-footer__copyright">
               {subfooterNote === 'french-motto'
                 ? '© 2025 ECLERO Pâtisserie Française. Bảo lưu mọi quyền.'
-                : '© 2024 ECLERO Pâtisserie. Bảo lưu mọi quyền.'}
+                : subfooterNote === 'coviet-4h'
+                  ? '© 2024 CỔ VIỆT Pâtisserie. Bảo lưu mọi quyền.'
+                  : '© 2024 ECLERO Pâtisserie. Bảo lưu mọi quyền.'}
             </p>
 
             <div className="site-footer__legal">
-              <a href="#bao-mat">Chính Sách Bảo Mật</a>
+              <Link to="/lien-he/chinh-sach-doi-tra">Chính Sách Bảo Mật</Link>
               <span>•</span>
-              <a href="#dieu-khoan">Điều Khoản Dịch Vụ</a>
+              <Link to="/lien-he/huong-dan-dat-hang">Điều Khoản Dịch Vụ</Link>
               <span>•</span>
               {subfooterNote === 'french-motto' ? (
                 <span className="site-footer__motto-script">

@@ -1,0 +1,330 @@
+/* ==========================================================================
+   TRANG ĐĂNG NHẬP (1203:1088) & ĐĂNG KÝ (1203:3246) — PIXEL-PERFECT FIGMA V2
+   ========================================================================== */
+
+.auth-main {
+  background-color: #ffffff;
+  flex: 1;
+  padding: 32px 0 64px;
+}
+
+.auth-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-family: var(--font-editorial);
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--text-secondary-warm);
+  margin-bottom: 50px;
+}
+
+.auth-breadcrumb a:hover {
+  color: var(--brand-red);
+}
+
+/* Cột trái 480px + Khoảng cách 120px + Cột phải 440px = 1040px */
+.auth-grid {
+  display: grid;
+  grid-template-columns: 480px 440px;
+  justify-content: space-between;
+  align-items: start;
+  gap: 40px;
+}
+
+.auth-welcome-card {
+  background-color: var(--surface-soft);
+  border-radius: var(--radius-16);
+  padding: 32px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.auth-welcome-card--login {
+  min-height: 650px;
+}
+
+.auth-welcome-card--register {
+  min-height: 838px;
+}
+
+.auth-welcome-card__top {
+  padding: 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.auth-welcome-card__eyebrow {
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--brand-red);
+}
+
+.auth-welcome-card__title {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-editorial);
+  font-weight: 800;
+  font-size: 40px;
+  line-height: 48px;
+  color: var(--brand-red);
+}
+
+.auth-welcome-card__desc {
+  font-family: var(--font-editorial);
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--text-secondary-warm);
+}
+
+.auth-welcome-card__photo {
+  width: 100%;
+  border-radius: var(--radius-12);
+  overflow: hidden;
+}
+
+.auth-welcome-card__photo--login {
+  height: 270px;
+}
+
+.auth-welcome-card__photo--register {
+  height: 418px;
+}
+
+.auth-welcome-card__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.auth-welcome-card__motto {
+  padding: 0 8px;
+  font-family: var(--font-editorial);
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--brand-red);
+}
+
+/* Biểu mẫu bên phải */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-form--login {
+  padding-top: 16px;
+}
+
+.auth-form__title {
+  font-family: var(--font-editorial);
+  font-weight: 800;
+  font-size: 40px;
+  line-height: 48px;
+  color: var(--brand-red);
+  margin-bottom: 16px;
+}
+
+.auth-form__sub {
+  font-family: var(--font-editorial);
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--text-secondary-warm);
+  margin-bottom: 36px;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.auth-field > span {
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--neutral-black);
+}
+
+.auth-input-box {
+  height: 56px;
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-8);
+  padding: 0 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: border-color 0.18s ease;
+}
+
+.auth-input-box:focus-within {
+  border-color: var(--brand-red);
+}
+
+.auth-input-box input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  font-family: var(--font-editorial);
+  font-size: 14px;
+  color: var(--neutral-black);
+}
+
+.auth-input-box input::placeholder {
+  color: var(--text-secondary-warm);
+}
+
+.auth-eye-btn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.auth-options-row {
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.auth-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.auth-checkbox input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--brand-red);
+  flex-shrink: 0;
+}
+
+.auth-checkbox span {
+  font-family: var(--font-editorial);
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--neutral-black);
+}
+
+.auth-checkbox--terms {
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.auth-checkbox--terms input {
+  margin-top: 2px;
+}
+
+.auth-checkbox--terms a {
+  color: var(--brand-red);
+  font-weight: 500;
+}
+
+.auth-forgot-link {
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--brand-red);
+}
+
+.auth-submit-btn {
+  width: 100%;
+  height: 56px;
+  border-radius: var(--radius-8);
+  background-color: var(--brand-red);
+  color: #ffffff;
+  font-family: var(--font-editorial);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.auth-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  font-family: var(--font-editorial);
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--text-secondary-warm);
+  margin-bottom: 28px;
+}
+
+.auth-switch-row a {
+  font-weight: 600;
+  color: var(--brand-red);
+}
+
+.auth-divider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--border-subtle);
+  margin-bottom: 22px;
+}
+
+.auth-security-note {
+  font-family: var(--font-editorial);
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--text-secondary-warm);
+}
+
+@media (max-width: 1120px) {
+  .auth-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 860px) {
+  .auth-main {
+    padding: 24px 0 44px;
+  }
+  .auth-breadcrumb {
+    margin-bottom: 24px;
+  }
+  .auth-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .auth-welcome-card--login,
+  .auth-welcome-card--register {
+    min-height: auto;
+  }
+  .auth-welcome-card__photo--login,
+  .auth-welcome-card__photo--register {
+    height: 220px;
+  }
+}
+
+@media (max-width: 640px) {
+  .auth-welcome-card__title,
+  .auth-form__title {
+    font-size: 32px;
+    line-height: 40px;
+  }
+  .auth-switch-row {
+    gap: 10px;
+  }
+}

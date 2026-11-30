@@ -1,6 +1,6 @@
 .hero-coviet {
   width: 100%;
-  background-color: var(--surface-soft);
+  background-color: var(--surface-cream);
   overflow: hidden;
 }
 
@@ -14,35 +14,34 @@
 
 .hero-coviet__eyebrow {
   position: absolute;
-  left: 120px;
+  left: 200px;
   top: 32px;
   width: 520px;
   font-family: var(--font-editorial);
   font-weight: 600;
   font-size: 14px;
   line-height: 20px;
-  letter-spacing: 0;
-  color: var(--brand-red-lacquer);
+  color: var(--brand-red);
 }
 
 .hero-coviet__headline {
   position: absolute;
-  left: 120px;
+  left: 200px;
   top: 88px;
-  width: 680px;
+  width: 600px;
   display: flex;
   flex-direction: column;
   font-family: var(--font-editorial);
   font-weight: 900;
-  font-size: 88px;
-  line-height: 96px;
-  letter-spacing: -2.64px;
-  color: var(--brand-red-lacquer);
+  font-size: 80px;
+  line-height: 88px;
+  letter-spacing: -2.4px;
+  color: var(--brand-red);
 }
 
 .hero-coviet__subheadline {
   position: absolute;
-  left: 120px;
+  left: 200px;
   top: 316px;
   width: 540px;
   font-family: var(--font-editorial);
@@ -54,7 +53,7 @@
 
 .hero-coviet__body {
   position: absolute;
-  left: 120px;
+  left: 200px;
   top: 372px;
   width: 510px;
   font-family: var(--font-editorial);
@@ -66,13 +65,13 @@
 
 .hero-coviet__cta {
   position: absolute;
-  left: 120px;
+  left: 200px;
   top: 496px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--brand-red-lacquer);
-  border: 1.364px solid var(--brand-red-lacquer);
+  background-color: var(--brand-red);
+  border: 1.364px solid var(--brand-red);
   border-radius: var(--radius-hero-btn);
   padding: 8.866px 21.824px 9.125px;
   font-family: var(--font-editorial);
@@ -85,7 +84,7 @@
 
 .hero-coviet__caption {
   position: absolute;
-  left: 120px;
+  left: 200px;
   top: 576px;
   width: 500px;
   font-family: var(--font-editorial);
@@ -97,7 +96,7 @@
 
 .hero-coviet__artwork {
   position: absolute;
-  left: 712px;
+  left: 736px;
   top: 8px;
   width: 688px;
   height: 688px;
@@ -111,15 +110,15 @@
   display: block;
 }
 
-@media (max-width: 1280px) {
+@media (max-width: 1360px) {
   .hero-coviet__canvas {
     height: auto;
-    min-height: 620px;
+    min-height: 600px;
     padding: 48px var(--container-padding-x);
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
-    gap: 32px;
+    gap: 28px;
   }
   .hero-coviet__eyebrow,
   .hero-coviet__headline,
@@ -132,14 +131,17 @@
     width: auto;
   }
   .hero-coviet__headline {
-    font-size: 64px;
-    line-height: 72px;
-    margin-top: 12px;
+    font-size: 62px;
+    line-height: 70px;
+    margin-top: 8px;
   }
   .hero-coviet__artwork {
     height: 460px;
     grid-column: 2;
     grid-row: 1 / span 6;
+  }
+  .hero-coviet__cta {
+    justify-self: start;
   }
 }
 
@@ -156,7 +158,7 @@
   }
   .hero-coviet__headline {
     font-size: clamp(42px, 12vw, 54px);
-    line-height: 1.06;
+    line-height: 1.08;
     letter-spacing: -1.6px;
     margin-top: 2px;
   }
@@ -177,6 +179,7 @@
   }
   .hero-coviet__cta {
     width: 100%;
+    justify-self: stretch;
     min-height: 46px;
     margin-top: 6px;
     font-size: 15px;

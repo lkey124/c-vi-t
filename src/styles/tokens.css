@@ -1,5 +1,5 @@
 /* ==========================================================================
-   HỆ THỐNG DESIGN TOKENS — TRÍCH XUẤT CHÍNH XÁC TỪ FIGMA CỔ VIỆT × ECLERO
+   HỆ THỐNG DESIGN TOKENS — TRÍCH XUẤT CHÍNH XÁC TỪ FIGMA CỔ VIỆT (PAGE 5. THIẾT KẾ)
    ========================================================================== */
 
 @font-face {
@@ -30,16 +30,22 @@
 }
 
 :root {
-  /* Bảng màu Cổ Việt — Hero Đoàn Viên */
+  /* Bảng màu thương hiệu Cổ Việt v2 */
+  --brand-red: #991d20;
   --brand-red-lacquer: #991d20;
+  --brand-red-hover: #82171a;
+  --surface-cream: #f8f5ee;
   --surface-soft: #f6f3ed;
+  --surface-sand: #f3eee5;
+  --text-primary-dark: #211a16;
   --text-secondary-warm: #5c5347;
+  --border-subtle: #e4ddd4;
   --neutral-black: #000000;
   --neutral-white: #ffffff;
 
-  /* Bảng màu ECLERO — Atelier Pâtisserie */
+  /* Bảng màu Atelier Pâtisserie bổ trợ */
   --eclero-crimson: #c81d25;
-  --eclero-crimson-dark: #b51f1f;
+  --eclero-crimson-dark: #991d20;
   --eclero-espresso: #161210;
   --eclero-espresso-card: #241d1a;
   --eclero-espresso-pill: #2c2621;
@@ -55,19 +61,22 @@
   /* Hệ thống Typography */
   --font-editorial: 'Be Vietnam Pro', sans-serif;
   --font-display: 'Syne', 'Be Vietnam Pro', sans-serif;
+  --font-adlam: 'ADLaM Display', 'Be Vietnam Pro', sans-serif;
+  --font-alata: 'Alata', 'Be Vietnam Pro', sans-serif;
   --font-condensed-black: 'UTM Swiss 721 Black Condensed', 'Be Vietnam Pro', sans-serif;
   --font-condensed: 'UTM Swiss Condensed', 'Plus Jakarta Sans', sans-serif;
   --font-sans: 'Plus Jakarta Sans', 'Be Vietnam Pro', sans-serif;
   --font-script: 'Caveat', cursive;
   --font-quote: 'Noto Sans', 'Be Vietnam Pro', sans-serif;
 
-  /* Kích thước khung chuẩn thiết kế */
+  /* Kích thước khung chuẩn thiết kế 1440px */
   --canvas-max-width: 1440px;
   --container-width: 1040px;
   --container-padding-x: 200px;
 
   /* Bo góc (Border Radius) */
   --radius-8: 8px;
+  --radius-10: 10px;
   --radius-12: 12px;
   --radius-16: 16px;
   --radius-20: 20px;
@@ -83,7 +92,8 @@
   --shadow-cta-lg: 0px 10px 15px -3px rgba(0, 0, 0, 0.1), 0px 4px 6px -4px rgba(0, 0, 0, 0.1);
   --shadow-frame-xl: 0px 20px 25px -5px rgba(0, 0, 0, 0.1), 0px 8px 10px -6px rgba(0, 0, 0, 0.1);
   --shadow-section-2xl: 0px 25px 50px -12px rgba(0, 0, 0, 0.25);
-  --shadow-inset-stepper: inset 0px 2px 4px 0px rgba(0, 0, 0, 0.05);
+  --shadow-dropdown: 0px 6px 16px -8px rgba(22, 18, 16, 0.12);
+  --shadow-card-soft: 0px 6px 16px -12px rgba(33, 26, 20, 0.09);
 
   /* Hiệu ứng chuyển động mượt mà */
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);

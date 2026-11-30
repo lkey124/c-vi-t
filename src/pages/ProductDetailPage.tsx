@@ -1,217 +1,161 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useNavigate } from 'react-router-dom';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { ASSETS } from '../data/assets';
-import { PRODUCTS, formatCurrencyVND } from '../data/products';
+import { PRODUCTS, ProductItem } from '../data/products';
 import { useCart } from '../context/CartContext';
+import './ProductsPage.css';
 import './ProductDetailPage.css';
-
-type PackKey = '1 CÁI' | 'HỘP 4' | 'HỘP 6';
 
 export const ProductDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug?: string }>();
-  const { addToCart, openCart, showToast } = useCart();
+  const navigate = useNavigate();
+  const { addToCart } = useCart();
 
-  // Mặc định hiển thị Valrhona Cổ Điển đúng như frame 1001:1242
-  const product = PRODUCTS.find((p) => p.slug === slug) ?? PRODUCTS[0];
+  const product: ProductItem =
+    PRODUCTS.find((item) => item.slug === slug) ?? PRODUCTS[0];
 
-  const [activeThumb, setActiveThumb] = useState<0 | 1 | 2>(0);
-  const [selectedPack, setSelectedPack] = useState<PackKey>('1 CÁI');
-  const [quantity, setQuantity] = useState<number>(1);
-  const [isWishlisted, setIsWishlisted] = useState<boolean>(false);
+  const [activeSlide, setActiveSlide] = useState<0 | 1 | 2>(0);
+  const [quantity, setQuantity] = useState(1);
+  const [recQuantities, setRecQuantities] = useState<Record<string, number>>({});
 
   useEffect(() => {
-    setActiveThumb(0);
-    setSelectedPack('1 CÁI');
+    setActiveSlide(0);
     setQuantity(1);
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-  }, [product.slug]);
+  }, [product.id]);
 
-  const packMultiplier =
-    selectedPack === 'HỘP 4' ? 3.85 : selectedPack === 'HỘP 6' ? 5.6 : 1;
-  const activePrice = Math.round((product.price * packMultiplier) / 1000) * 1000;
-  const unitSuffix =
-    selectedPack === '1 CÁI' ? '/ 1 cái' : selectedPack === 'HỘP 4' ? '/ hộp 4 cái' : '/ hộp 6 cái';
+  const getRecQty = (key: string) => recQuantities[key] ?? 1;
+  const adjustRecQty = (key: string, delta: number) => {
+    setRecQuantities((prev) => ({
+      ...prev,
+      [key]: Math.max(1, (prev[key] ?? 1) + delta),
+    }));
+  };
 
-  // 4 bánh gợi ý bên dưới giống hệt node 1001:1414
-  const relatedProducts = [PRODUCTS[1], PRODUCTS[2], PRODUCTS[3], PRODUCTS[4]];
+  // 4 bánh gợi ý bên dưới (1194:5379) — ưu tiên các vị anh em trong bộ sưu tập
+  const recommendedList = PRODUCTS.filter((p) => p.id !== product.id).slice(0, 4);
 
-  const gallerySlides = [
-    {
-      label: 'Toàn bộ chiếc bánh',
-      src: product.detailImg,
-      zoomed: false,
-    },
-    {
-      label: 'Cận cảnh lớp phủ',
-      src: product.detailImg,
-      zoomed: true,
-    },
-    {
-      label: 'Hộp quà Atelier',
-      src: ASSETS.detailBoxAtelier,
-      zoomed: false,
-    },
-  ];
+  const handleBuyNow = () => {
+    addToCart(product, quantity, '1 CÁI');
+    navigate('/thanh-toan');
+  };
+
+  const breadcrumbName =
+    product.id === 'valrhona-classic'
+      ? 'Valrhona cổ điển'
+      : product.fullName.charAt(0) + product.fullName.slice(1).toLowerCase();
 
   return (
-    <div className="page-shell" data-node-id="1001:1242">
-      <Header variant="wordmark" />
+    <div className="page-shell detail-page" data-node-id="1194:4230">
+      <Header />
 
       <main>
-        {/* ĐƯỜNG DẪN BREADCRUMB (1001:1244) */}
-        <nav className="detail-breadcrumb" aria-label="Đường dẫn sản phẩm" data-node-id="1001:1244">
-          <div className="section-inner-1440 detail-breadcrumb__inner">
-            <Link to="/">Trang chủ</Link>
-            <img src={ASSETS.iconBreadcrumbChevron} alt="" className="svg-native" />
-            <Link to="/san-pham">Sản phẩm</Link>
-            <img src={ASSETS.iconBreadcrumbChevron} alt="" className="svg-native" />
-            <Link to="/san-pham?cat=eclair">
-              {product.category === 'viennoiserie'
-                ? 'Viennoiserie'
-                : product.category === 'choux'
-                  ? 'Choux'
-                  : 'Éclair'}
-            </Link>
-            <img src={ASSETS.iconBreadcrumbChevron} alt="" className="svg-native" />
-            <strong>
-              {product.id === 'valrhona-classic' ? 'Valrhona cổ điển' : product.fullName}
-            </strong>
-          </div>
-        </nav>
-
-        {/* CHI TIẾT & ĐẶT BÁNH (1001:1245) */}
-        <section className="detail-hero" data-node-id="1001:1245">
+        {/* KHỐI ĐẦU: ĐƯỜNG DẪN + THƯ VIỆN ẢNH & ĐẶT HÀNG TRÊN NỀN KEM (#F8F5EE) */}
+        <section className="detail-hero-wrap">
           <div className="section-inner-1440">
-            <div className="detail-hero__grid" data-node-id="1001:1281">
-              {/* Cột trái: Thư viện ảnh 500px */}
-              <div className="detail-gallery" data-node-id="1001:1282">
-                <div className="detail-gallery__main" data-node-id="1001:1283">
-                  <img
-                    src={gallerySlides[activeThumb].src}
-                    alt={product.fullName}
-                    className={`detail-gallery__main-img ${
-                      gallerySlides[activeThumb].zoomed ? 'detail-gallery__main-img--zoomed' : ''
-                    }`}
-                  />
+            {/* Breadcrumb (1194:5266) */}
+            <nav className="detail-breadcrumb" aria-label="Đường dẫn sản phẩm" data-node-id="1194:5266">
+              <Link to="/">Trang chủ</Link>
+              <img src={ASSETS.iconBreadcrumbChevron} alt="" className="svg-native" />
+              <Link to="/san-pham">Sản phẩm</Link>
+              <img src={ASSETS.iconBreadcrumbChevron} alt="" className="svg-native" />
+              <Link to={`/san-pham?cat=${product.category}`}>{product.categoryLabel}</Link>
+              <img src={ASSETS.iconBreadcrumbChevron} alt="" className="svg-native" />
+              <strong>{breadcrumbName}</strong>
+            </nav>
 
-                  <div className="detail-gallery__badge" data-node-id="1001:1284">
-                    <span>ÉCLAIR ĐẶC TRƯNG</span>
-                  </div>
+            {/* Chi tiết và đặt bánh (1194:5275) */}
+            <div className="detail-hero-grid" data-node-id="1194:5275">
+              {/* Cột trái: Thư viện ảnh 3 góc (500px) */}
+              <div className="detail-gallery" data-node-id="1194:5277">
+                <div className="detail-gallery__main" data-node-id="1194:5278">
+                  {activeSlide === 0 && (
+                    <img
+                      src={product.detailImg}
+                      alt={product.fullName}
+                      className="detail-gallery__main-img"
+                    />
+                  )}
+                  {activeSlide === 1 && (
+                    <img
+                      src={product.detailImg}
+                      alt={`${product.fullName} — Cận cảnh lớp phủ`}
+                      className="detail-gallery__main-img detail-gallery__main-img--zoom"
+                    />
+                  )}
+                  {activeSlide === 2 && (
+                    <img
+                      src={ASSETS.detailBoxAtelier}
+                      alt="Hộp quà Atelier"
+                      className="detail-gallery__main-img"
+                    />
+                  )}
 
-                  <button
-                    type="button"
-                    className={`detail-gallery__wishlist ${
-                      isWishlisted ? 'detail-gallery__wishlist--active' : ''
-                    }`}
-                    onClick={() => {
-                      setIsWishlisted((v) => !v);
-                      showToast(
-                        !isWishlisted
-                          ? `Đã lưu ${product.fullName} vào danh sách yêu thích ♥`
-                          : 'Đã bỏ lưu khỏi danh sách yêu thích'
-                      );
-                    }}
-                    aria-label="Lưu bánh yêu thích"
-                    data-node-id="1001:1286"
-                  >
-                    <img src={ASSETS.iconWishlistHeart} alt="" className="svg-native" />
-                  </button>
-
-                  <div className="detail-gallery__counter" data-node-id="1001:1289">
-                    <span>{`0${activeThumb + 1} / 03`}</span>
-                  </div>
-                </div>
-
-                {/* 3 góc ảnh thu nhỏ */}
-                <div className="detail-gallery__thumbs" data-node-id="1001:1291">
-                  {gallerySlides.map((slide, i) => (
-                    <button
-                      key={slide.label}
-                      type="button"
-                      onClick={() => setActiveThumb(i as 0 | 1 | 2)}
-                      className={`detail-gallery__thumb ${
-                        activeThumb === i ? 'detail-gallery__thumb--active' : ''
-                      }`}
-                    >
-                      <div className="detail-gallery__thumb-img-wrap">
-                        <img
-                          src={slide.src}
-                          alt={slide.label}
-                          className={slide.zoomed ? 'detail-gallery__thumb-zoomed' : ''}
-                        />
-                      </div>
-                      <span className="detail-gallery__thumb-label">{slide.label}</span>
-                    </button>
-                  ))}
-                </div>
-
-                <p className="detail-gallery__quote" data-node-id="1001:1301">
-                  Một chút đắng, một chút ngọt. Rất nhiều yêu thương.
-                </p>
-              </div>
-
-              {/* Cột phải: Thông tin lựa chọn và đặt hàng 492px */}
-              <div className="detail-order" data-node-id="1001:1302">
-                <div className="detail-order__status-row" data-node-id="1001:1303">
-                  <span className="detail-order__origin-pill">ÉCLAIR • PARIS</span>
-                  <span className="detail-order__stock-pill">
-                    {(product.stockText || 'CÒN 8 CHIẾC').toUpperCase()}
+                  <span className="detail-gallery__badge" data-node-id="1194:5279">
+                    ÉCLAIR ĐẶC TRƯNG
+                  </span>
+                  <span className="detail-gallery__counter" data-node-id="1194:5281">
+                    0{activeSlide + 1} / 03
                   </span>
                 </div>
 
-                <h1 className="detail-order__title" data-node-id="1001:1308">
+                <div className="detail-gallery__thumbs" data-node-id="1194:5283">
+                  <button
+                    type="button"
+                    onClick={() => setActiveSlide(0)}
+                    className={`detail-thumb ${activeSlide === 0 ? 'is-active' : ''}`}
+                    data-node-id="1194:5284"
+                  >
+                    <img src={product.detailImg} alt="Toàn bộ chiếc bánh" />
+                    <span className="detail-thumb__label">Toàn bộ chiếc bánh</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setActiveSlide(1)}
+                    className={`detail-thumb ${activeSlide === 1 ? 'is-active' : ''}`}
+                    data-node-id="1194:5287"
+                  >
+                    <img
+                      src={product.detailImg}
+                      alt="Cận cảnh lớp phủ"
+                      className="detail-thumb__zoom"
+                    />
+                    <span className="detail-thumb__label">Cận cảnh lớp phủ</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setActiveSlide(2)}
+                    className={`detail-thumb ${activeSlide === 2 ? 'is-active' : ''}`}
+                    data-node-id="1194:5290"
+                  >
+                    <img src={ASSETS.detailBoxAtelier} alt="Hộp quà Atelier" />
+                    <span className="detail-thumb__label">Hộp quà Atelier</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Cột phải: Thông tin đặt bánh (492px) */}
+              <div className="detail-order" data-node-id="1194:5293">
+                <h1 className="detail-order__title" data-node-id="1194:5294">
                   {product.nameLines.map((line) => (
                     <span key={line}>{line}</span>
                   ))}
                 </h1>
 
-                <p className="detail-order__desc" data-node-id="1001:1309">
+                <p className="detail-order__desc" data-node-id="1194:5295">
                   {product.detailDescription}
                 </p>
 
-                <div className="detail-order__flavor-pills" data-node-id="1001:1345">
-                  <span className="detail-order__flavor-pill">70% GUANAJA</span>
-                  <span className="detail-order__flavor-pill detail-order__flavor-pill--wide">
-                    <span>ĐỘ NGỌT VỪA</span>
-                    <span className="detail-order__sweet-dots" aria-hidden="true">
-                      <span className="detail-order__sweet-dot" />
-                      <span className="detail-order__sweet-dot" />
-                      <span className="detail-order__sweet-dot detail-order__sweet-dot--empty" />
-                    </span>
-                  </span>
+                <div className="detail-order__price-row" data-node-id="1194:5296">
+                  <strong className="detail-order__price">{product.priceFormatted}</strong>
+                  <span className="detail-order__unit">/ 1 cái</span>
                 </div>
 
-                <div className="detail-order__price-row" data-node-id="1001:1310">
-                  <strong className="detail-order__price">
-                    {formatCurrencyVND(activePrice)}
-                  </strong>
-                  <span className="detail-order__unit">{unitSuffix}</span>
-                </div>
-
-                <div className="detail-order__divider" />
-
-                <div className="detail-order__packs" data-node-id="1001:1314">
-                  <span className="detail-order__packs-label">CHỌN QUY CÁCH</span>
-                  <div className="detail-order__packs-row">
-                    {(['1 CÁI', 'HỘP 4', 'HỘP 6'] as PackKey[]).map((pack) => (
-                      <button
-                        key={pack}
-                        type="button"
-                        onClick={() => setSelectedPack(pack)}
-                        className={`detail-order__pack-btn ${
-                          selectedPack === pack ? 'detail-order__pack-btn--active' : ''
-                        }`}
-                      >
-                        {pack}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="detail-order__action-row" data-node-id="1001:1323">
-                  <div className="detail-order__qty-box" data-node-id="1001:1324">
+                <div className="detail-order__actions" data-node-id="1194:5299">
+                  <div className="detail-order__qty-pill" data-node-id="1194:5300">
                     <button
                       type="button"
                       onClick={() => setQuantity((q) => Math.max(1, q - 1))}
@@ -232,8 +176,8 @@ export const ProductDetailPage: React.FC = () => {
                   <button
                     type="button"
                     className="detail-order__add-btn interactive-pill"
-                    onClick={() => addToCart(product, quantity, selectedPack, activePrice)}
-                    data-node-id="1001:1335"
+                    onClick={() => addToCart(product, quantity, '1 CÁI')}
+                    data-node-id="1194:5304"
                   >
                     <img src={ASSETS.iconDetailBag} alt="" className="svg-native" />
                     <span>THÊM VÀO GIỎ</span>
@@ -243,80 +187,75 @@ export const ProductDetailPage: React.FC = () => {
                 <button
                   type="button"
                   className="detail-order__buy-now interactive-pill"
-                  onClick={() => {
-                    addToCart(product, quantity, selectedPack, activePrice);
-                    openCart();
-                  }}
-                  data-node-id="1001:1340"
+                  onClick={handleBuyNow}
+                  data-node-id="1194:5307"
                 >
-                  {'MUA NGAY  →'}
+                  MUA NGAY  →
                 </button>
 
-                <div className="detail-order__delivery-note" data-node-id="1001:1342">
+                <div className="detail-order__delivery-note" data-node-id="1194:5309">
                   <strong>Giao tận nơi hoặc nhận tại cửa hàng</strong>
-                  <p>Chọn địa chỉ và thời gian nhận khi thanh toán.</p>
+                  <span>Chọn địa chỉ và thời gian nhận khi thanh toán.</span>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* BA CAM KẾT TỪ BẾP BÁNH (1001:1246) */}
-        <section className="detail-commitments" data-node-id="1001:1246">
+        {/* BA CAM KẾT TỪ BẾP BÁNH (1194:5312) */}
+        <section className="detail-commitments" data-node-id="1194:5312">
           <div className="section-inner-1440">
-            <div className="detail-commitments__bar" data-node-id="1001:1350">
+            <div className="detail-commitments__bar" data-node-id="1194:5313">
               <div className="detail-commitments__item">
-                <strong>01</strong>
-                <div>
-                  <h4>NƯỚNG THỦ CÔNG</h4>
-                  <p>Từng mẻ nhỏ, mỗi ngày</p>
+                <span className="detail-commitments__num">01</span>
+                <div className="detail-commitments__text">
+                  <strong>NƯỚNG THỦ CÔNG</strong>
+                  <span>Từng mẻ nhỏ, mỗi ngày</span>
                 </div>
               </div>
-
               <div className="detail-commitments__item">
-                <strong>02</strong>
-                <div>
-                  <h4>NGUYÊN LIỆU TUYỂN CHỌN</h4>
-                  <p>Bơ Pháp &amp; cacao Grand Cru</p>
+                <span className="detail-commitments__num">02</span>
+                <div className="detail-commitments__text">
+                  <strong>NGUYÊN LIỆU TUYỂN CHỌN</strong>
+                  <span>Bơ Pháp &amp; cacao Grand Cru</span>
                 </div>
               </div>
-
               <div className="detail-commitments__item">
-                <strong>03</strong>
-                <div>
-                  <h4>GÓI GHÉM CHỈN CHU</h4>
-                  <p>Cho mình hay người thương</p>
+                <span className="detail-commitments__num">03</span>
+                <div className="detail-commitments__text">
+                  <strong>GÓI GHÉM CHỈN CHU</strong>
+                  <span>Cho mình hay người thương</span>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* CÂU CHUYỆN VỊ & THÔNG TIN SẢN PHẨM (1001:1247) */}
-        <section className="detail-specs" data-node-id="1001:1247">
+        {/* THÔNG TIN CHIẾC BÁNH (1194:5329) */}
+        <section className="detail-story" data-node-id="1194:5329">
           <div className="section-inner-1440">
-            <div className="detail-specs__grid" data-node-id="1001:1366">
-              <div className="detail-specs__left" data-node-id="1001:1367">
-                <span className="detail-specs__eyebrow">TỪ BẾP BÁNH ECLERO</span>
-                <h2 className="detail-specs__headline">
+            <div className="detail-story__grid" data-node-id="1194:5330">
+              <div className="detail-story__left" data-node-id="1194:5331">
+                <p className="detail-story__eyebrow">TỪ BẾP BÁNH ECLERO</p>
+                <h2 className="detail-story__headline">
                   <span>GIÒN TAN.</span>
                   <span>MƯỢT MÀ.</span>
                   <span>ĐẬM VỊ CACAO.</span>
                 </h2>
-                <p className="detail-specs__body">
+                <p className="detail-story__copy">
                   Một phiên bản cổ điển dành cho người mê sô-cô-la. Lớp vỏ giòn nhẹ mở đầu, kem
                   Guanaja mềm mượt theo sau, để lại dư vị cacao đậm và chút ngọt vừa vặn.
                 </p>
-                <p className="detail-specs__script">
+                <p className="detail-story__script">
                   Thêm một tách cà phê, trọn một buổi chiều.
                 </p>
               </div>
 
-              <div className="detail-specs__right" data-node-id="1001:1372">
-                <div className="detail-specs__block">
-                  <div className="detail-specs__block-title">
-                    <span>01</span>
-                    <h3>KẾT CẤU &amp; HƯƠNG VỊ</h3>
+              <div className="detail-story__right" data-node-id="1194:5336">
+                <div className="detail-spec-item">
+                  <div className="detail-spec-item__head">
+                    <span className="detail-spec-item__num">01</span>
+                    <strong>KẾT CẤU &amp; HƯƠNG VỊ</strong>
                   </div>
                   <p>
                     Vỏ su nướng giòn hai lửa, nhân kem sô-cô-la đen 70% Guanaja và lớp tráng gương
@@ -324,10 +263,10 @@ export const ProductDetailPage: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="detail-specs__block">
-                  <div className="detail-specs__block-title">
-                    <span>02</span>
-                    <h3>THÀNH PHẦN NỔI BẬT</h3>
+                <div className="detail-spec-item">
+                  <div className="detail-spec-item__head">
+                    <span className="detail-spec-item__num">02</span>
+                    <strong>THÀNH PHẦN NỔI BẬT</strong>
                   </div>
                   <p>
                     Sô-cô-la Valrhona, bơ Pháp và kem custard. Có chứa lúa mì, trứng và sữa; vui
@@ -335,10 +274,10 @@ export const ProductDetailPage: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="detail-specs__block">
-                  <div className="detail-specs__block-title">
-                    <span>03</span>
-                    <h3>BẢO QUẢN &amp; THƯỞNG THỨC</h3>
+                <div className="detail-spec-item">
+                  <div className="detail-spec-item__head">
+                    <span className="detail-spec-item__num">03</span>
+                    <strong>BẢO QUẢN &amp; THƯỞNG THỨC</strong>
                   </div>
                   <p>
                     Giữ lạnh sau khi nhận và dùng sớm để cảm nhận lớp kem mượt, vỏ bánh giòn ngon.
@@ -350,19 +289,17 @@ export const ProductDetailPage: React.FC = () => {
           </div>
         </section>
 
-        {/* BANNER NGUYÊN LIỆU ĐỎ CRIMSON (1001:1248) */}
-        <section className="detail-ingredient" data-node-id="1001:1248">
+        {/* CÂU CHUYỆN NGUYÊN LIỆU (1194:5355) */}
+        <section className="detail-ingredient" data-node-id="1194:5355">
           <div className="section-inner-1440">
-            <div className="detail-ingredient__card" data-node-id="1001:1391">
-              <div className="detail-ingredient__left" data-node-id="1001:1392">
-                <span className="detail-ingredient__eyebrow">
-                  KHÔNG ĐƯỜNG TẮT. CHỈ CÓ TÂM HUYẾT.
-                </span>
+            <div className="detail-ingredient__card" data-node-id="1194:5356">
+              <div className="detail-ingredient__left" data-node-id="1194:5357">
+                <p className="detail-ingredient__eyebrow">KHÔNG ĐƯỜNG TẮT. CHỈ CÓ TÂM HUYẾT.</p>
                 <h2 className="detail-ingredient__headline">
                   <span>ĐẮNG MỘT CHÚT.</span>
                   <span>THƯƠNG RẤT NHIỀU.</span>
                 </h2>
-                <p className="detail-ingredient__body">
+                <p className="detail-ingredient__desc">
                   Ganache sô-cô-la Valrhona và bơ Pháp là khởi đầu. Phần còn lại là sự kiên nhẫn
                   trong từng mẻ nướng, từng lần bơm kem và từng nét phủ gương.
                 </p>
@@ -379,82 +316,90 @@ export const ProductDetailPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="detail-ingredient__photo-wrap" data-node-id="1001:1403">
+              <div className="detail-ingredient__photo" data-node-id="1194:5368">
                 <img src={ASSETS.detailNormandyButter} alt="Bơ tươi Normandy" />
-                <div className="detail-ingredient__photo-pill">
-                  <span>BƠ TƯƠI NORMANDY • THƠM NGẬY TỪ NGUYÊN BẢN</span>
-                </div>
+                <span className="detail-ingredient__caption">
+                  BƠ TƯƠI NORMANDY • THƠM NGẬY TỪ NGUYÊN BẢN
+                </span>
               </div>
             </div>
           </div>
         </section>
 
-        {/* CÓ THỂ BẠN CŨNG THÍCH (1001:1249) */}
-        <section className="detail-related" data-node-id="1001:1249">
-          <div className="section-inner-1440 detail-related__inner">
-            <div className="detail-related__header" data-node-id="1001:1406">
+        {/* CÓ THỂ BẠN CŨNG THÍCH (1194:5371) */}
+        <section className="detail-recommend" data-node-id="1194:5371">
+          <div className="section-inner-1440">
+            <div className="detail-recommend__header" data-node-id="1194:5372">
               <div>
-                <span className="detail-related__eyebrow">THÊM MỘT VỊ, THÊM MỘT NIỀM VUI</span>
-                <h2 className="detail-related__title">CÓ THỂ BẠN CŨNG THÍCH</h2>
+                <p className="detail-recommend__eyebrow">THÊM MỘT VỊ, THÊM MỘT NIỀM VUI</p>
+                <h2 className="detail-recommend__title">CÓ THỂ BẠN CŨNG THÍCH</h2>
               </div>
 
-              <Link to="/san-pham" className="detail-related__viewall">
+              <Link to="/san-pham" className="detail-recommend__menu-link">
                 <span>XEM THỰC ĐƠN</span>
                 <img src={ASSETS.iconArrowRightDark} alt="" className="svg-native" />
               </Link>
             </div>
 
-            <div className="detail-related__grid" data-node-id="1001:1414">
-              {relatedProducts.map((item) => (
-                <article key={item.id} className="detail-rec-card interactive-card">
-                  <Link
-                    to={`/chi-tiet-san-pham/${item.slug}`}
-                    className="detail-rec-card__img-wrap"
-                  >
-                    <img src={item.recImg || item.detailImg} alt={item.fullName} />
-                  </Link>
-
-                  <div className="detail-rec-card__body">
-                    <span className="detail-rec-card__eyebrow">{item.recEyebrow}</span>
-                    <Link
-                      to={`/chi-tiet-san-pham/${item.slug}`}
-                      className="detail-rec-card__name"
-                    >
-                      {item.id === 'salted-butter-caramel' ? (
-                        <>
-                          <span>CARAMEL</span>
-                          <span>MUỐI GUÉRANDE</span>
-                        </>
-                      ) : item.id === 'croissant-normandy' ? (
-                        <>
-                          <span>CROISSANT</span>
-                          <span>BƠ NORMANDY</span>
-                        </>
-                      ) : (
-                        item.nameLines.map((l) => <span key={l}>{l}</span>)
-                      )}
-                    </Link>
-
-                    <p className="detail-rec-card__desc">
-                      {item.catalogSummaryLines.join(' ').replace('…', '.')}
-                    </p>
-
-                    <div className="detail-rec-card__price-row">
-                      <strong>{item.priceFormatted}</strong>
-                      <span>/ cái</span>
+            <div className="detail-recommend__grid" data-node-id="1194:5379">
+              {recommendedList.map((rec) => {
+                const rQty = getRecQty(rec.id);
+                return (
+                  <article key={rec.id} className="catalog-card interactive-card">
+                    <div className="catalog-card__top">
+                      <Link
+                        to={`/chi-tiet-san-pham/${rec.slug}`}
+                        className="catalog-card__photo"
+                      >
+                        <img src={rec.catalogImg} alt={rec.fullName} />
+                      </Link>
+                      <Link
+                        to={`/chi-tiet-san-pham/${rec.slug}`}
+                        className="catalog-card__title"
+                      >
+                        {rec.fullName}
+                      </Link>
+                      <p className="catalog-card__desc">{rec.catalogSummary}</p>
                     </div>
 
-                    <button
-                      type="button"
-                      className="detail-rec-card__btn interactive-pill"
-                      onClick={() => addToCart(item, 1, '1 CÁI')}
-                    >
-                      <span>THÊM VÀO GIỎ</span>
-                      <img src={ASSETS.iconCardBagSmall} alt="" className="svg-native" />
-                    </button>
-                  </div>
-                </article>
-              ))}
+                    <div className="catalog-card__bottom">
+                      <div className="catalog-card__price-row">
+                        <div className="catalog-card__price-line">
+                          <strong className="catalog-card__price">{rec.priceFormatted}</strong>
+                          <span className="catalog-card__unit">/ cái</span>
+                        </div>
+
+                        <div className="catalog-card__stepper">
+                          <button
+                            type="button"
+                            onClick={() => adjustRecQty(rec.id, -1)}
+                            aria-label="Giảm"
+                          >
+                            -
+                          </button>
+                          <span>{rQty}</span>
+                          <button
+                            type="button"
+                            onClick={() => adjustRecQty(rec.id, 1)}
+                            aria-label="Tăng"
+                          >
+                            +
+                          </button>
+                        </div>
+                      </div>
+
+                      <button
+                        type="button"
+                        className="catalog-card__add-btn interactive-pill"
+                        onClick={() => addToCart(rec, rQty, '1 CÁI')}
+                      >
+                        <span>THÊM VÀO GIỎ</span>
+                        <img src={ASSETS.iconCardShoppingBag} alt="" className="svg-native" />
+                      </button>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>

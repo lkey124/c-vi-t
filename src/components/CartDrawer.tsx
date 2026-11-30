@@ -17,7 +17,6 @@ export const CartDrawer: React.FC = () => {
     openSearch,
     updateQuantity,
     removeItem,
-    showToast,
   } = useCart();
 
   const [query, setQuery] = useState('');
@@ -56,12 +55,12 @@ export const CartDrawer: React.FC = () => {
           <aside
             className="cart-drawer"
             onClick={(e) => e.stopPropagation()}
-            aria-label="Giỏ bánh của bạn"
+            aria-label="Giỏ hàng của bạn"
           >
             <div className="cart-drawer__header">
               <div>
-                <p className="cart-drawer__eyebrow">ATELIER PÂTISSERIE</p>
-                <h3 className="cart-drawer__title">GIỎ BÁNH ({totalCount})</h3>
+                <p className="cart-drawer__eyebrow">TIỆM BÁNH CỔ VIỆT</p>
+                <h3 className="cart-drawer__title">GIỎ HÀNG ({totalCount})</h3>
               </div>
               <button type="button" className="cart-drawer__close" onClick={closeCart}>
                 ✕
@@ -71,7 +70,7 @@ export const CartDrawer: React.FC = () => {
             <div className="cart-drawer__body">
               {items.length === 0 ? (
                 <div className="cart-drawer__empty">
-                  <p>Giỏ bánh của bạn hiện đang trống.</p>
+                  <p>Giỏ hàng của bạn hiện đang trống.</p>
                   <button
                     type="button"
                     className="cart-drawer__explore-btn"
@@ -80,14 +79,14 @@ export const CartDrawer: React.FC = () => {
                       navigate('/san-pham');
                     }}
                   >
-                    KHÁM PHÁ THỰC ĐƠN ♥
+                    KHÁM PHÁ SẢN PHẨM →
                   </button>
                 </div>
               ) : (
                 items.map((entry) => (
                   <div key={entry.key} className="cart-drawer__item">
                     <img
-                      src={entry.product.detailImg}
+                      src={entry.product.catalogImg}
                       alt={entry.product.fullName}
                       className="cart-drawer__item-img"
                     />
@@ -103,7 +102,9 @@ export const CartDrawer: React.FC = () => {
                           Xóa
                         </button>
                       </div>
-                      <span className="cart-drawer__item-pack">Quy cách: {entry.packLabel}</span>
+                      <span className="cart-drawer__item-pack">
+                        {formatCurrencyVND(entry.unitPrice)} / cái
+                      </span>
                       <div className="cart-drawer__item-bottom">
                         <span className="cart-drawer__item-price">
                           {formatCurrencyVND(entry.unitPrice * entry.quantity)}
@@ -127,7 +128,7 @@ export const CartDrawer: React.FC = () => {
             {items.length > 0 && (
               <div className="cart-drawer__footer">
                 <div className="cart-drawer__summary-row">
-                  <span>Tạm tính ({totalCount} món)</span>
+                  <span>Tạm tính ({totalCount} sản phẩm)</span>
                   <strong>{formatCurrencyVND(totalAmount)}</strong>
                 </div>
                 <button
@@ -135,10 +136,10 @@ export const CartDrawer: React.FC = () => {
                   className="cart-drawer__checkout-btn interactive-pill"
                   onClick={() => {
                     closeCart();
-                    showToast('Đơn đặt bánh của bạn đã được ghi nhận! Bếp sẽ liên hệ xác nhận ngay.');
+                    navigate('/thanh-toan');
                   }}
                 >
-                  ĐẶT BÁNH NGAY • {formatCurrencyVND(totalAmount)} ♥
+                  TIẾN HÀNH THANH TOÁN • {formatCurrencyVND(totalAmount)}
                 </button>
               </div>
             )}
@@ -180,7 +181,7 @@ export const CartDrawer: React.FC = () => {
                     navigate(`/chi-tiet-san-pham/${item.slug}`);
                   }}
                 >
-                  <img src={item.detailImg} alt={item.fullName} />
+                  <img src={item.catalogImg} alt={item.fullName} />
                   <div className="search-dialog__result-text">
                     <strong>{item.fullName}</strong>
                     <span>{item.detailDescription}</span>
