@@ -18,8 +18,8 @@
 
 .about-hero__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 460px;
-  gap: 50px;
+  grid-template-columns: minmax(0, 1fr) 540px;
+  gap: 48px;
   align-items: center;
 }
 
@@ -34,13 +34,13 @@
   flex-direction: column;
   font-family: var(--font-editorial);
   font-weight: 800;
-  font-size: 44px;
-  line-height: 55px;
+  font-size: 46px;
+  line-height: 56px;
   color: var(--brand-red);
 }
 
 .about-hero__p {
-  max-width: 500px;
+  max-width: 560px;
   font-family: var(--font-editorial);
   font-weight: 400;
   font-size: 16px;
@@ -58,7 +58,7 @@
 }
 
 .about-hero__photo {
-  width: 460px;
+  width: 540px;
   height: 512px;
   border-radius: var(--radius-20);
   overflow: hidden;

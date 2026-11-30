@@ -1,24 +1,24 @@
 /* ==========================================================================
-   TRANG CHI TIẾT SẢN PHẨM (NODE 1194:4230) — PIXEL-PERFECT THEO FIGMA V2
+   TRANG CHI TIẾT SẢN PHẨM (NODE 1245:1675) — CĂN THẲNG LƯỚI 1200PX
    ========================================================================== */
 
 .detail-hero-wrap {
   background-color: var(--surface-cream);
-  padding-top: 24px;
-  padding-bottom: 36px;
+  padding-top: 28px;
+  padding-bottom: 48px;
 }
 
 .detail-breadcrumb {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 14px;
   flex-wrap: wrap;
   min-height: 24px;
-  margin-bottom: 24px;
-  font-family: var(--font-sans);
-  font-size: 12px;
-  line-height: 18px;
-  color: var(--eclero-brown-muted);
+  margin-bottom: 28px;
+  font-family: var(--font-editorial);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text-secondary-warm);
 }
 
 .detail-breadcrumb a:hover {
@@ -30,23 +30,24 @@
   color: var(--text-primary-dark);
 }
 
+/* 588px + 24px + 588px = 1200px */
 .detail-hero-grid {
   display: grid;
-  grid-template-columns: 500px minmax(0, 1fr);
-  gap: 48px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
   align-items: start;
 }
 
 .detail-gallery {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 16px;
 }
 
 .detail-gallery__main {
   width: 100%;
-  height: 446px;
-  border-radius: var(--radius-25);
+  height: 524px;
+  border-radius: var(--radius-24);
   overflow: hidden;
   position: relative;
   background-color: var(--eclero-cream-bg);
@@ -57,37 +58,14 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.35s var(--ease-smooth);
-}
-
-.detail-gallery__main-img--zoom {
-  transform: scale(1.45);
-}
-
-.detail-gallery__badge {
-  position: absolute;
-  left: 20px;
-  top: 20px;
-  height: 30px;
-  padding: 0 18px;
-  border-radius: var(--radius-55);
-  background-color: var(--text-primary-dark);
-  color: #ffffff;
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 12px;
-  line-height: 18px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .detail-gallery__counter {
   position: absolute;
   right: 20px;
   bottom: 20px;
-  width: 72px;
-  height: 28px;
+  width: 76px;
+  height: 30px;
   border-radius: var(--radius-55);
   background-color: #ffffff;
   color: var(--text-primary-dark);
@@ -97,20 +75,28 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  box-shadow: var(--shadow-btn);
 }
 
+/* 3 ảnh nhỏ × 180px + 2 × 24px = 588px */
 .detail-gallery__thumbs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 15px;
+  gap: 24px;
 }
 
 .detail-thumb {
-  height: 104px;
-  border-radius: var(--radius-20);
+  height: 108px;
+  border-radius: var(--radius-16);
   overflow: hidden;
   position: relative;
   border: 2px solid transparent;
+  background-color: var(--eclero-cream-bg);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.detail-thumb:hover {
+  transform: translateY(-2px);
 }
 
 .detail-thumb.is-active {
@@ -124,31 +110,12 @@
   display: block;
 }
 
-.detail-thumb__zoom {
-  transform: scale(1.55);
-}
-
-.detail-thumb__label {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 25px;
-  background-color: rgba(255, 255, 255, 0.94);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 10px;
-  color: var(--text-primary-dark);
-}
-
-/* Cột đặt bánh bên phải */
+/* Cột đặt bánh bên phải (588px) */
 .detail-order {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 22px;
+  padding-top: 8px;
 }
 
 .detail-order__title {
@@ -156,18 +123,18 @@
   flex-direction: column;
   font-family: var(--font-editorial);
   font-weight: 800;
-  font-size: 52px;
-  line-height: 62px;
+  font-size: 48px;
+  line-height: 58px;
   letter-spacing: -0.96px;
   color: var(--text-primary-dark);
 }
 
 .detail-order__desc {
-  font-family: var(--font-sans);
+  font-family: var(--font-editorial);
   font-weight: 400;
   font-size: 16px;
-  line-height: 25px;
-  color: var(--eclero-brown-muted);
+  line-height: 26px;
+  color: var(--text-secondary-warm);
 }
 
 .detail-order__price-row {
@@ -179,21 +146,22 @@
 .detail-order__price {
   font-family: var(--font-editorial);
   font-weight: 800;
-  font-size: 34px;
+  font-size: 36px;
   line-height: 44px;
   color: var(--brand-red);
 }
 
 .detail-order__unit {
-  font-family: var(--font-sans);
-  font-size: 13px;
-  line-height: 20px;
-  color: var(--eclero-brown-muted);
+  font-family: var(--font-editorial);
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--text-secondary-warm);
 }
 
+/* 132px + 24px + 432px = 588px */
 .detail-order__actions {
   display: flex;
-  gap: 15px;
+  gap: 24px;
   height: 56px;
 }
 
@@ -201,6 +169,7 @@
   width: 132px;
   height: 56px;
   background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-55);
   display: flex;
   align-items: center;
@@ -220,9 +189,9 @@
 .detail-order__qty-pill span {
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text-primary-dark);
-  min-width: 16px;
+  min-width: 18px;
   text-align: center;
 }
 
@@ -235,10 +204,12 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  font-family: var(--font-sans);
+  font-family: var(--font-editorial);
   font-weight: 700;
   font-size: 14px;
+  letter-spacing: 0.4px;
   color: #ffffff;
+  box-shadow: var(--shadow-cta-lg);
 }
 
 .detail-order__buy-now {
@@ -246,8 +217,8 @@
   height: 48px;
   border-radius: var(--radius-55);
   background-color: var(--surface-cream);
-  border: 1px solid var(--text-primary-dark);
-  font-family: var(--font-sans);
+  border: 1.5px solid var(--text-primary-dark);
+  font-family: var(--font-editorial);
   font-weight: 700;
   font-size: 14px;
   color: var(--text-primary-dark);
@@ -261,83 +232,35 @@
 }
 
 .detail-order__delivery-note {
+  padding-top: 6px;
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
 .detail-order__delivery-note strong {
-  font-family: var(--font-sans);
+  font-family: var(--font-editorial);
   font-weight: 700;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--text-primary-dark);
 }
 
 .detail-order__delivery-note span {
-  font-family: var(--font-sans);
-  font-size: 12px;
-  color: var(--eclero-brown-muted);
+  font-family: var(--font-editorial);
+  font-size: 13px;
+  color: var(--text-secondary-warm);
 }
 
-/* Ba cam kết từ bếp bánh */
-.detail-commitments {
-  background-color: #ffffff;
-  padding-top: 40px;
-}
-
-.detail-commitments__bar {
-  background-color: var(--surface-sand);
-  border-radius: var(--radius-20);
-  min-height: 64px;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.detail-commitments__item {
-  padding: 12px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
-}
-
-.detail-commitments__num {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 26px;
-  line-height: 39px;
-  color: var(--brand-red);
-}
-
-.detail-commitments__text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  font-family: var(--font-sans);
-  font-size: 12px;
-  line-height: 18px;
-}
-
-.detail-commitments__text strong {
-  font-weight: 700;
-  color: var(--text-primary-dark);
-}
-
-.detail-commitments__text span {
-  color: var(--eclero-brown-muted);
-}
-
-/* Thông tin chiếc bánh */
+/* Thông tin chiếc bánh (486px + 24px + 690px = 1200px) */
 .detail-story {
   background-color: #ffffff;
-  padding-top: 48px;
-  padding-bottom: 24px;
+  padding: 64px 0 40px;
 }
 
 .detail-story__grid {
   display: grid;
-  grid-template-columns: 420px minmax(0, 1fr);
-  gap: 60px;
+  grid-template-columns: 486px minmax(0, 1fr);
+  gap: 24px;
   align-items: start;
 }
 
@@ -345,13 +268,15 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
+  padding-right: 24px;
 }
 
 .detail-story__eyebrow {
-  font-family: var(--font-sans);
+  font-family: var(--font-editorial);
   font-weight: 700;
-  font-size: 11px;
-  line-height: 17px;
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: 0.5px;
   color: var(--brand-red);
 }
 
@@ -366,29 +291,31 @@
 }
 
 .detail-story__copy {
-  font-family: var(--font-sans);
+  font-family: var(--font-editorial);
   font-size: 15px;
-  line-height: 24px;
-  color: var(--eclero-brown-muted);
+  line-height: 25px;
+  color: var(--text-secondary-warm);
 }
 
 .detail-story__script {
-  font-family: var(--font-script);
-  font-weight: 700;
-  font-size: 25px;
-  line-height: 38px;
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  font-style: italic;
+  font-size: 16px;
+  line-height: 26px;
   color: var(--brand-red);
 }
 
 .detail-story__right {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 22px;
 }
 
 .detail-spec-item {
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--eclero-border-stone);
+  background-color: var(--surface-soft);
+  border-radius: var(--radius-16);
+  padding: 20px 24px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -397,15 +324,16 @@
 .detail-spec-item__head {
   display: flex;
   align-items: center;
-  gap: 15px;
-  font-family: var(--font-sans);
+  gap: 14px;
+  font-family: var(--font-editorial);
   font-weight: 700;
-  font-size: 12px;
-  line-height: 18px;
+  font-size: 14px;
+  line-height: 20px;
 }
 
 .detail-spec-item__num {
   color: var(--brand-red);
+  font-weight: 800;
 }
 
 .detail-spec-item__head strong {
@@ -413,140 +341,32 @@
 }
 
 .detail-spec-item p {
-  font-family: var(--font-sans);
+  font-family: var(--font-editorial);
   font-size: 14px;
   line-height: 23px;
-  color: var(--eclero-brown-muted);
+  color: var(--text-secondary-warm);
 }
 
-/* Câu chuyện nguyên liệu */
-.detail-ingredient {
-  background-color: #ffffff;
-  padding: 24px 0;
-}
-
-.detail-ingredient__card {
-  background-color: var(--brand-red);
-  border-radius: var(--radius-25);
-  padding: 40px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 448px;
-  gap: 40px;
-  align-items: center;
-}
-
-.detail-ingredient__left {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
-.detail-ingredient__eyebrow {
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 11px;
-  line-height: 17px;
-  color: var(--eclero-gold);
-}
-
-.detail-ingredient__headline {
-  display: flex;
-  flex-direction: column;
-  font-family: var(--font-editorial);
-  font-weight: 800;
-  font-size: 36px;
-  line-height: 44px;
-  color: #ffffff;
-}
-
-.detail-ingredient__desc {
-  max-width: 420px;
-  font-family: var(--font-sans);
-  font-size: 15px;
-  line-height: 24px;
-  color: #ffffff;
-}
-
-.detail-ingredient__stats {
-  padding-top: 4px;
-  display: flex;
-  gap: 20px;
-}
-
-.detail-ingredient__stats > div {
-  width: 180px;
-  display: flex;
-  flex-direction: column;
-}
-
-.detail-ingredient__stats strong {
-  font-family: var(--font-editorial);
-  font-weight: 800;
-  font-size: 22px;
-  line-height: 30px;
-  color: var(--eclero-gold);
-}
-
-.detail-ingredient__stats span {
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 11px;
-  line-height: 17px;
-  color: #ffffff;
-}
-
-.detail-ingredient__photo {
-  height: 304px;
-  border-radius: var(--radius-20);
-  overflow: hidden;
-  position: relative;
-}
-
-.detail-ingredient__photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.detail-ingredient__caption {
-  position: absolute;
-  left: 24px;
-  right: 24px;
-  bottom: 24px;
-  height: 28px;
-  border-radius: var(--radius-55);
-  background-color: var(--text-primary-dark);
-  color: #ffffff;
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
-
-/* Có thể bạn cũng thích */
+/* Có thể bạn cũng thích: 4 cột × 282px + 3 × 24px = 1200px */
 .detail-recommend {
   background-color: #ffffff;
   padding-top: 32px;
-  padding-bottom: 64px;
+  padding-bottom: 72px;
 }
 
 .detail-recommend__header {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
-  margin-bottom: 32px;
+  margin-bottom: 36px;
 }
 
 .detail-recommend__eyebrow {
-  font-family: var(--font-sans);
+  font-family: var(--font-editorial);
   font-weight: 700;
-  font-size: 11px;
-  line-height: 17px;
+  font-size: 12px;
+  line-height: 18px;
   color: var(--brand-red);
   margin-bottom: 8px;
 }
@@ -563,9 +383,9 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: var(--font-sans);
+  font-family: var(--font-editorial);
   font-weight: 700;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--text-primary-dark);
   white-space: nowrap;
 }
@@ -577,21 +397,14 @@
 .detail-recommend__grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.detail-recommend__grid .catalog-card {
-  width: 100%;
+  gap: 24px;
 }
 
 @media (max-width: 1180px) {
-  .detail-hero-grid {
+  .detail-story__grid {
     grid-template-columns: 1fr 1fr;
-    gap: 32px;
   }
-  .detail-ingredient__card {
-    grid-template-columns: 1fr;
-  }
+
   .detail-recommend__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -603,71 +416,54 @@
     grid-template-columns: 1fr;
     gap: 28px;
   }
-  .detail-commitments__bar {
-    grid-template-columns: 1fr;
-    padding: 8px 0;
-  }
-  .detail-commitments__item {
-    justify-content: flex-start;
+
+  .detail-story__left {
+    padding-right: 0;
   }
 }
 
 @media (max-width: 640px) {
   .detail-gallery__main {
-    height: 300px;
+    height: 320px;
   }
+
   .detail-gallery__thumbs {
-    gap: 8px;
+    gap: 10px;
   }
+
   .detail-thumb {
-    height: 82px;
-    border-radius: var(--radius-12);
+    height: 84px;
   }
-  .detail-thumb__label {
-    font-size: 9px;
-    height: 22px;
-  }
+
   .detail-order__title {
-    font-size: 36px;
-    line-height: 44px;
+    font-size: 34px;
+    line-height: 42px;
   }
+
   .detail-order__actions {
     flex-direction: column;
     height: auto;
+    gap: 12px;
   }
+
   .detail-order__qty-pill,
   .detail-order__add-btn {
     width: 100%;
     height: 50px;
   }
+
   .detail-story__headline,
-  .detail-ingredient__headline,
   .detail-recommend__title {
     font-size: 28px;
     line-height: 36px;
   }
-  .detail-ingredient__card {
-    padding: 24px 16px;
-  }
-  .detail-ingredient__stats > div {
-    width: auto;
-    flex: 1;
-  }
-  .detail-ingredient__photo {
-    height: 220px;
-  }
-  .detail-ingredient__caption {
-    left: 10px;
-    right: 10px;
-    bottom: 10px;
-    font-size: 9px;
-    padding: 0 8px;
-  }
+
   .detail-recommend__header {
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
   }
+
   .detail-recommend__grid {
     grid-template-columns: 1fr;
   }

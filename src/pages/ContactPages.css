@@ -86,9 +86,8 @@
 
 .contact-form-section__grid {
   display: grid;
-  grid-template-columns: minmax(0, 656px) 356px;
-  justify-content: space-between;
-  gap: 28px;
+  grid-template-columns: minmax(0, 1fr) 416px;
+  gap: 32px;
   align-items: start;
 }
 
@@ -724,8 +723,8 @@
 
 .faq-body-section__grid {
   display: grid;
-  grid-template-columns: 340px minmax(0, 1fr);
-  gap: 44px;
+  grid-template-columns: 384px minmax(0, 1fr);
+  gap: 24px;
   align-items: start;
 }
 
@@ -786,27 +785,27 @@
   font-weight: 600;
 }
 
-/* Banner hỗ trợ đen dùng chung */
+/* Banner hỗ trợ đỏ son dùng chung chuẩn Figma v3 (1245:3200) */
 .contact-support-wrap {
   background-color: #ffffff;
   padding: 22px 0 48px;
 }
 
 .contact-support-card {
-  background-color: var(--eclero-espresso);
+  background-color: var(--brand-red);
   border-radius: var(--radius-24);
-  min-height: 166px;
-  padding: 32px 28px;
+  min-height: 156px;
+  padding: 34px 32px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 32px;
 }
 
 .contact-support-card__text {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .contact-support-card__text h2 {
@@ -821,7 +820,7 @@
   font-family: var(--font-editorial);
   font-size: 14px;
   line-height: 23px;
-  color: #d6cfc4;
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .contact-support-card__btn {

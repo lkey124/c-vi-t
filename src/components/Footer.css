@@ -14,33 +14,19 @@
 }
 
 .brand-strip__home-track {
+  max-width: var(--canvas-max-width);
+  width: 100%;
+  padding: 0 var(--container-padding-x);
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 45px;
+  justify-content: space-between;
+  gap: 32px;
   white-space: nowrap;
 }
 
 .brand-strip__word {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 16px;
-  line-height: 24px;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
-  color: #ffffff;
-}
-
-.brand-strip__products-track {
-  max-width: var(--canvas-max-width);
-  width: 100%;
-  padding: 0 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 36px;
-  white-space: nowrap;
   font-family: var(--font-condensed-black);
+  font-weight: 400;
   font-size: 16px;
   line-height: 24px;
   letter-spacing: 1.6px;
@@ -48,25 +34,7 @@
   color: #ffffff;
 }
 
-.brand-strip__detail-inner {
-  max-width: var(--canvas-max-width);
-  width: 100%;
-  padding: 0 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 36px;
-  white-space: nowrap;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 16px;
-  line-height: 24px;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-  color: #ffffff;
-}
-
-/* Chân trang */
+/* Chân trang chính */
 .site-footer {
   width: 100%;
   background-color: var(--eclero-espresso);
@@ -85,7 +53,7 @@
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 20px;
-  padding-bottom: 49px;
+  padding-bottom: 48px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -99,48 +67,18 @@
 }
 
 .site-footer__brand-heading {
-  display: flex;
-  align-items: center;
-  gap: 54px;
-}
-
-.site-footer__logo-svg {
-  width: 89.5px;
-  height: 32px;
-}
-
-.site-footer__brand-sub-group {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-}
-
-.site-footer__brand-slash {
-  font-family: var(--font-sans);
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 24px;
-  color: rgba(255, 255, 255, 0.4);
-}
-
-.site-footer__brand-sub {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 12px;
-  line-height: 16px;
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
-  color: var(--eclero-gold);
 }
 
 .site-footer__mission {
   max-width: 384px;
-  padding-bottom: 8px;
-  font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: 12px;
-  line-height: 19.5px;
-  color: rgba(255, 255, 255, 0.7);
+  padding-bottom: 6px;
+  font-family: var(--font-condensed);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .site-footer__status-pill {
@@ -161,7 +99,7 @@
 }
 
 .site-footer__status-text {
-  font-family: var(--font-sans);
+  font-family: var(--font-condensed);
   font-weight: 700;
   font-size: 12px;
   line-height: 16px;
@@ -179,9 +117,9 @@
 }
 
 .site-footer__col-title {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 14px;
+  font-family: var(--font-condensed-black);
+  font-weight: 400;
+  font-size: 16px;
   line-height: 20px;
   letter-spacing: 0.7px;
   text-transform: uppercase;
@@ -200,11 +138,11 @@
 }
 
 .site-footer__list a {
-  font-family: var(--font-sans);
+  font-family: var(--font-condensed);
   font-weight: 400;
-  font-size: 12px;
-  line-height: 16px;
-  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  line-height: 18px;
+  color: rgba(255, 255, 255, 0.74);
   transition: color 0.2s ease;
 }
 
@@ -221,32 +159,33 @@
 .site-footer__boutique-item {
   display: flex;
   flex-direction: column;
+  gap: 2px;
 }
 
 .site-footer__boutique-item strong {
-  font-family: var(--font-sans);
+  font-family: var(--font-condensed);
   font-weight: 700;
-  font-size: 12px;
-  line-height: 16px;
+  font-size: 14px;
+  line-height: 18px;
   color: #ffffff;
 }
 
 .site-footer__boutique-item span {
-  font-family: var(--font-sans);
+  font-family: var(--font-condensed);
   font-weight: 400;
-  font-size: 12px;
-  line-height: 16px;
-  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+  line-height: 18px;
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .site-footer__pickup-link {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  font-family: var(--font-sans);
+  gap: 6px;
+  font-family: var(--font-condensed);
   font-weight: 700;
-  font-size: 12px;
-  line-height: 16px;
+  font-size: 14px;
+  line-height: 18px;
   color: var(--eclero-gold);
 }
 
@@ -255,7 +194,7 @@
 }
 
 .site-footer__subfooter {
-  padding-top: 32px;
+  padding-top: 28px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -263,58 +202,40 @@
   flex-wrap: wrap;
 }
 
-.site-footer__copyright,
-.site-footer__legal {
-  font-family: var(--font-sans);
-  font-weight: 400;
-  font-size: 12px;
-  line-height: 16px;
-  color: rgba(255, 255, 255, 0.5);
+.site-footer__copyright {
+  font-family: var(--font-condensed);
+  font-size: 13px;
+  line-height: 18px;
+  color: rgba(255, 255, 255, 0.56);
 }
 
 .site-footer__legal {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   flex-wrap: wrap;
+  font-family: var(--font-condensed);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.64);
 }
 
 .site-footer__legal a:hover {
-  color: rgba(255, 255, 255, 0.85);
-}
-
-.site-footer__motto-script {
-  font-family: var(--font-script);
-  font-weight: 700;
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--eclero-gold);
+  color: #ffffff;
 }
 
 @media (max-width: 1024px) {
-  .brand-strip {
-    justify-content: flex-start;
-    padding: 0 16px;
+  .brand-strip__home-track {
+    justify-content: center;
+    overflow-x: auto;
   }
-  .brand-strip__home-track,
-  .brand-strip__products-track,
-  .brand-strip__detail-inner {
-    gap: 24px;
-    animation: brandStripMarquee 18s linear infinite;
-    width: max-content;
-    max-width: none;
-    padding: 0;
-  }
+
   .site-footer__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 20px;
+    gap: 28px;
   }
+
   .site-footer__brand-col {
     grid-column: 1 / -1;
-    padding-right: 0;
-  }
-  .site-footer__brand-heading {
-    gap: 16px;
   }
 }
 
@@ -322,55 +243,28 @@
   .brand-strip {
     height: 48px;
   }
-  .brand-strip__word,
-  .brand-strip__products-track,
-  .brand-strip__detail-inner {
+
+  .brand-strip__word {
     font-size: 13px;
-    letter-spacing: 1.1px;
   }
+
+  .brand-strip__word:nth-child(n + 3) {
+    display: none;
+  }
+
   .site-footer {
     padding-top: 40px;
     padding-bottom: 28px;
   }
+
   .site-footer__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px 16px;
+    grid-template-columns: 1fr;
+    gap: 24px;
     padding-bottom: 32px;
   }
-  .site-footer__brand-col {
-    grid-column: 1 / -1;
-  }
-  .site-footer__col:nth-child(4) {
-    grid-column: 1 / -1;
-  }
-  .site-footer__status-pill {
-    max-width: 100%;
-  }
-  .site-footer__status-text {
-    font-size: 10.5px;
-    letter-spacing: 0.3px;
-    white-space: normal;
-  }
+
   .site-footer__subfooter {
-    padding-top: 20px;
     flex-direction: column;
     align-items: flex-start;
-    gap: 10px;
-  }
-  .site-footer__legal {
-    gap: 10px;
-    font-size: 11px;
-  }
-}
-
-@keyframes brandStripMarquee {
-  0% {
-    transform: translateX(0);
-  }
-  50% {
-    transform: translateX(-28%);
-  }
-  100% {
-    transform: translateX(0);
   }
 }

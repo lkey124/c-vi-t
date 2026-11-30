@@ -1,46 +1,50 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { ASSETS } from '../data/assets';
-import { CATALOG_GRID_9, ProductItem } from '../data/products';
+import { ProductItem } from '../data/products';
 import { useCart } from '../context/CartContext';
 import './ProductsPage.css';
 
-type CategoryKey = 'all' | 'eclair' | 'choux' | 'giftbox' | 'viennoiserie' | 'drink';
+type CategoryKey = 'all' | 'banh-quy' | 'banh-ngot' | 'socola' | 'banh-dung-lanh' | 'hop-qua';
 type SortKey = 'newest' | 'price-asc' | 'price-desc';
 
 const CATEGORIES: Array<{ key: CategoryKey; label: string }> = [
   { key: 'all', label: 'Tất cả' },
-  { key: 'eclair', label: 'Éclair đặc trưng' },
-  { key: 'choux', label: 'Bánh choux giòn' },
-  { key: 'giftbox', label: 'Hộp quà tặng (4/6/12)' },
-  { key: 'viennoiserie', label: 'Bánh sừng bò & Viennoiserie' },
-  { key: 'drink', label: 'Cà phê & thức uống' },
+  { key: 'banh-quy', label: 'Bánh quy' },
+  { key: 'banh-ngot', label: 'Bánh ngọt' },
+  { key: 'socola', label: 'Socola' },
+  { key: 'banh-dung-lanh', label: 'Bánh dùng lạnh' },
 ];
 
 export const ProductsPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const initialCat = (searchParams.get('cat') as CategoryKey) || 'all';
+  const rawCat = searchParams.get('cat') || 'all';
+  const validKeys: CategoryKey[] = ['all', 'banh-quy', 'banh-ngot', 'socola', 'banh-dung-lanh', 'hop-qua'];
+  const initialCat: CategoryKey = validKeys.includes(rawCat as CategoryKey)
+    ? (rawCat as CategoryKey)
+    : 'all';
 
-  const { addToCart } = useCart();
-  const [activeCategory, setActiveCategory] = useState<CategoryKey>(
-    CATEGORIES.some((c) => c.key === initialCat) ? initialCat : 'all'
-  );
-
-  React.useEffect(() => {
-    const paramCat = (searchParams.get('cat') as CategoryKey) || 'all';
-    setActiveCategory(CATEGORIES.some((c) => c.key === paramCat) ? paramCat : 'all');
-  }, [searchParams]);
+  const { products, addToCart } = useCart();
+  const [activeCategory, setActiveCategory] = useState<CategoryKey>(initialCat);
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<SortKey>('newest');
   const [sortOpen, setSortOpen] = useState(false);
   const [catOpen, setCatOpen] = useState(true);
-  const [openExtraGroup, setOpenExtraGroup] = useState<string | null>(null);
-  const [selectedFlavor, setSelectedFlavor] = useState<string>('all');
-  const [selectedPriceRange, setSelectedPriceRange] = useState<string>('all');
+  const [giftOpen, setGiftOpen] = useState(initialCat === 'hop-qua');
+  const [selectedPriceRange, setSelectedPriceRange] = useState<'all' | 'under-60' | 'from-60'>('all');
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
   const [cardQuantities, setCardQuantities] = useState<Record<string, number>>({});
+
+  useEffect(() => {
+    const paramCat = searchParams.get('cat') || 'all';
+    const nextCat: CategoryKey = validKeys.includes(paramCat as CategoryKey)
+      ? (paramCat as CategoryKey)
+      : 'all';
+    setActiveCategory(nextCat);
+    if (nextCat === 'hop-qua') setGiftOpen(true);
+  }, [searchParams]);
 
   const getQty = (key: string) => cardQuantities[key] ?? 1;
   const adjustQty = (key: string, delta: number) => {
@@ -59,15 +63,22 @@ export const ProductsPage: React.FC = () => {
     }
   };
 
-  const filteredEntries = useMemo(() => {
-    let list = CATALOG_GRID_9.filter(({ product, extraCategory }) => {
+  const filteredProducts = useMemo(() => {
+    const isDefaultView =
+      activeCategory === 'all' && !searchQuery.trim() && selectedPriceRange === 'all';
+
+    // Mặc định hiển thị đúng 9 sản phẩm chính trên Figma 1245:1280; khi lọc hoặc tìm kiếm thì mở rộng toàn bộ danh sách
+    let baseList = isDefaultView
+      ? products.filter((p) => p.isCatalogMain)
+      : products;
+
+    if (baseList.length === 0) baseList = products;
+
+    let list = baseList.filter((product) => {
       if (activeCategory !== 'all') {
-        if (product.category !== activeCategory && extraCategory !== activeCategory) {
-          return false;
-        }
-      }
-      if (selectedFlavor !== 'all' && product.flavor !== selectedFlavor) {
-        return false;
+        const matchPrimary = product.category === activeCategory;
+        const matchExtra = product.extraCategories?.includes(activeCategory);
+        if (!matchPrimary && !matchExtra) return false;
       }
       if (selectedPriceRange === 'under-60' && product.price >= 60000) {
         return false;
@@ -79,19 +90,22 @@ export const ProductsPage: React.FC = () => {
         const q = searchQuery.toLowerCase();
         return (
           product.fullName.toLowerCase().includes(q) ||
-          product.catalogSummary.toLowerCase().includes(q)
+          product.catalogSummary.toLowerCase().includes(q) ||
+          product.detailDescription.toLowerCase().includes(q)
         );
       }
       return true;
     });
 
     if (sortBy === 'price-asc') {
-      list = [...list].sort((a, b) => a.product.price - b.product.price);
+      list = [...list].sort((a, b) => a.price - b.price);
     } else if (sortBy === 'price-desc') {
-      list = [...list].sort((a, b) => b.product.price - a.product.price);
+      list = [...list].sort((a, b) => b.price - a.price);
+    } else {
+      list = [...list].sort((a, b) => a.sortOrder - b.sortOrder);
     }
     return list;
-  }, [activeCategory, selectedFlavor, selectedPriceRange, searchQuery, sortBy]);
+  }, [products, activeCategory, selectedPriceRange, searchQuery, sortBy]);
 
   const sortLabel =
     sortBy === 'price-asc'
@@ -100,22 +114,19 @@ export const ProductsPage: React.FC = () => {
         ? 'SẮP XẾP: GIÁ CAO ĐẾN THẤP'
         : 'SẮP XẾP: MỚI RA LÒ NHẤT';
 
-  const handleAddCard = (product: ProductItem, gridKey: string) => {
-    addToCart(product, getQty(gridKey), '1 CÁI');
-  };
-
-  const toggleGroup = (name: string) => {
-    setOpenExtraGroup((prev) => (prev === name ? null : name));
+  const handleAddCard = (product: ProductItem) => {
+    const unitTag = product.unitLabel.includes('hộp') ? '1 HỘP' : '1 CÁI';
+    addToCart(product, getQty(product.slug), unitTag);
   };
 
   return (
-    <div className="page-shell products-page" data-node-id="1194:1802">
+    <div className="page-shell products-page" data-node-id="1245:1280">
       <Header />
 
-      <main className="products-main" data-node-id="1194:3935">
+      <main className="products-main">
         <div className="products-canvas">
           {/* Đường dẫn trang */}
-          <nav className="products-breadcrumb" aria-label="Đường dẫn" data-node-id="1194:3936">
+          <nav className="products-breadcrumb" aria-label="Đường dẫn">
             <Link to="/">Trang chủ</Link>
             <span>/</span>
             <span>Sản phẩm</span>
@@ -123,9 +134,7 @@ export const ProductsPage: React.FC = () => {
 
           {/* Tiêu đề & Thanh sắp xếp */}
           <div className="products-top-bar">
-            <h1 className="products-heading" data-node-id="1194:3937">
-              Tất cả sản phẩm
-            </h1>
+            <h1 className="products-heading">Tất cả sản phẩm</h1>
 
             <div className="products-toolbar-actions">
               <button
@@ -142,7 +151,6 @@ export const ProductsPage: React.FC = () => {
                   type="button"
                   className="products-sort-pill"
                   onClick={() => setSortOpen((v) => !v)}
-                  data-node-id="1194:3938"
                 >
                   <span>{sortLabel}</span>
                   <img src={ASSETS.iconSortChevronDown} alt="" className="svg-native" />
@@ -186,14 +194,11 @@ export const ProductsPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Bố cục chính: Cột lọc 270px + Lưới 3 cột 882px */}
+          {/* Bố cục chính: Cột lọc 270px + Gap 48px + Lưới 3 cột 882px = 1200px */}
           <div className="products-layout">
-            <aside
-              className={`products-sidebar ${mobileFilterOpen ? 'is-open' : ''}`}
-              data-node-id="1194:3941"
-            >
+            <aside className={`products-sidebar ${mobileFilterOpen ? 'is-open' : ''}`}>
               {/* Ô tìm kiếm */}
-              <div className="products-search-box" data-node-id="1194:3942">
+              <div className="products-search-box">
                 <img src={ASSETS.iconSearchMagnifier} alt="" className="svg-native" />
                 <input
                   type="text"
@@ -205,7 +210,7 @@ export const ProductsPage: React.FC = () => {
               </div>
 
               {/* Nhóm Danh mục */}
-              <div className="products-filter-section products-filter-section--categories">
+              <div className="products-filter-section">
                 <button
                   type="button"
                   className="products-filter-heading"
@@ -218,142 +223,85 @@ export const ProductsPage: React.FC = () => {
                     className={`svg-native products-chevron ${catOpen ? 'is-up' : ''}`}
                   />
                 </button>
+
                 <div className="products-filter-divider" />
 
                 {catOpen && (
-                  <ul className="products-category-list">
+                  <div className="products-category-list">
                     {CATEGORIES.map((cat) => (
-                      <li key={cat.key}>
-                        <button
-                          type="button"
-                          onClick={() => handleCategorySelect(cat.key)}
-                          className={`products-category-btn ${
-                            activeCategory === cat.key ? 'is-active' : ''
-                          }`}
-                        >
-                          {cat.label}
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-
-              <div className="products-filter-divider" />
-
-              {/* Hương vị */}
-              <div className="products-accordion-block">
-                <button
-                  type="button"
-                  className="products-accordion-trigger"
-                  onClick={() => toggleGroup('flavor')}
-                >
-                  <span>Hương vị</span>
-                  <img src={ASSETS.iconFilterChevronDown} alt="" className="svg-native" />
-                </button>
-                {openExtraGroup === 'flavor' && (
-                  <div className="products-accordion-options">
-                    {[
-                      { k: 'all', l: 'Tất cả hương vị' },
-                      { k: 'chocolate', l: 'Sô-cô-la Valrhona' },
-                      { k: 'berry', l: 'Dâu rừng & Hoa hồng' },
-                      { k: 'vanilla', l: 'Vani Tahiti' },
-                      { k: 'caramel', l: 'Caramel muối biển' },
-                      { k: 'butter', l: 'Bơ tươi Normandy' },
-                    ].map((opt) => (
                       <button
-                        key={opt.k}
+                        key={cat.key}
                         type="button"
-                        className={selectedFlavor === opt.k ? 'is-selected' : ''}
-                        onClick={() => setSelectedFlavor(opt.k)}
+                        onClick={() => handleCategorySelect(cat.key)}
+                        className={`products-category-btn ${activeCategory === cat.key ? 'is-active' : ''}`}
                       >
-                        {opt.l}
+                        {cat.label}
                       </button>
                     ))}
                   </div>
                 )}
               </div>
+
               <div className="products-filter-divider" />
 
-              {/* Khoảng giá */}
+              {/* Nhóm Hộp quà (khớp Figma 1245:1280) */}
               <div className="products-accordion-block">
                 <button
                   type="button"
                   className="products-accordion-trigger"
-                  onClick={() => toggleGroup('price')}
+                  onClick={() => setGiftOpen((v) => !v)}
                 >
-                  <span>Khoảng giá</span>
-                  <img src={ASSETS.iconFilterChevronDown} alt="" className="svg-native" />
+                  <span>Hộp quà</span>
+                  <img
+                    src={ASSETS.iconFilterChevronDown}
+                    alt=""
+                    className={`svg-native products-chevron ${giftOpen ? 'is-up' : ''}`}
+                  />
                 </button>
-                {openExtraGroup === 'price' && (
+                {giftOpen && (
                   <div className="products-accordion-options">
-                    {[
-                      { k: 'all', l: 'Mọi mức giá' },
-                      { k: 'under-60', l: 'Dưới 60.000đ' },
-                      { k: 'from-60', l: 'Từ 60.000đ trở lên' },
-                    ].map((opt) => (
-                      <button
-                        key={opt.k}
-                        type="button"
-                        className={selectedPriceRange === opt.k ? 'is-selected' : ''}
-                        onClick={() => setSelectedPriceRange(opt.k)}
-                      >
-                        {opt.l}
-                      </button>
-                    ))}
+                    <button
+                      type="button"
+                      className={activeCategory === 'hop-qua' ? 'is-selected' : ''}
+                      onClick={() => handleCategorySelect('hop-qua')}
+                    >
+                      Bộ sưu tập Hộp quà Đoàn Viên &amp; Tứ Nguyệt
+                    </button>
+                    <button
+                      type="button"
+                      className={selectedPriceRange === 'under-60' ? 'is-selected' : ''}
+                      onClick={() =>
+                        setSelectedPriceRange((prev) => (prev === 'under-60' ? 'all' : 'under-60'))
+                      }
+                    >
+                      Mức giá: Dưới 60.000đ
+                    </button>
+                    <button
+                      type="button"
+                      className={selectedPriceRange === 'from-60' ? 'is-selected' : ''}
+                      onClick={() =>
+                        setSelectedPriceRange((prev) => (prev === 'from-60' ? 'all' : 'from-60'))
+                      }
+                    >
+                      Mức giá: Từ 60.000đ trở lên
+                    </button>
                   </div>
                 )}
               </div>
-              <div className="products-filter-divider" />
 
-              {/* Thành phần */}
-              <div className="products-accordion-block">
-                <button
-                  type="button"
-                  className="products-accordion-trigger"
-                  onClick={() => toggleGroup('ingredient')}
-                >
-                  <span>Thành phần</span>
-                  <img src={ASSETS.iconFilterChevronDown} alt="" className="svg-native" />
-                </button>
-                {openExtraGroup === 'ingredient' && (
-                  <div className="products-accordion-note">
-                    Bơ Pháp AOP 84%, sô-cô-la Guanaja 70%, trái vani Tahiti tự nhiên.
-                  </div>
-                )}
-              </div>
-              <div className="products-filter-divider" />
-
-              {/* Mới ra lò hôm nay */}
-              <div className="products-accordion-block">
-                <button
-                  type="button"
-                  className="products-accordion-trigger"
-                  onClick={() => toggleGroup('fresh')}
-                >
-                  <span>Mới ra lò hôm nay</span>
-                  <img src={ASSETS.iconFilterChevronDown} alt="" className="svg-native" />
-                </button>
-                {openExtraGroup === 'fresh' && (
-                  <div className="products-accordion-note">
-                    Toàn bộ 9 mẻ bánh đều được nướng tươi mỗi 4 giờ trong ngày.
-                  </div>
-                )}
-              </div>
               <div className="products-filter-divider" />
             </aside>
 
-            {/* Lưới 3 cột sản phẩm */}
-            <div className="products-grid-area">
-              {filteredEntries.length === 0 ? (
+            {/* Khu vực lưới 3 cột */}
+            <div className="products-results">
+              {filteredProducts.length === 0 ? (
                 <div className="products-empty">
-                  <p>Không tìm thấy vị bánh phù hợp với bộ lọc hiện tại.</p>
+                  <p>Không tìm thấy loại bánh phù hợp với bộ lọc đã chọn.</p>
                   <button
                     type="button"
                     className="products-reset-btn"
                     onClick={() => {
                       handleCategorySelect('all');
-                      setSelectedFlavor('all');
                       setSelectedPriceRange('all');
                       setSearchQuery('');
                     }}
@@ -362,14 +310,11 @@ export const ProductsPage: React.FC = () => {
                   </button>
                 </div>
               ) : (
-                <div className="products-grid" data-node-id="1194:3973">
-                  {filteredEntries.map(({ gridKey, product }) => {
-                    const qty = getQty(gridKey);
+                <div className="products-grid">
+                  {filteredProducts.map((product) => {
+                    const qty = getQty(product.slug);
                     return (
-                      <article
-                        key={gridKey}
-                        className="catalog-card interactive-card"
-                      >
+                      <article key={product.slug} className="catalog-card interactive-card">
                         <div className="catalog-card__top">
                           <Link
                             to={`/chi-tiet-san-pham/${product.slug}`}
@@ -382,7 +327,9 @@ export const ProductsPage: React.FC = () => {
                             to={`/chi-tiet-san-pham/${product.slug}`}
                             className="catalog-card__title"
                           >
-                            {product.fullName}
+                            {product.nameLines.map((ln) => (
+                              <span key={ln}>{ln}</span>
+                            ))}
                           </Link>
 
                           <p className="catalog-card__desc">{product.catalogSummary}</p>
@@ -396,22 +343,22 @@ export const ProductsPage: React.FC = () => {
                                 <strong className="catalog-card__price">
                                   {product.priceFormatted}
                                 </strong>
-                                <span className="catalog-card__unit">/ cái</span>
+                                <span className="catalog-card__unit">{product.unitLabel}</span>
                               </div>
                             </div>
 
                             <div className="catalog-card__stepper">
                               <button
                                 type="button"
-                                onClick={() => adjustQty(gridKey, -1)}
+                                onClick={() => adjustQty(product.slug, -1)}
                                 aria-label="Giảm số lượng"
                               >
-                                -
+                                −
                               </button>
                               <span>{qty}</span>
                               <button
                                 type="button"
-                                onClick={() => adjustQty(gridKey, 1)}
+                                onClick={() => adjustQty(product.slug, 1)}
                                 aria-label="Tăng số lượng"
                               >
                                 +
@@ -422,14 +369,10 @@ export const ProductsPage: React.FC = () => {
                           <button
                             type="button"
                             className="catalog-card__add-btn interactive-pill"
-                            onClick={() => handleAddCard(product, gridKey)}
+                            onClick={() => handleAddCard(product)}
                           >
+                            <img src={ASSETS.iconCardShoppingBag} alt="" className="svg-native" />
                             <span>THÊM VÀO GIỎ</span>
-                            <img
-                              src={ASSETS.iconCardShoppingBag}
-                              alt=""
-                              className="svg-native"
-                            />
                           </button>
                         </div>
                       </article>
@@ -437,16 +380,16 @@ export const ProductsPage: React.FC = () => {
                   })}
                 </div>
               )}
+
+              <p className="products-count-footer">
+                Hiển thị {filteredProducts.length} / {filteredProducts.length} sản phẩm
+              </p>
             </div>
           </div>
-
-          <p className="products-count-footer" data-node-id="1194:4229">
-            Hiển thị {filteredEntries.length} / 9 sản phẩm
-          </p>
         </div>
       </main>
 
-      <Footer marqueeVariant="products" subfooterNote="french-motto" />
+      <Footer marqueeVariant="coviet" subfooterNote="french-motto" />
     </div>
   );
 };

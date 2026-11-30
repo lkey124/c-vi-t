@@ -1,49 +1,88 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { ASSETS } from '../data/assets';
 import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';
 import './AuthPages.css';
 
 /* ==========================================================================
-   1. ĐĂNG NHẬP (NODE 1203:1088)
+   1. ĐĂNG NHẬP (NODE 1245:3801) — KẾT NỐI DATABASE & JWT AUTH THỰC TẾ
    ========================================================================== */
 export const LoginPage: React.FC = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { showToast } = useCart();
+  const { login } = useAuth();
+
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [rememberMe, setRememberMe] = useState(false);
+  const [rememberMe, setRememberMe] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const redirectTo = (location.state as { from?: string } | null)?.from;
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setErrorMsg('');
     if (!identifier.trim() || !password.trim()) {
-      showToast('Vui lòng nhập đầy đủ email/số điện thoại và mật khẩu.');
+      setErrorMsg('Vui lòng nhập đầy đủ email/số điện thoại và mật khẩu.');
       return;
     }
-    showToast('Đăng nhập thành công! Chào mừng bạn trở lại Cổ Việt.');
-    navigate('/');
+
+    setSubmitting(true);
+    try {
+      const loggedUser = await login(identifier.trim(), password);
+      showToast(`Chào mừng ${loggedUser.fullName} trở lại Cổ Việt!`);
+      if (redirectTo) {
+        navigate(redirectTo);
+      } else if (['admin', 'editor', 'manager', 'staff'].includes(loggedUser.role)) {
+        navigate('/admin');
+      } else {
+        navigate('/tai-khoan');
+      }
+    } catch (err: unknown) {
+      const message =
+        err instanceof Error ? err.message : 'Thông tin đăng nhập chưa chính xác.';
+      setErrorMsg(message);
+      showToast(message);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const fillDemoCustomer = () => {
+    setIdentifier('khachhang@coviet.vn');
+    setPassword('KhachHang@123');
+    setErrorMsg('');
+  };
+
+  const fillDemoAdmin = () => {
+    setIdentifier('admin@coviet.vn');
+    setPassword('CoViet@2026');
+    setErrorMsg('');
   };
 
   return (
-    <div className="page-shell auth-page" data-node-id="1203:1088">
+    <div className="page-shell auth-page" data-node-id="1245:3801">
       <Header />
 
-      <main className="auth-main" data-node-id="1203:2125">
+      <main className="auth-main">
         <div className="section-inner-1440">
-          <nav className="auth-breadcrumb" aria-label="Đường dẫn" data-node-id="1203:3217">
+          <nav className="auth-breadcrumb" aria-label="Đường dẫn">
             <Link to="/">Trang chủ</Link>
             <span>/</span>
-            <span>Tài khoản</span>
+            <Link to="/tai-khoan">Tài khoản</Link>
             <span>/</span>
             <span>Đăng nhập</span>
           </nav>
 
           <div className="auth-grid">
-            {/* Cột trái: Chào mừng trở lại (480 × 650) */}
-            <aside className="auth-welcome-card auth-welcome-card--login" data-node-id="1203:3218">
+            {/* Cột trái: Chào mừng trở lại (560px) */}
+            <aside className="auth-welcome-card auth-welcome-card--login">
               <div className="auth-welcome-card__top">
                 <p className="auth-welcome-card__eyebrow">TÀI KHOẢN CỔ VIỆT</p>
                 <h2 className="auth-welcome-card__title">
@@ -52,9 +91,8 @@ export const LoginPage: React.FC = () => {
                   <span>TRỞ LẠI.</span>
                 </h2>
                 <p className="auth-welcome-card__desc">
-                  Đăng nhập để lưu những món bánh yêu thích
-                  <br />
-                  và tiếp nối những khoảnh khắc ngọt ngào.
+                  Đăng nhập để lưu những món bánh yêu thích, quản lý sổ địa chỉ, ví voucher và theo
+                  dõi hành trình đơn hàng của bạn.
                 </p>
               </div>
 
@@ -68,14 +106,12 @@ export const LoginPage: React.FC = () => {
               <p className="auth-welcome-card__motto">Gìn giữ vị quen. Kết nối tình thân.</p>
             </aside>
 
-            {/* Cột phải: Biểu mẫu đăng nhập (440px) */}
-            <form
-              className="auth-form auth-form--login"
-              onSubmit={handleSubmit}
-              data-node-id="1203:3224"
-            >
+            {/* Cột phải: Biểu mẫu đăng nhập (576px) */}
+            <form className="auth-form auth-form--login" onSubmit={handleSubmit}>
               <h1 className="auth-form__title">ĐĂNG NHẬP</h1>
               <p className="auth-form__sub">Chào bạn! Đăng nhập vào tài khoản Cổ Việt nhé.</p>
+
+              {errorMsg && <div className="auth-error-banner">{errorMsg}</div>}
 
               <label className="auth-field">
                 <span>Email hoặc số điện thoại</span>
@@ -85,6 +121,7 @@ export const LoginPage: React.FC = () => {
                     value={identifier}
                     onChange={(e) => setIdentifier(e.target.value)}
                     placeholder="Nhập email hoặc số điện thoại"
+                    autoComplete="username"
                   />
                 </div>
               </label>
@@ -97,6 +134,7 @@ export const LoginPage: React.FC = () => {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Nhập mật khẩu của bạn"
+                    autoComplete="current-password"
                   />
                   <button
                     type="button"
@@ -123,16 +161,32 @@ export const LoginPage: React.FC = () => {
                   type="button"
                   className="auth-forgot-link"
                   onClick={() =>
-                    showToast('Liên kết đặt lại mật khẩu đã sẵn sàng gửi qua email của bạn.')
+                    showToast('Liên kết khôi phục mật khẩu đã được gửi tới email đăng ký của bạn.')
                   }
                 >
                   Quên mật khẩu?
                 </button>
               </div>
 
-              <button type="submit" className="auth-submit-btn interactive-pill">
-                ĐĂNG NHẬP
+              <button
+                type="submit"
+                disabled={submitting}
+                className="auth-submit-btn interactive-pill"
+              >
+                {submitting ? 'ĐANG ĐĂNG NHẬP...' : 'ĐĂNG NHẬP'}
               </button>
+
+              <div className="auth-demo-box">
+                <span className="auth-demo-box__label">Điền nhanh tài khoản mẫu để trải nghiệm:</span>
+                <div className="auth-demo-box__btns">
+                  <button type="button" onClick={fillDemoCustomer}>
+                    Khách hàng VIP (Thu Hà)
+                  </button>
+                  <button type="button" onClick={fillDemoAdmin}>
+                    Quản trị viên (Minh Anh)
+                  </button>
+                </div>
+              </div>
 
               <div className="auth-switch-row">
                 <span>Bạn chưa có tài khoản?</span>
@@ -142,73 +196,95 @@ export const LoginPage: React.FC = () => {
               <div className="auth-divider" />
 
               <p className="auth-security-note">
-                Thông tin của bạn luôn được bảo mật.
+                Thông tin của bạn luôn được mã hóa và bảo mật.
                 <br />
-                Chỉ đăng nhập trên thiết bị mà bạn tin tưởng.
+                Hoặc truy cập <Link to="/admin/dang-nhap">Cổng đăng nhập Quản trị nội bộ →</Link>
               </p>
             </form>
           </div>
         </div>
       </main>
 
-      <Footer marqueeVariant="home" subfooterNote="baked-4h" />
+      <Footer marqueeVariant="coviet" subfooterNote="coviet-4h" />
     </div>
   );
 };
 
 /* ==========================================================================
-   2. ĐĂNG KÝ (NODE 1203:3246)
+   2. ĐĂNG KÝ (NODE 1245:3966) — LƯU TÀI KHOẢN MỚI VÀO SQLITE & TẶNG BANMOI30
    ========================================================================== */
 export const RegisterPage: React.FC = () => {
   const navigate = useNavigate();
   const { showToast } = useCart();
+  const { register } = useAuth();
+
   const [fullName, setFullName] = useState('');
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPass, setShowPass] = useState(false);
   const [showConfirmPass, setShowConfirmPass] = useState(false);
-  const [agreed, setAgreed] = useState(false);
+  const [agreed, setAgreed] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setErrorMsg('');
     if (!fullName.trim() || !identifier.trim() || !password.trim()) {
-      showToast('Vui lòng điền đầy đủ họ tên, email/số điện thoại và mật khẩu.');
+      setErrorMsg('Vui lòng điền đầy đủ họ tên, email/số điện thoại và mật khẩu.');
       return;
     }
-    if (password.length < 8) {
-      showToast('Mật khẩu cần có ít nhất 8 ký tự.');
+    if (password.length < 6) {
+      setErrorMsg('Mật khẩu cần có ít nhất 6 ký tự.');
       return;
     }
     if (password !== confirmPassword) {
-      showToast('Mật khẩu nhập lại chưa khớp.');
+      setErrorMsg('Mật khẩu nhập lại chưa khớp.');
       return;
     }
     if (!agreed) {
-      showToast('Vui lòng đồng ý với Điều khoản sử dụng và Chính sách bảo mật.');
+      setErrorMsg('Vui lòng đồng ý với Điều khoản sử dụng và Chính sách bảo mật.');
       return;
     }
-    showToast(`Chào mừng ${fullName.trim()}! Tài khoản Cổ Việt của bạn đã được tạo.`);
-    navigate('/dang-nhap');
+
+    setSubmitting(true);
+    try {
+      const created = await register({
+        fullName: fullName.trim(),
+        identifier: identifier.trim(),
+        password,
+      });
+      showToast(
+        `Chào mừng ${created.fullName}! Đã tặng sẵn mã ưu đãi BANMOI30 vào Ví voucher của bạn.`
+      );
+      navigate('/tai-khoan');
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Không thể tạo tài khoản.';
+      setErrorMsg(msg);
+      showToast(msg);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
-    <div className="page-shell auth-page" data-node-id="1203:3246">
+    <div className="page-shell auth-page" data-node-id="1245:3966">
       <Header />
 
-      <main className="auth-main" data-node-id="1203:4283">
+      <main className="auth-main">
         <div className="section-inner-1440">
-          <nav className="auth-breadcrumb" aria-label="Đường dẫn" data-node-id="1203:4284">
+          <nav className="auth-breadcrumb" aria-label="Đường dẫn">
             <Link to="/">Trang chủ</Link>
             <span>/</span>
-            <span>Tài khoản</span>
+            <Link to="/tai-khoan">Tài khoản</Link>
             <span>/</span>
             <span>Đăng ký</span>
           </nav>
 
           <div className="auth-grid">
-            {/* Cột trái: Chào mừng thành viên mới (480 × 838) */}
-            <aside className="auth-welcome-card auth-welcome-card--register" data-node-id="1203:4285">
+            {/* Cột trái: Chào mừng thành viên mới (560px) */}
+            <aside className="auth-welcome-card auth-welcome-card--register">
               <div className="auth-welcome-card__top">
                 <p className="auth-welcome-card__eyebrow">TÀI KHOẢN CỔ VIỆT</p>
                 <h2 className="auth-welcome-card__title">
@@ -217,28 +293,29 @@ export const RegisterPage: React.FC = () => {
                   <span>THÊM VỊ VUI.</span>
                 </h2>
                 <p className="auth-welcome-card__desc">
-                  Tạo tài khoản để lưu những món bánh yêu thích
-                  <br />
-                  và dễ dàng theo dõi từng đơn hàng của bạn.
+                  Tạo tài khoản để lưu những món bánh yêu thích, nhận ngay mã ưu đãi chào bạn mới
+                  BANMOI30 và theo dõi đơn hàng thật dễ dàng.
                 </p>
               </div>
 
               <div className="auth-welcome-card__photo auth-welcome-card__photo--register">
                 <img
                   src={ASSETS.authPastryBasket}
-                  alt="Bánh thủ công — Hương vị quen thuộc"
+                  alt="Bánh thủ công — Chào mừng bạn mới"
                 />
               </div>
 
               <p className="auth-welcome-card__motto">Gìn giữ vị quen. Kết nối tình thân.</p>
             </aside>
 
-            {/* Cột phải: Biểu mẫu đăng ký (440px) */}
-            <form className="auth-form" onSubmit={handleSubmit} data-node-id="1203:4291">
+            {/* Cột phải: Biểu mẫu đăng ký (576px) */}
+            <form className="auth-form" onSubmit={handleSubmit}>
               <h1 className="auth-form__title">ĐĂNG KÝ</h1>
               <p className="auth-form__sub">
-                Tạo tài khoản để lưu món yêu thích và theo dõi đơn hàng.
+                Tạo tài khoản để bắt đầu hành trình ngọt ngào cùng Cổ Việt.
               </p>
+
+              {errorMsg && <div className="auth-error-banner">{errorMsg}</div>}
 
               <label className="auth-field">
                 <span>Họ và tên</span>
@@ -271,7 +348,7 @@ export const RegisterPage: React.FC = () => {
                     type={showPass ? 'text' : 'password'}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Tạo mật khẩu (ít nhất 8 ký tự)"
+                    placeholder="Tạo mật khẩu (tối thiểu 6 ký tự)"
                   />
                   <button
                     type="button"
@@ -291,7 +368,7 @@ export const RegisterPage: React.FC = () => {
                     type={showConfirmPass ? 'text' : 'password'}
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
-                    placeholder="Nhập lại mật khẩu của bạn"
+                    placeholder="Xác nhận lại mật khẩu"
                   />
                   <button
                     type="button"
@@ -316,26 +393,30 @@ export const RegisterPage: React.FC = () => {
                 </span>
               </label>
 
-              <button type="submit" className="auth-submit-btn interactive-pill">
-                TẠO TÀI KHOẢN
+              <button
+                type="submit"
+                disabled={submitting}
+                className="auth-submit-btn interactive-pill"
+              >
+                {submitting ? 'ĐANG TẠO TÀI KHOẢN...' : 'TẠO TÀI KHOẢN'}
               </button>
 
               <div className="auth-switch-row">
                 <span>Bạn đã có tài khoản?</span>
-                <Link to="/dang-nhap">Đăng nhập ngay</Link>
+                <Link to="/dang-nhap">Đăng nhập</Link>
               </div>
 
               <div className="auth-divider" />
 
               <p className="auth-security-note">
-                Thông tin của bạn được bảo mật và chỉ dùng để chăm sóc trải nghiệm mua sắm của bạn.
+                Thông tin của bạn được sử dụng để hỗ trợ trải nghiệm mua bánh tốt hơn tại Cổ Việt.
               </p>
             </form>
           </div>
         </div>
       </main>
 
-      <Footer marqueeVariant="home" subfooterNote="baked-4h" />
+      <Footer marqueeVariant="coviet" subfooterNote="coviet-4h" />
     </div>
   );
 };

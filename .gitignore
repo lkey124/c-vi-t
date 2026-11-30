@@ -6,6 +6,11 @@ dist/
 dist-ssr/
 *.tsbuildinfo
 
+# Tệp cơ sở dữ liệu SQLite sinh tự động khi chạy máy chủ
+server/data/*.sqlite
+server/data/*.sqlite-wal
+server/data/*.sqlite-shm
+
 # Nhật ký lỗi & tệp tạm
 *.log
 npm-debug.log*

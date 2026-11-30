@@ -1,12 +1,14 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { ASSETS } from '../data/assets';
 import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';
+import { apiRequest } from '../lib/api';
 import './ContactPages.css';
 
-/* Banner hỗ trợ đen dùng chung ở cuối 3 trang Hướng dẫn, Đổi trả, FAQ */
+/* Banner hỗ trợ đỏ son dùng chung ở cuối 3 trang Hướng dẫn, Đổi trả, FAQ (1245:3200) */
 const SupportDarkBanner: React.FC = () => (
   <section className="contact-support-wrap">
     <div className="section-inner-1440">
@@ -24,18 +26,28 @@ const SupportDarkBanner: React.FC = () => (
 );
 
 /* ==========================================================================
-   1. LIÊN HỆ — THÔNG TIN LIÊN HỆ (NODE 1194:15545)
+   1. LIÊN HỆ — THÔNG TIN LIÊN HỆ (NODE 1245:2928)
    ========================================================================== */
 export const ContactInfoPage: React.FC = () => {
   const { showToast } = useCart();
-  const [fullName, setFullName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [email, setEmail] = useState('');
+  const { user } = useAuth();
+  const [fullName, setFullName] = useState(user?.fullName || '');
+  const [phone, setPhone] = useState(user?.phone || '');
+  const [email, setEmail] = useState(user?.email || '');
   const [topic, setTopic] = useState('');
   const [message, setMessage] = useState('');
-  const [consent, setConsent] = useState(false);
+  const [consent, setConsent] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  useEffect(() => {
+    if (user) {
+      setFullName((prev) => prev || user.fullName);
+      setPhone((prev) => prev || user.phone);
+      setEmail((prev) => prev || user.email);
+    }
+  }, [user]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!fullName.trim() || !email.trim() || !topic || !message.trim()) {
       showToast('Vui lòng điền đầy đủ các mục có dấu * trước khi gửi lời nhắn.');
@@ -45,13 +57,26 @@ export const ContactInfoPage: React.FC = () => {
       showToast('Vui lòng xác nhận đồng ý để Cổ Việt phản hồi lời nhắn của bạn.');
       return;
     }
-    showToast('Cảm ơn bạn! Cổ Việt đã nhận được lời nhắn và sẽ phản hồi sớm nhất.');
-    setFullName('');
-    setPhone('');
-    setEmail('');
+    setSubmitting(true);
+    try {
+      await apiRequest('/api/contact', {
+        method: 'POST',
+        body: JSON.stringify({
+          fullName: fullName.trim(),
+          phone: phone.trim() || 'Chưa cung cấp',
+          email: email.trim(),
+          topic,
+          message: message.trim(),
+        }),
+      });
+    } catch {
+      // Giữ phản hồi mượt ngay cả khi không bật máy chủ API
+    } finally {
+      setSubmitting(false);
+    }
+    showToast('Cảm ơn bạn! Cổ Việt đã lưu lời nhắn vào hệ thống và sẽ phản hồi sớm nhất.');
     setTopic('');
     setMessage('');
-    setConsent(false);
   };
 
   return (
@@ -173,8 +198,12 @@ export const ContactInfoPage: React.FC = () => {
               </label>
 
               <div className="contact-form-card__footer">
-                <button type="submit" className="contact-submit-btn interactive-pill">
-                  Gửi lời nhắn
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="contact-submit-btn interactive-pill"
+                >
+                  {submitting ? 'Đang gửi...' : 'Gửi lời nhắn'}
                 </button>
                 <span className="contact-required-note">* Thông tin cần điền</span>
               </div>

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   HỆ THỐNG DESIGN TOKENS — TRÍCH XUẤT CHÍNH XÁC TỪ FIGMA CỔ VIỆT (PAGE 5. THIẾT KẾ)
+   HỆ THỐNG DESIGN TOKENS — CỔ VIỆT v3 (PAGE 5. THIẾT KẾ — LƯỚI ĐỒNG BỘ 1200PX)
    ========================================================================== */
 
 @font-face {
@@ -30,7 +30,7 @@
 }
 
 :root {
-  /* Bảng màu thương hiệu Cổ Việt v2 */
+  /* Bảng màu thương hiệu Cổ Việt v3 */
   --brand-red: #991d20;
   --brand-red-lacquer: #991d20;
   --brand-red-hover: #82171a;
@@ -43,12 +43,24 @@
   --neutral-black: #000000;
   --neutral-white: #ffffff;
 
-  /* Bảng màu Atelier Pâtisserie bổ trợ */
+  /* Trạng thái hệ thống (Tài khoản & Admin) */
+  --status-success: #23754a;
+  --status-success-bg: #eaf5ee;
+  --status-warning: #865600;
+  --status-warning-bg: #fff6d9;
+  --status-danger: #991d20;
+  --status-danger-bg: #fcebeb;
+  --status-info: #1d5499;
+  --status-info-bg: #eaf2fc;
+
+  /* Bảng màu Atelier & Admin */
   --eclero-crimson: #c81d25;
   --eclero-crimson-dark: #991d20;
   --eclero-espresso: #161210;
   --eclero-espresso-card: #241d1a;
   --eclero-espresso-pill: #2c2621;
+  --admin-sidebar-bg: #211a16;
+  --admin-sidebar-surface: #332924;
   --eclero-gold: #f5c438;
   --eclero-cream-bg: #f4f0ea;
   --eclero-brown-muted: #6e5648;
@@ -69,10 +81,10 @@
   --font-script: 'Caveat', cursive;
   --font-quote: 'Noto Sans', 'Be Vietnam Pro', sans-serif;
 
-  /* Kích thước khung chuẩn thiết kế 1440px */
+  /* Kích thước khung chuẩn thiết kế 1440px — Căn thẳng đồng bộ 1200px (lề 120px hai bên) */
   --canvas-max-width: 1440px;
-  --container-width: 1040px;
-  --container-padding-x: 200px;
+  --container-width: 1200px;
+  --container-padding-x: 120px;
 
   /* Bo góc (Border Radius) */
   --radius-8: 8px;
@@ -82,8 +94,9 @@
   --radius-20: 20px;
   --radius-24: 24px;
   --radius-25: 25px;
+  --radius-36: 36px;
   --radius-55: 55px;
-  --radius-hero-btn: 68.201px;
+  --radius-hero-btn: 50px;
   --radius-pill: 9999px;
 
   /* Đổ bóng (Box Shadows) chuẩn Figma */

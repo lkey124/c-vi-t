@@ -2,21 +2,26 @@
   width: 100%;
   background-color: var(--surface-cream);
   overflow: hidden;
+  padding-top: 32px;
+  padding-bottom: 56px;
 }
 
-.hero-coviet__canvas {
-  max-width: var(--canvas-max-width);
-  width: 100%;
-  height: 704px;
-  margin: 0 auto;
-  position: relative;
+/* Căn thẳng tuyệt đối theo khung 1200px (600px chữ bên trái + 600px minh họa bên phải) */
+.hero-coviet__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 0;
+}
+
+.hero-coviet__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-bottom: 24px;
 }
 
 .hero-coviet__eyebrow {
-  position: absolute;
-  left: 200px;
-  top: 32px;
-  width: 520px;
   font-family: var(--font-editorial);
   font-weight: 600;
   font-size: 14px;
@@ -25,10 +30,7 @@
 }
 
 .hero-coviet__headline {
-  position: absolute;
-  left: 200px;
-  top: 88px;
-  width: 600px;
+  margin-top: 36px;
   display: flex;
   flex-direction: column;
   font-family: var(--font-editorial);
@@ -40,10 +42,8 @@
 }
 
 .hero-coviet__subheadline {
-  position: absolute;
-  left: 200px;
-  top: 316px;
-  width: 540px;
+  margin-top: 44px;
+  max-width: 540px;
   font-family: var(--font-editorial);
   font-weight: 700;
   font-size: 24px;
@@ -52,10 +52,8 @@
 }
 
 .hero-coviet__body {
-  position: absolute;
-  left: 200px;
-  top: 372px;
-  width: 510px;
+  margin-top: 20px;
+  max-width: 510px;
   font-family: var(--font-editorial);
   font-weight: 400;
   font-size: 18px;
@@ -64,29 +62,26 @@
 }
 
 .hero-coviet__cta {
-  position: absolute;
-  left: 200px;
-  top: 496px;
+  margin-top: 52px;
+  min-width: 220.4px;
+  height: 46px;
+  padding: 0 24px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   background-color: var(--brand-red);
   border: 1.364px solid var(--brand-red);
   border-radius: var(--radius-hero-btn);
-  padding: 8.866px 21.824px 9.125px;
   font-family: var(--font-editorial);
   font-weight: 700;
-  font-size: 16.368px;
-  line-height: 24.552px;
+  font-size: 16px;
+  line-height: 24px;
   color: var(--neutral-white);
   white-space: nowrap;
 }
 
 .hero-coviet__caption {
-  position: absolute;
-  left: 200px;
-  top: 576px;
-  width: 500px;
+  margin-top: 32px;
   font-family: var(--font-editorial);
   font-weight: 400;
   font-size: 14px;
@@ -95,11 +90,13 @@
 }
 
 .hero-coviet__artwork {
-  position: absolute;
-  left: 736px;
-  top: 8px;
-  width: 688px;
-  height: 688px;
+  width: 100%;
+  max-width: 600px;
+  aspect-ratio: 1 / 1;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   pointer-events: none;
 }
 
@@ -110,82 +107,59 @@
   display: block;
 }
 
-@media (max-width: 1360px) {
-  .hero-coviet__canvas {
-    height: auto;
-    min-height: 600px;
-    padding: 48px var(--container-padding-x);
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 28px;
-  }
-  .hero-coviet__eyebrow,
-  .hero-coviet__headline,
-  .hero-coviet__subheadline,
-  .hero-coviet__body,
-  .hero-coviet__cta,
-  .hero-coviet__caption,
-  .hero-coviet__artwork {
-    position: static;
-    width: auto;
-  }
+@media (max-width: 1200px) {
   .hero-coviet__headline {
-    font-size: 62px;
-    line-height: 70px;
-    margin-top: 8px;
-  }
-  .hero-coviet__artwork {
-    height: 460px;
-    grid-column: 2;
-    grid-row: 1 / span 6;
-  }
-  .hero-coviet__cta {
-    justify-self: start;
+    font-size: 64px;
+    line-height: 72px;
   }
 }
 
 @media (max-width: 860px) {
-  .hero-coviet__canvas {
+  .hero-coviet {
+    padding-top: 24px;
+    padding-bottom: 36px;
+  }
+
+  .hero-coviet__inner {
     grid-template-columns: 1fr;
-    min-height: auto;
-    padding: 28px var(--container-padding-x) 36px;
-    gap: 12px;
+    gap: 24px;
   }
-  .hero-coviet__eyebrow {
-    font-size: 12px;
-    line-height: 18px;
+
+  .hero-coviet__copy {
+    padding-bottom: 0;
   }
+
   .hero-coviet__headline {
-    font-size: clamp(42px, 12vw, 54px);
-    line-height: 1.08;
-    letter-spacing: -1.6px;
-    margin-top: 2px;
+    margin-top: 16px;
+    font-size: clamp(42px, 11vw, 56px);
+    line-height: 1.1;
+    letter-spacing: -1.4px;
   }
-  .hero-coviet__artwork {
-    grid-column: 1;
-    grid-row: 3;
-    height: 250px;
-    max-width: 310px;
-    margin: 4px auto;
-  }
+
   .hero-coviet__subheadline {
-    font-size: 19px;
-    line-height: 26px;
+    margin-top: 20px;
+    font-size: 20px;
+    line-height: 28px;
   }
+
   .hero-coviet__body {
+    margin-top: 12px;
     font-size: 15px;
-    line-height: 23px;
+    line-height: 24px;
   }
+
   .hero-coviet__cta {
+    margin-top: 28px;
     width: 100%;
-    justify-self: stretch;
-    min-height: 46px;
-    margin-top: 6px;
-    font-size: 15px;
+    max-width: 280px;
   }
+
   .hero-coviet__caption {
-    font-size: 13px;
-    text-align: center;
+    margin-top: 18px;
+  }
+
+  .hero-coviet__artwork {
+    justify-self: center;
+    max-width: 380px;
   }
 }

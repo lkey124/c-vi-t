@@ -2,10 +2,11 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ASSETS } from '../data/assets';
 import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';
+import { BrandLogo } from './BrandLogo';
 import './Header.css';
 
 interface HeaderProps {
-  /** Số hiển thị tùy chỉnh trên huy hiệu Giỏ hàng (ví dụ màn Hoàn tất hiển thị 0 khi vào trực tiếp) */
   overrideCartCount?: number;
 }
 
@@ -19,6 +20,7 @@ const CONTACT_SUBLINKS = [
 export const Header: React.FC<HeaderProps> = ({ overrideCartCount }) => {
   const location = useLocation();
   const { totalCount, openCart, openSearch } = useCart();
+  const { isAuthenticated, isAdminRole, user } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileContactExpanded, setMobileContactExpanded] = useState(false);
   const [contactHoverOpen, setContactHoverOpen] = useState(false);
@@ -31,10 +33,14 @@ export const Header: React.FC<HeaderProps> = ({ overrideCartCount }) => {
     path.startsWith('/san-pham') ||
     path.startsWith('/chi-tiet-san-pham') ||
     path.startsWith('/thanh-toan') ||
+    path.startsWith('/nhan-tai-cua-hang') ||
+    path.startsWith('/xac-nhan-don-hang') ||
     path.startsWith('/dat-hang-thanh-cong');
   const isContact = path.startsWith('/lien-he');
+  const isAccount = path.startsWith('/tai-khoan') || path.startsWith('/dang-nhap') || path.startsWith('/dang-ky');
 
   const displayCartCount = overrideCartCount !== undefined ? overrideCartCount : totalCount;
+  const accountDestination = isAuthenticated ? '/tai-khoan' : '/dang-nhap';
 
   useEffect(() => {
     setMobileMenuOpen(false);
@@ -58,23 +64,16 @@ export const Header: React.FC<HeaderProps> = ({ overrideCartCount }) => {
   return (
     <header
       className={`site-header ${contactHoverOpen ? 'is-contact-open' : ''}`}
-      data-node-id="1194:12313"
+      data-node-id="1245:2715"
       onMouseLeave={handleContactLeave}
     >
       <div className="site-header__container">
-        {/* Logo Cổ Việt chuẩn vector (134.25 × 48) */}
+        {/* Logo mới — Cổ Việt thuần vector (134.25 × 48) căn thẳng lề trái 120px */}
         <Link to="/" className="site-header__brand" aria-label="Cổ Việt — Trang Chủ">
-          <div className="site-header__logo-wrap">
-            <img
-              src={ASSETS.logoCoVietHeader}
-              alt="Cổ Việt"
-              className="site-header__logo-svg svg-native"
-            />
-          </div>
-          <div className="site-header__brand-spacer" aria-hidden="true" />
+          <BrandLogo variant="header" />
         </Link>
 
-        {/* Thanh điều hướng Desktop (Navigation Pills — 1194:13324) */}
+        {/* Thanh điều hướng Desktop (Navigation Pills — 1245:2739) */}
         <nav className="site-header__nav" aria-label="Điều hướng chính">
           <Link
             to="/"
@@ -112,15 +111,21 @@ export const Header: React.FC<HeaderProps> = ({ overrideCartCount }) => {
           </div>
         </nav>
 
-        {/* Cụm nút chức năng bên phải (1194:13333) */}
+        {/* Cụm nút chức năng bên phải căn thẳng lề phải 120px (1245:2745) */}
         <div className="site-header__actions">
+          {isAdminRole && (
+            <Link to="/admin" className="site-header__admin-chip interactive-pill">
+              Quản trị
+            </Link>
+          )}
+
           <button
             type="button"
             className="site-header__icon-btn interactive-pill"
             onClick={openSearch}
             aria-label="Tìm kiếm bánh"
           >
-            <img src={ASSETS.iconHeaderSearch} alt="" className="svg-native" />
+            <img src={ASSETS.iconHeaderSearch} alt="" className="svg-native site-header__search-icon" />
           </button>
 
           <button
@@ -129,7 +134,7 @@ export const Header: React.FC<HeaderProps> = ({ overrideCartCount }) => {
             onClick={openCart}
             aria-label={`Giỏ hàng gồm ${displayCartCount} sản phẩm`}
           >
-            <img src={ASSETS.iconHeaderCart} alt="" className="svg-native" />
+            <img src={ASSETS.iconHeaderCart} alt="" className="svg-native site-header__cart-icon" />
             <span className="site-header__cart-label">GIỎ HÀNG</span>
             <span className="site-header__cart-badge-wrap">
               <span className="site-header__cart-badge">{displayCartCount}</span>
@@ -137,11 +142,13 @@ export const Header: React.FC<HeaderProps> = ({ overrideCartCount }) => {
           </button>
 
           <Link
-            to="/dang-nhap"
-            className="site-header__icon-btn site-header__user-btn interactive-pill"
-            aria-label="Tài khoản Cổ Việt"
+            to={accountDestination}
+            className={`site-header__icon-btn site-header__user-btn interactive-pill ${isAccount ? 'is-active' : ''}`}
+            aria-label={isAuthenticated ? `Tài khoản ${user?.fullName}` : 'Đăng nhập tài khoản Cổ Việt'}
+            title={isAuthenticated ? `Xin chào ${user?.fullName} — Nhấn để vào Tài khoản` : 'Đăng nhập / Đăng ký'}
           >
-            <img src={ASSETS.iconHeaderUser} alt="" className="svg-native" />
+            <img src={ASSETS.iconHeaderUser} alt="" className="svg-native site-header__user-icon" />
+            {isAuthenticated && <span className="site-header__user-online" aria-hidden="true" />}
           </Link>
 
           {/* Nút bật/tắt Menu trên điện thoại */}
@@ -161,10 +168,9 @@ export const Header: React.FC<HeaderProps> = ({ overrideCartCount }) => {
         </div>
       </div>
 
-      {/* Thanh menu con 4 mục của Liên hệ khi rê chuột trên Desktop (1194:17740 / 1194:18777) */}
+      {/* Thanh menu con 4 mục của Liên hệ khi rê chuột trên Desktop */}
       <div
         className={`site-header__subnav ${contactHoverOpen ? 'is-open' : ''}`}
-        data-node-id="1194:18777"
         onMouseEnter={handleContactEnter}
         onMouseLeave={handleContactLeave}
       >
@@ -214,20 +220,24 @@ export const Header: React.FC<HeaderProps> = ({ overrideCartCount }) => {
             </Link>
 
             <div className="mobile-nav-panel__group">
-              <div className={`mobile-nav-panel__split ${isContact ? 'is-active' : ''}`}>
-                <Link to="/lien-he" className="mobile-nav-panel__split-main">
-                  LIÊN HỆ &amp; HỖ TRỢ
+              <div className="mobile-nav-panel__group-row">
+                <Link
+                  to="/lien-he"
+                  className={`mobile-nav-panel__link mobile-nav-panel__link--grow ${isContact ? 'is-active' : ''}`}
+                >
+                  <span>LIÊN HỆ</span>
                 </Link>
                 <button
                   type="button"
-                  className="mobile-nav-panel__split-toggle"
+                  className="mobile-nav-panel__expand"
                   onClick={() => setMobileContactExpanded((v) => !v)}
-                  aria-label="Mở các mục con Liên hệ"
+                  aria-label="Mở các trang con Liên hệ"
                 >
                   {mobileContactExpanded ? '−' : '+'}
                 </button>
               </div>
-              {(mobileContactExpanded || isContact) && (
+
+              {mobileContactExpanded && (
                 <div className="mobile-nav-panel__sublinks">
                   {CONTACT_SUBLINKS.map((sub) => (
                     <Link
@@ -243,30 +253,35 @@ export const Header: React.FC<HeaderProps> = ({ overrideCartCount }) => {
             </div>
 
             <Link
-              to="/thanh-toan"
-              className={`mobile-nav-panel__link ${path === '/thanh-toan' ? 'is-active' : ''}`}
+              to="/nhan-tai-cua-hang"
+              className="mobile-nav-panel__link"
             >
-              <span>THANH TOÁN ĐƠN HÀNG</span>
+              <span>ĐẶT NHẬN TẠI CỬA HÀNG</span>
               <span>→</span>
             </Link>
 
-            <div className="mobile-nav-panel__auth-row">
-              <Link to="/dang-nhap" className="mobile-nav-panel__auth-btn">
-                ĐĂNG NHẬP
-              </Link>
-              <Link
-                to="/dang-ky"
-                className="mobile-nav-panel__auth-btn mobile-nav-panel__auth-btn--primary"
-              >
-                ĐĂNG KÝ
-              </Link>
+            <div className="mobile-nav-panel__auth">
+              {isAuthenticated ? (
+                <>
+                  <Link to="/tai-khoan" className="mobile-nav-panel__auth-btn mobile-nav-panel__auth-btn--solid">
+                    TÀI KHOẢN CỦA TÔI ({user?.fullName})
+                  </Link>
+                  <Link to="/tai-khoan/don-hang" className="mobile-nav-panel__auth-btn mobile-nav-panel__auth-btn--outline">
+                    ĐƠN HÀNG &amp; VOUCHER
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <Link to="/dang-nhap" className="mobile-nav-panel__auth-btn mobile-nav-panel__auth-btn--solid">
+                    ĐĂNG NHẬP TÀI KHOẢN
+                  </Link>
+                  <Link to="/dang-ky" className="mobile-nav-panel__auth-btn mobile-nav-panel__auth-btn--outline">
+                    TẠO TÀI KHOẢN MỚI
+                  </Link>
+                </>
+              )}
             </div>
           </nav>
-
-          <div className="mobile-nav-panel__footer">
-            <span className="mobile-nav-panel__dot" />
-            <span>CỬA HÀNG ĐANG MỞ CỬA • 7:00 – 21:30</span>
-          </div>
         </div>
       )}
     </header>
