@@ -1,3 +1,58 @@
 {
-  "cleanUrls": true
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run vercel-build",
+  "outputDirectory": ".",
+  "cleanUrls": true,
+  "functions": {
+    "api/index.mjs": {
+      "excludeFiles": "{assets/**,fonts/**,css/**,js/**,*.html}"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index?__path=/api/$1"
+    },
+    {
+      "source": "/server/(.*)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/chi-tiet-san-pham/:slug",
+      "destination": "/chi-tiet-san-pham.html?slug=:slug"
+    },
+    {
+      "source": "/lien-he/huong-dan-dat-hang",
+      "destination": "/lien-he.html?tab=huong-dan"
+    },
+    {
+      "source": "/lien-he/chinh-sach-doi-tra",
+      "destination": "/lien-he.html?tab=doi-tra"
+    },
+    {
+      "source": "/lien-he/cau-hoi-thuong-gap",
+      "destination": "/lien-he.html?tab=faq"
+    },
+    {
+      "source": "/tai-khoan/:tab",
+      "destination": "/tai-khoan.html?tab=:tab"
+    },
+    {
+      "source": "/admin/dang-nhap",
+      "destination": "/admin-dang-nhap.html"
+    },
+    {
+      "source": "/admin/san-pham/them",
+      "destination": "/admin.html?view=them-san-pham"
+    },
+    {
+      "source": "/admin/don-hang/:id",
+      "destination": "/admin.html?view=chi-tiet-don&order=:id"
+    },
+    {
+      "source": "/admin/:view",
+      "destination": "/admin.html?view=:view"
+    }
+  ]
 }

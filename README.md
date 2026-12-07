@@ -37,11 +37,14 @@ co-viet/
 │   ├── checkout.js             # Logic Thanh toán, Nhận tại quầy & Xác nhận đơn hàng
 │   ├── account.js              # Logic 5 màn hình Tài khoản & Thêm địa chỉ
 │   └── admin.js                # Logic 15 màn hình Quản trị Admin & Xuất báo cáo CSV
-├── assets/                     # Toàn bộ ảnh PNG & biểu tượng SVG thuần vector tải từ Figma
+├── api/
+│   └── index.mjs               # Điểm vào Vercel Serverless Function cho toàn bộ /api/*
+├── assets/                     # 93 ảnh PNG & biểu tượng SVG thuần vector đang sử dụng
 ├── fonts/                      # Bộ phông chữ UTM Swiss Condensed nội bộ
 └── server/
-    ├── db.mjs                  # Khởi tạo lược đồ 16 bảng SQLite & tự động nạp dữ liệu mẫu
-    └── index.mjs               # Máy chủ REST API Express + phục vụ trực tiếp các tệp .html/.css/.js
+    ├── db.mjs                  # Khởi tạo lược đồ 16 bảng SQLite (tự chuyển /tmp trên Vercel)
+    ├── api-app.mjs             # Ứng dụng Express API dùng chung (Local + Vercel)
+    └── index.mjs               # Máy chủ chạy cục bộ (npm start) phục vụ cả Static + API
 ```
 
 ---
@@ -62,6 +65,12 @@ Sau đó mở trình duyệt tại: **`http://localhost:3001`**
 
 ### Cách 2: Mở trực tiếp tệp `.html` tĩnh (Live Server hoặc nhấp đúp `index.html`)
 Nhờ tầng dữ liệu dự phòng thông minh trong `js/data.js` và `js/api.js`, bạn có thể mở trực tiếp `index.html`, `san-pham.html`, `admin.html` bằng **VS Code Live Server** hoặc trình duyệt mà không cần bước biên dịch (build) nào.
+
+### Cách 3: Deploy lên Vercel (HTML/CSS/JS tĩnh + Vercel Function `/api/*`)
+Dự án đã cấu hình sẵn `vercel.json`, `api/index.mjs` và `"engines": { "node": "24.x" }` trong `package.json`. Khi deploy từ GitHub lên Vercel:
+- **Framework Preset**: `Other` (đã ghi đè sẵn `"framework": null` trong `vercel.json`).
+- **Node.js Version** (trong *Project Settings → Build and Deployment*): chọn **24.x** để hỗ trợ `node:sqlite`.
+- Lưu ý: Trên Vercel Serverless, SQLite được ghi vào `/tmp/coviet-data/coviet.sqlite` (tạm thời theo phiên chạy của Function).
 
 ---
 

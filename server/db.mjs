@@ -7,7 +7,9 @@ import bcrypt from 'bcryptjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const DATA_DIR = path.join(__dirname, 'data');
+// Trên Vercel Serverless (/var/task chỉ cho phép đọc), tự động lưu SQLite tại /tmp để tránh lỗi EROFS
+const isReadOnlyHost = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+const DATA_DIR = isReadOnlyHost ? '/tmp/coviet-data' : path.join(__dirname, 'data');
 fs.mkdirSync(DATA_DIR, { recursive: true });
 
 export const DB_PATH = path.join(DATA_DIR, 'coviet.sqlite');
