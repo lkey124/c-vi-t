@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trung Tâm Quản Trị Nội Bộ — CỔ VIỆT ADMIN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/layout.css" />
+    <link rel="stylesheet" href="./css/pages.css" />
+    <link rel="stylesheet" href="./css/admin.css" />
+  </head>
+  <body>
+    <div class="admin-shell" id="admin-app-shell" data-node-id="1324:3668">
+      <div class="cv-backdrop" id="admin-mobile-backdrop"></div>
+
+      <aside class="admin-sidebar" id="admin-sidebar">
+        <div class="admin-sidebar__top">
+          <a href="./admin.html" aria-label="Cổ Việt Admin">
+            <span class="cv-brand-logo">
+              <img src="./assets/v3/3ef36106-a568-42b4-84e0-5564d93f9e15.svg" alt="" class="cv-brand-logo__mark" />
+              <img src="./assets/v3/04fe894c-b87a-4d7a-bceb-967a359cfb3d.svg" alt="Cổ Việt" class="cv-brand-logo__word" />
+            </span>
+          </a>
+          <div style="font-size:11px;font-weight:700;letter-spacing:1.8px;color:#cbbba8;margin-top:8px;">
+            TRUNG TÂM QUẢN TRỊ
+          </div>
+        </div>
+
+        <div class="admin-sidebar__scope">
+          <label for="admin-scope-select">Phạm vi cơ sở</label>
+          <select id="admin-scope-select">
+            <option value="all">Toàn bộ cửa hàng</option>
+            <option value="trang-tien">Cổ Việt — Tràng Tiền</option>
+            <option value="pasteur">Cổ Việt — Pasteur</option>
+          </select>
+        </div>
+
+        <nav class="admin-nav" id="admin-sidebar-nav" aria-label="Điều hướng quản trị">
+          <button type="button" class="admin-nav__btn is-active" data-admin-view="tong-quan">Tổng quan</button>
+          <button type="button" class="admin-nav__btn" data-admin-view="don-hang">Đơn hàng</button>
+          <button type="button" class="admin-nav__btn" data-admin-view="san-pham">Sản phẩm</button>
+          <button type="button" class="admin-nav__btn" data-admin-view="danh-muc">Danh mục</button>
+          <button type="button" class="admin-nav__btn" data-admin-view="kho">Kho &amp; nguyên liệu</button>
+          <button type="button" class="admin-nav__btn" data-admin-view="khach-hang">Khách hàng</button>
+          <button type="button" class="admin-nav__btn" data-admin-view="uu-dai">Ưu đãi</button>
+          <button type="button" class="admin-nav__btn" data-admin-view="noi-dung">Nội dung website</button>
+          <button type="button" class="admin-nav__btn" data-admin-view="cua-hang">Cửa hàng</button>
+          <button type="button" class="admin-nav__btn" data-admin-view="nhan-su">Nhân sự &amp; quyền</button>
+          <button type="button" class="admin-nav__btn" data-admin-view="bao-cao">Báo cáo</button>
+          <button type="button" class="admin-nav__btn" data-admin-view="cai-dat">Cài đặt</button>
+        </nav>
+
+        <div class="admin-care-box">
+          <strong>MỘT CHÚT CHĂM CHÚT</strong>
+          Đơn mới đang chờ xác nhận. Kiểm tra trước khi chuẩn bị bánh.
+        </div>
+
+        <div class="admin-sidebar__foot">
+          <a href="./index.html">← Xem Website</a>
+          <button type="button" id="btn-admin-logout">Đăng xuất →</button>
+        </div>
+      </aside>
+
+      <div class="admin-workspace">
+        <header class="admin-topbar">
+          <div style="display:flex;align-items:center;gap:12px;flex:1;">
+            <button type="button" class="admin-topbar__menu" id="btn-admin-menu" aria-label="Mở menu quản trị">☰</button>
+            <input
+              type="search"
+              class="admin-topbar__search"
+              id="admin-global-search"
+              placeholder="Tìm mã đơn hàng, sản phẩm, khách hàng..."
+            />
+          </div>
+
+          <div class="admin-topbar__user">
+            <span class="admin-topbar__avatar" id="admin-user-initials">MA</span>
+            <div style="line-height:1.2;">
+              <strong style="font-size:13px;display:block;" id="admin-user-name">Minh Anh</strong>
+              <span style="font-size:11px;color:#6e5648;" id="admin-user-role">Quản trị viên</span>
+            </div>
+          </div>
+        </header>
+
+        <main class="admin-content" id="admin-main-content"></main>
+      </div>
+    </div>
+
+    <div class="cv-toast" id="admin-toast" role="status">
+      <span class="cv-toast__dot"></span>
+      <span id="admin-toast-text"></span>
+    </div>
+
+    <script src="./js/data.js"></script>
+    <script src="./js/api.js"></script>
+    <script src="./js/admin.js"></script>
+  </body>
+</html>

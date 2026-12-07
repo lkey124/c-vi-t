@@ -1,0 +1,1425 @@
+/* ==========================================================================
+   TRANG CHỦ, SẢN PHẨM, CHI TIẾT, GIỚI THIỆU, LIÊN HỆ, AUTH, THANH TOÁN & TÀI KHOẢN
+   Căn thẳng tuyệt đối 1200px (PC) · 770px (Tablet 834px) · 361px (Mobile 393px)
+   ========================================================================== */
+
+/* ---------- 1. TRANG CHỦ (1245:2432 / 1508:9533 / 1507:16034) ---------- */
+.hero-cv {
+  padding: 56px 0 64px;
+  background-color: var(--surface-cream);
+}
+
+.hero-cv__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero-cv__eyebrow {
+  font-family: var(--font-editorial);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--brand-red);
+  margin: 0 0 14px;
+}
+
+.hero-cv__title {
+  font-family: var(--font-editorial);
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  color: var(--brand-red);
+  margin: 0 0 18px;
+}
+
+.hero-cv__subtitle {
+  font-family: var(--font-editorial);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 12px;
+}
+
+.hero-cv__desc {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin: 0 0 28px;
+  max-width: 490px;
+}
+
+.hero-cv__cta {
+  height: 50px;
+  padding: 0 32px;
+  border-radius: 50px;
+  background-color: var(--brand-red);
+  color: #ffffff;
+  font-family: var(--font-editorial);
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px rgba(153, 29, 32, 0.22);
+}
+
+.hero-cv__cta:hover {
+  background-color: var(--brand-red-hover);
+}
+
+.hero-cv__motto {
+  margin: 18px 0 0;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.hero-cv__visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-cv__visual img {
+  width: 100%;
+  max-width: 540px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 22px 34px rgba(33, 26, 22, 0.16));
+}
+
+/* Khối 1: Tinh Hoa Ẩm Thực (Nền Espresso Đen) */
+.home-atelier {
+  padding: 20px 0 56px;
+}
+
+.home-atelier__card {
+  background-color: var(--espresso-950);
+  color: #ffffff;
+  border-radius: 28px;
+  padding: 40px;
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.home-atelier__photo {
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
+.home-atelier__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-atelier__title {
+  font-family: var(--font-condensed-black);
+  font-size: 40px;
+  line-height: 1.12;
+  text-transform: uppercase;
+  margin: 0 0 16px;
+}
+
+.home-atelier__desc {
+  font-size: 15px;
+  line-height: 1.68;
+  color: #d5cdc4;
+  margin: 0 0 24px;
+}
+
+.home-atelier__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.home-atelier__stat strong {
+  display: block;
+  font-family: var(--font-condensed-black);
+  font-size: 16px;
+  letter-spacing: 0.6px;
+  color: var(--brand-gold);
+  margin-bottom: 4px;
+}
+
+.home-atelier__stat span {
+  font-size: 13.5px;
+  color: #bfb5aa;
+}
+
+/* Khối 2: Bánh Bán Chạy Nhất (4 cột PC & Tablet, 2 cột Mobile chuẩn Figma 1507:16034) */
+.home-bestsellers {
+  padding: 24px 0 64px;
+}
+
+.home-section-head {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.home-section-head h2 {
+  font-family: var(--font-condensed-black);
+  font-size: 34px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.home-section-head__line {
+  flex: 1;
+  height: 1px;
+  background-color: var(--border-stone);
+}
+
+.home-best-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.home-best-card {
+  background: #ffffff;
+  border: 1px solid var(--border-stone);
+  border-radius: 20px;
+  padding: 12px 12px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s var(--ease-smooth), box-shadow 0.2s ease;
+}
+
+.home-best-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card);
+}
+
+.home-best-card__img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  background: var(--surface-sand);
+  flex-shrink: 0;
+}
+
+.home-best-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-best-card__name {
+  font-family: var(--font-editorial);
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.32;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin: 0 0 8px;
+  min-height: 41px;
+}
+
+.home-best-card__desc {
+  font-size: 13px;
+  line-height: 1.52;
+  color: var(--text-muted);
+  margin: 0 0 14px;
+}
+
+.home-best-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid #f0eae1;
+}
+
+.home-best-card__price {
+  font-family: var(--font-editorial);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--brand-red);
+}
+
+.home-best-card__plus {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: var(--espresso-950);
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-best-card__plus:hover {
+  background: var(--brand-red);
+}
+
+/* Khối 3: Trọn Vẹn Hương Vị Mùa Trăng (Nền Đỏ #991d20) */
+.home-cream {
+  padding: 12px 0 64px;
+}
+
+.home-cream__card {
+  background-color: var(--brand-red);
+  color: #ffffff;
+  border-radius: 28px;
+  padding: 44px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.home-cream__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.86);
+  margin-bottom: 12px;
+}
+
+.home-cream__title {
+  font-family: var(--font-condensed-black);
+  font-size: 40px;
+  line-height: 1.12;
+  text-transform: uppercase;
+  margin: 0 0 16px;
+}
+
+.home-cream__desc {
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0 0 20px;
+}
+
+.home-cream__bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.home-cream__photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.home-cream__photos img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+/* Khối 4: Món Quà Đoàn Viên */
+.home-story {
+  padding: 12px 0 64px;
+}
+
+.home-story__grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.home-story__title {
+  font-family: var(--font-condensed-black);
+  font-size: 40px;
+  line-height: 1.14;
+  text-transform: uppercase;
+  margin: 0 0 16px;
+}
+
+.home-story__title span {
+  display: block;
+}
+
+.home-story__title .is-crimson {
+  color: var(--brand-red);
+}
+
+.home-story__desc {
+  font-size: 15px;
+  line-height: 1.68;
+  color: var(--text-secondary);
+  margin: 0 0 24px;
+}
+
+.home-story__photo img {
+  width: 100%;
+  border-radius: 24px;
+  object-fit: cover;
+  aspect-ratio: 4 / 3;
+}
+
+/* Khối 5: Đăng Ký Nhận Ưu Đãi */
+.home-newsletter {
+  padding: 0 0 72px;
+}
+
+.home-newsletter__card {
+  background-color: var(--espresso-950);
+  color: #ffffff;
+  border-radius: 28px;
+  padding: 48px 32px;
+  text-align: center;
+}
+
+.home-newsletter__title {
+  font-family: var(--font-condensed-black);
+  font-size: 36px;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+
+.home-newsletter__desc {
+  max-width: 600px;
+  margin: 0 auto 24px;
+  font-size: 14.5px;
+  color: #cbc3ba;
+}
+
+.home-newsletter__form {
+  max-width: 580px;
+  margin: 0 auto 14px;
+  background: #ffffff;
+  border-radius: var(--radius-pill);
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-newsletter__form input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 0 16px;
+  height: 42px;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.home-newsletter__form input:focus {
+  outline: none;
+}
+
+.home-newsletter__note {
+  font-size: 12px;
+  color: #9e9388;
+}
+
+@media (max-width: 1024px) {
+  .hero-cv__title {
+    font-size: 46px;
+  }
+  .home-atelier__card,
+  .home-cream__card {
+    padding: 28px;
+    gap: 24px;
+  }
+  .home-best-grid {
+    gap: 14px;
+  }
+  .home-best-card__name {
+    font-size: 13.5px;
+  }
+}
+
+@media (max-width: 680px) {
+  .hero-cv {
+    padding: 32px 0 40px;
+  }
+  .hero-cv__grid,
+  .home-atelier__card,
+  .home-cream__card,
+  .home-story__grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-cv__title {
+    font-size: 40px;
+  }
+  .hero-cv__cta {
+    width: 100%;
+  }
+  /* Mobile chuẩn Figma 1507:16034: Lưới 2 cột cho Bánh bán chạy nhất */
+  .home-best-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .home-newsletter__form {
+    flex-direction: column;
+    background: transparent;
+    padding: 0;
+    gap: 10px;
+  }
+  .home-newsletter__form input {
+    width: 100%;
+    background: #ffffff;
+    border-radius: var(--radius-pill);
+    height: 46px;
+  }
+  .home-newsletter__form button {
+    width: 100%;
+  }
+}
+
+/* ---------- 2. TRANG SẢN PHẨM (1245:1280 & 1496:8824 & 1508:9657 & 1371:4500) ---------- */
+.catalog-page {
+  padding: 36px 0 68px;
+}
+
+.catalog-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+
+.catalog-title {
+  font-family: var(--font-editorial);
+  font-size: 50px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--brand-red);
+  margin: 0;
+}
+
+.catalog-sort-pill {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(22, 18, 16, 0.12);
+  background: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+/* Thanh công cụ lọc nhanh dành riêng cho Mobile (1371:4500) */
+.catalog-mobile-controls {
+  display: none;
+}
+
+/* Lưới chuẩn PC: 270px Sidebar + 48px Gap + 882px (3 cột × 278px + 2 × 24px) = 1200px */
+.catalog-layout {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.catalog-sidebar__search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 16px;
+  background: #ffffff;
+  border: 1px solid rgba(22, 18, 16, 0.1);
+  border-radius: var(--radius-pill);
+  margin-bottom: 28px;
+}
+
+.catalog-sidebar__search input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 13.5px;
+  color: var(--text-primary);
+}
+
+.catalog-sidebar__search input:focus {
+  outline: none;
+}
+
+.catalog-filter-group {
+  border-bottom: 1px solid rgba(22, 18, 16, 0.1);
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+}
+
+.catalog-filter-group__title {
+  font-family: var(--font-editorial);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.catalog-cat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.catalog-cat-btn {
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 7px 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.catalog-cat-btn:hover,
+.catalog-cat-btn.is-active {
+  color: var(--brand-red);
+  font-weight: 700;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.catalog-card {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid var(--border-stone);
+  border-radius: 20px;
+  padding: 8px 8px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s var(--ease-smooth), box-shadow 0.2s ease;
+}
+
+.catalog-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card);
+}
+
+.catalog-card__img-wrap {
+  display: block;
+  width: 100%;
+  height: 228px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--surface-sand);
+  flex-shrink: 0;
+}
+
+.catalog-card__img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.catalog-card__body {
+  padding: 16px 10px 10px;
+}
+
+.catalog-card__title {
+  font-family: var(--font-editorial);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.36;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin: 0 0 8px;
+  min-height: 46px;
+}
+
+.catalog-card__desc {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.catalog-card__foot {
+  padding: 8px 10px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.catalog-card__price-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.catalog-card__price-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.catalog-card__price {
+  font-family: var(--font-editorial);
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--brand-red);
+}
+
+.catalog-card__unit {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.catalog-card__add-btn {
+  width: 100%;
+  height: 44px;
+  border-radius: 55px;
+  border: none;
+  background-color: var(--brand-red);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.catalog-card__add-btn:hover {
+  background-color: var(--brand-red-hover);
+}
+
+.catalog-pagination {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+.catalog-page-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.catalog-page-btn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-stone);
+  background: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.catalog-page-btn.is-active {
+  background: var(--brand-red);
+  border-color: var(--brand-red);
+  color: #ffffff;
+}
+
+/* Tablet chuẩn Figma 1508:9657: Sidebar 180px + Lưới 2 cột */
+@media (max-width: 1060px) {
+  .catalog-layout {
+    grid-template-columns: 185px minmax(0, 1fr);
+    gap: 24px;
+  }
+  .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .catalog-title {
+    font-size: 38px;
+  }
+}
+
+/* Mobile chuẩn Figma 1371:4500: Ẩn cột lọc trái, hiện nút mở Hộp thoại LỌC SẢN PHẨM + Lưới 2 cột */
+@media (max-width: 720px) {
+  .catalog-top {
+    margin-bottom: 18px;
+  }
+  .catalog-top .catalog-sort-pill {
+    display: none;
+  }
+  .catalog-title {
+    font-family: var(--font-condensed-black);
+    text-transform: uppercase;
+    color: #161210;
+    font-size: 32px;
+  }
+  .catalog-sidebar {
+    display: none;
+  }
+  .catalog-layout {
+    grid-template-columns: 1fr;
+  }
+  .catalog-mobile-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .catalog-mobile-search {
+    width: 100%;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--border-stone);
+    background: #ffffff;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+  .catalog-mobile-pills {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 8px;
+  }
+  .catalog-mobile-filter-btn {
+    height: 38px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--brand-red);
+    background: #ffffff;
+    color: var(--brand-red);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .catalog-card__img-wrap {
+    height: 152px;
+  }
+  .catalog-card__title {
+    font-size: 13.5px;
+    min-height: 36px;
+  }
+  .catalog-card__desc {
+    font-size: 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .catalog-card__price-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .catalog-card__price {
+    font-size: 16px;
+  }
+  .catalog-card__price-row .cv-qty-pill {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .catalog-card__add-btn {
+    height: 38px;
+    font-size: 11px;
+  }
+}
+
+/* ---------- HỘP THOẠI "LỌC SẢN PHẨM" (TABLET 1508:11579 & MOBILE 1385:5510) ---------- */
+.cv-filter-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 64px;
+  bottom: 0;
+  background: var(--surface-cream);
+  z-index: 250;
+  overflow-y: auto;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cv-filter-sheet.is-open {
+  display: flex;
+}
+
+.cv-filter-sheet__content {
+  padding: 24px var(--container-padding-x);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.cv-filter-sheet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.cv-filter-sheet__title {
+  font-family: var(--font-condensed-black);
+  font-size: 28px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.cv-filter-sheet__group-title {
+  font-family: var(--font-condensed-black);
+  font-size: 20px;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+
+.cv-filter-sheet__box {
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 16px;
+  margin-bottom: 18px;
+}
+
+.cv-filter-sheet__footer {
+  background: #ffffff;
+  border-top: 1px solid var(--border-warm);
+  padding: 16px var(--container-padding-x);
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+@media (max-width: 720px) {
+  .cv-filter-sheet__content {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .cv-filter-sheet__footer {
+    flex-direction: column-reverse;
+  }
+  .cv-filter-sheet__footer .cv-btn {
+    width: 100%;
+  }
+}
+
+/* ---------- 3. CHI TIẾT SẢN PHẨM (1245:1675 — 588 + 24 + 588 = 1200px) ---------- */
+.detail-page {
+  padding: 32px 0 72px;
+}
+
+.detail-hero {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 64px;
+}
+
+.detail-gallery__main {
+  width: 100%;
+  aspect-ratio: 1 / 0.88;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid var(--border-stone);
+  margin-bottom: 14px;
+}
+
+.detail-gallery__main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-gallery__thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.detail-thumb-btn {
+  padding: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  aspect-ratio: 4 / 3;
+  cursor: pointer;
+  background: #ffffff;
+}
+
+.detail-thumb-btn.is-active {
+  border-color: var(--brand-red);
+}
+
+.detail-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-info {
+  background: #ffffff;
+  border: 1px solid var(--border-warm);
+  border-radius: 24px;
+  padding: 32px;
+}
+
+.detail-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: #fdf2f2;
+  color: var(--brand-red);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.detail-title {
+  font-family: var(--font-editorial);
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+
+.detail-price {
+  font-family: var(--font-editorial);
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--brand-red);
+  margin: 0 0 16px;
+}
+
+.detail-price small {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.detail-desc {
+  font-size: 15px;
+  line-height: 1.68;
+  color: var(--text-secondary);
+  margin: 0 0 24px;
+}
+
+.detail-packs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.detail-pack-btn {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-stone);
+  background: var(--surface-cream);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.detail-pack-btn.is-active {
+  border-color: var(--brand-red);
+  background: #fdf2f2;
+  color: var(--brand-red);
+}
+
+.detail-actions {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.detail-story {
+  background: #ffffff;
+  border: 1px solid var(--border-warm);
+  border-radius: 28px;
+  padding: 40px;
+  margin-bottom: 64px;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 36px;
+}
+
+.detail-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.detail-spec-item {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--surface-cream);
+  border: 1px solid var(--border-warm);
+}
+
+.detail-spec-item strong {
+  display: block;
+  font-size: 13.5px;
+  color: var(--brand-red);
+  margin-bottom: 4px;
+}
+
+@media (max-width: 900px) {
+  .detail-hero,
+  .detail-story {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 4. GIỚI THIỆU & LIÊN HỆ ---------- */
+.about-section {
+  padding: 56px 0;
+}
+
+.about-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.about-split img {
+  width: 100%;
+  border-radius: 24px;
+  object-fit: cover;
+}
+
+.about-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.about-pillar-card {
+  background: #ffffff;
+  border: 1px solid var(--border-warm);
+  border-radius: 20px;
+  padding: 28px;
+}
+
+.about-pillar-num {
+  font-family: var(--font-condensed-black);
+  font-size: 28px;
+  color: var(--brand-red);
+  display: block;
+  margin-bottom: 10px;
+}
+
+.contact-page {
+  padding: 40px 0 72px;
+}
+
+.contact-tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 20px 0 32px;
+}
+
+.contact-tab {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-stone);
+  background: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.contact-tab.is-active {
+  background: var(--brand-red);
+  border-color: var(--brand-red);
+  color: #ffffff;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.cv-card {
+  background: #ffffff;
+  border: 1px solid var(--border-warm);
+  border-radius: 20px;
+  padding: 28px;
+}
+
+.cv-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.cv-field label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.cv-input,
+.cv-select,
+.cv-textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-stone);
+  background: #ffffff;
+  font-size: 14.5px;
+  color: var(--text-primary);
+}
+
+.cv-input:focus,
+.cv-select:focus,
+.cv-textarea:focus {
+  outline: none;
+  border-color: var(--brand-red);
+}
+
+.cv-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* ---------- 5. ĐĂNG NHẬP & ĐĂNG KÝ ---------- */
+.auth-page {
+  padding: 48px 0 72px;
+}
+
+.auth-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.auth-visual img {
+  width: 100%;
+  border-radius: 24px;
+  object-fit: cover;
+  max-height: 560px;
+}
+
+.auth-demo-bar {
+  background: #fdf5ef;
+  border: 1px dashed #d6a98c;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+}
+
+/* ---------- 6. THANH TOÁN & NHẬN TẠI QUẦY (792 + 24 + 384 = 1200px, NGANG ĐỈNH TOP 0) ---------- */
+.checkout-page {
+  padding: 36px 0 72px;
+}
+
+.checkout-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 384px;
+  gap: 24px;
+  align-items: start;
+}
+
+.checkout-left,
+.checkout-right {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.checkout-summary {
+  position: sticky;
+  top: 100px;
+}
+
+.checkout-option-card {
+  border: 1.5px solid var(--border-stone);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #ffffff;
+}
+
+.checkout-option-card.is-selected {
+  border-color: var(--brand-red);
+  background: #fdf6f6;
+}
+
+/* ---------- 7. TÀI KHOẢN KHÁCH HÀNG & THÊM ĐỊA CHỈ (1245:4803 & 1508:11205) ---------- */
+.account-page {
+  padding: 36px 0 72px;
+}
+
+.account-head-title {
+  font-family: var(--font-condensed-black);
+  font-size: 40px;
+  text-transform: uppercase;
+  margin: 0 0 6px;
+}
+
+.account-greeting {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--brand-red);
+  margin: 0 0 28px;
+}
+
+.account-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.account-nav-card {
+  background: #ffffff;
+  border: 1px solid var(--border-warm);
+  border-radius: 18px;
+  padding: 18px 14px;
+}
+
+.account-nav-card__label {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 0 12px 10px;
+  margin: 0;
+}
+
+.account-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.account-nav-item {
+  display: flex;
+  align-items: center;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  border-left: 3px solid transparent;
+  cursor: pointer;
+  background: transparent;
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
+  text-align: left;
+  width: 100%;
+}
+
+.account-nav-item.is-active {
+  background: var(--surface-cream);
+  color: var(--brand-red);
+  border-left-color: var(--brand-red);
+  font-weight: 700;
+}
+
+.account-nav-item--logout {
+  color: var(--brand-red);
+  margin-top: 6px;
+}
+
+.voucher-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.voucher-ticket {
+  border: 1.5px dashed #d8b5a6;
+  background: #fdf8f4;
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .about-split,
+  .about-pillars-grid,
+  .contact-grid,
+  .auth-grid,
+  .checkout-grid {
+    grid-template-columns: 1fr;
+  }
+  .account-layout {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 700px) {
+  .account-layout,
+  .cv-grid-2,
+  .voucher-grid {
+    grid-template-columns: 1fr;
+  }
+}

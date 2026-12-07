@@ -1,0 +1,285 @@
+/* ==========================================================================
+   HỆ THỐNG DESIGN TOKENS — CỔ VIỆT v4 (HTML5 / CSS3 / VANILLA JS THUẦN)
+   Đồng bộ 3 hệ khung hình Figma: PC (1440px) · Tablet (834px) · Mobile (393px)
+   ========================================================================== */
+
+@font-face {
+  font-family: 'UTM Swiss 721 Black Condensed';
+  src: local('UTM Swiss 721 Black Condensed'),
+       url('../fonts/UTM-Swiss-721-Black-Condensed.ttf') format('truetype');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'UTM Swiss Condensed';
+  src: local('UTM Swiss Condensed'),
+       url('../fonts/UTM-Swiss-Condensed.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'UTM Swiss Condensed';
+  src: local('UTM Swiss CondensedBold'),
+       url('../fonts/UTM-Swiss-CondensedBold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Bảng màu thương hiệu Cổ Việt */
+  --brand-red: #991d20;
+  --brand-red-hover: #7f1619;
+  --brand-gold: #f5c438;
+  --surface-cream: #f8f5ee;
+  --surface-soft: #f6f3ed;
+  --surface-sand: #f4f0ea;
+  --surface-white: #ffffff;
+  --espresso-950: #161210;
+  --espresso-900: #211a16;
+  --espresso-800: #2c241f;
+  --espresso-700: #332924;
+  --text-primary: #211a16;
+  --text-secondary: #5c5347;
+  --text-muted: #6e5648;
+  --border-warm: #e4ddd4;
+  --border-stone: #ddd5cc;
+
+  /* Trạng thái hệ thống */
+  --status-ok: #237443;
+  --status-ok-bg: #eaf7ef;
+  --status-warn: #b85c14;
+  --status-warn-bg: #fff4e5;
+  --status-info: #2457b2;
+  --status-info-bg: #eef4ff;
+  --status-danger: #991d20;
+  --status-danger-bg: #fdecec;
+
+  /* Hệ thống Font chữ chuẩn Figma */
+  --font-editorial: 'Be Vietnam Pro', sans-serif;
+  --font-condensed-black: 'UTM Swiss 721 Black Condensed', 'Be Vietnam Pro', sans-serif;
+  --font-condensed: 'UTM Swiss Condensed', 'Plus Jakarta Sans', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Be Vietnam Pro', sans-serif;
+
+  /* Lưới chuẩn PC 1440px (nội dung 1200px, lề hai bên 120px) */
+  --canvas-max-width: 1440px;
+  --container-width: 1200px;
+  --container-padding-x: 120px;
+
+  /* Bo góc & Đổ bóng */
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-20: 20px;
+  --radius-24: 24px;
+  --radius-32: 32px;
+  --radius-pill: 9999px;
+  --shadow-soft: 0 8px 24px rgba(33, 26, 22, 0.06);
+  --shadow-card: 0 14px 34px rgba(33, 26, 22, 0.09);
+  --shadow-modal: 0 24px 60px rgba(22, 18, 16, 0.24);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Điểm gãy Tablet chuẩn Figma Web Tablet (834px) */
+@media (max-width: 1100px) {
+  :root {
+    --container-padding-x: 32px;
+  }
+}
+
+/* Điểm gãy Mobile chuẩn Figma Web Mobile (393px) */
+@media (max-width: 640px) {
+  :root {
+    --container-padding-x: 16px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+  background-color: var(--surface-cream);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* Khung căn thẳng đồng bộ 1200px (PC) / 770px (Tablet 834) / 361px (Mobile 393) */
+.cv-container {
+  width: 100%;
+  max-width: var(--canvas-max-width);
+  margin: 0 auto;
+  padding-left: var(--container-padding-x);
+  padding-right: var(--container-padding-x);
+}
+
+/* Hệ thống Nút bấm dùng chung (Figma 1245:5577) */
+.cv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 24px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  white-space: nowrap;
+}
+
+button img {
+  pointer-events: none;
+}
+
+.cv-btn--primary {
+  background-color: var(--brand-red);
+  color: #ffffff;
+}
+
+.cv-btn--primary:hover {
+  background-color: var(--brand-red-hover);
+}
+
+.cv-btn--outline {
+  background-color: #ffffff;
+  color: var(--brand-red);
+  border-color: var(--brand-red);
+}
+
+.cv-btn--outline:hover {
+  background-color: #fdf4f4;
+}
+
+.cv-btn--dark {
+  background-color: var(--espresso-900);
+  color: #ffffff;
+}
+
+.cv-btn--dark:hover {
+  background-color: #000000;
+}
+
+.cv-btn--ghost {
+  background-color: var(--surface-sand);
+  color: var(--text-primary);
+  border-color: var(--border-stone);
+}
+
+.cv-btn--sm {
+  height: 36px;
+  padding: 0 16px;
+  font-size: 12px;
+}
+
+.cv-btn--full {
+  width: 100%;
+}
+
+/* Breadcrumb chuẩn */
+.cv-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: var(--font-editorial);
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+}
+
+.cv-breadcrumb a:hover {
+  color: var(--brand-red);
+}
+
+/* Huy hiệu & Toast thông báo */
+.cv-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 9999;
+  background: var(--espresso-900);
+  color: #ffffff;
+  padding: 13px 20px;
+  border-radius: 14px;
+  box-shadow: var(--shadow-modal);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  max-width: calc(100vw - 32px);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.cv-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cv-toast__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--brand-gold);
+  flex-shrink: 0;
+}
+
+/* Radio & Checkbox đồng bộ Figma */
+.cv-radio-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 15px;
+  color: var(--text-primary);
+  padding: 6px 0;
+}
+
+.cv-radio-label input[type="radio"],
+.cv-radio-label input[type="checkbox"] {
+  accent-color: var(--brand-red);
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  cursor: pointer;
+}

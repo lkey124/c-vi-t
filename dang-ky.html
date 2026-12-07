@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng Ký Thành Viên — CỔ VIỆT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/layout.css" />
+    <link rel="stylesheet" href="./css/pages.css" />
+  </head>
+  <body>
+    <div id="site-header-mount"></div>
+
+    <main class="auth-page" data-node-id="1245:3966">
+      <div class="cv-container auth-grid">
+        <div class="auth-visual">
+          <img
+            src="./assets/2ce480b6-0d9f-44f8-aa8c-8259bc52b88b.png"
+            alt="Đăng ký thành viên Cổ Việt"
+          />
+        </div>
+
+        <div class="cv-card">
+          <p class="hero-cv__eyebrow">CHÀO ĐÓN BẠN MỚI</p>
+          <h1 style="font-family:var(--font-condensed-black);font-size:36px;text-transform:uppercase;margin:0 0 8px;">
+            TẠO TÀI KHOẢN MỚI
+          </h1>
+          <p style="color:#5c5347;margin:0 0 18px;font-size:14.5px;">
+            Đăng ký thành viên hôm nay để nhận ngay voucher <strong>BANMOI30</strong> (-30.000đ) vào ví ưu đãi.
+          </p>
+
+          <div id="register-error-box" style="display:none;background:#fdecec;color:#991d20;padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:13.5px;"></div>
+
+          <form id="customer-register-form">
+            <div class="cv-field">
+              <label for="reg-name">Họ và tên *</label>
+              <input id="reg-name" class="cv-input" type="text" placeholder="VD: Trần Minh Ngọc" required />
+            </div>
+
+            <div class="cv-field">
+              <label for="reg-id">Email hoặc Số điện thoại *</label>
+              <input id="reg-id" class="cv-input" type="text" placeholder="minhngoc@gmail.com hoặc 0909..." required />
+            </div>
+
+            <div class="cv-field">
+              <label for="reg-pass">Mật khẩu (tối thiểu 6 ký tự) *</label>
+              <input id="reg-pass" class="cv-input" type="password" minlength="6" placeholder="Nhập mật khẩu bảo mật" required />
+            </div>
+
+            <button type="submit" class="cv-btn cv-btn--primary cv-btn--full" id="btn-register-submit">
+              TẠO TÀI KHOẢN
+            </button>
+          </form>
+
+          <p style="margin:18px 0 0;text-align:center;font-size:14px;color:#5c5347;">
+            Đã có tài khoản?
+            <a href="./dang-nhap.html" style="color:#991d20;font-weight:700;">Đăng nhập tại đây</a>
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <div id="site-footer-mount"></div>
+
+    <script src="./js/data.js"></script>
+    <script src="./js/api.js"></script>
+    <script src="./js/shell.js"></script>
+    <script src="./js/contact-auth.js"></script>
+  </body>
+</html>

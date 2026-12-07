@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tất Cả Sản Phẩm — CỔ VIỆT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/layout.css" />
+    <link rel="stylesheet" href="./css/pages.css" />
+  </head>
+  <body>
+    <div id="site-header-mount"></div>
+
+    <main class="catalog-page" data-node-id="1496:8824">
+      <div class="cv-container">
+        <nav class="cv-breadcrumb" aria-label="Đường dẫn">
+          <a href="./index.html">Trang chủ</a>
+          <span>/</span>
+          <span>Sản phẩm</span>
+        </nav>
+
+        <div class="catalog-top">
+          <h1 class="catalog-title">Tất cả sản phẩm</h1>
+          <select id="catalog-sort-desktop" class="catalog-sort-pill" aria-label="Sắp xếp sản phẩm">
+            <option value="newest">SẮP XẾP: MỚI RA LÒ NHẤT</option>
+            <option value="price-asc">SẮP XẾP: GIÁ THẤP ĐẾN CAO</option>
+            <option value="price-desc">SẮP XẾP: GIÁ CAO ĐẾN THẤP</option>
+          </select>
+        </div>
+
+        <!-- Thanh công cụ lọc Mobile chuẩn Figma 1371:4500 -->
+        <div class="catalog-mobile-controls">
+          <input
+            type="search"
+            id="catalog-search-mobile"
+            class="catalog-mobile-search"
+            placeholder="Tìm kiếm sản phẩm"
+          />
+          <div class="catalog-mobile-pills">
+            <button type="button" class="catalog-mobile-filter-btn" id="btn-open-filter-sheet">
+              Bộ lọc danh mục ▾
+            </button>
+            <select id="catalog-sort-mobile" class="catalog-sort-pill" style="width:100%;">
+              <option value="newest">SẮP XẾP: MỚI RA LÒ NHẤT</option>
+              <option value="price-asc">GIÁ: THẤP ĐẾN CAO</option>
+              <option value="price-desc">GIÁ: CAO ĐẾN THẤP</option>
+            </select>
+          </div>
+          <div id="catalog-count-mobile" style="font-size:13px;color:#5c5347;"></div>
+        </div>
+
+        <div class="catalog-layout">
+          <!-- Cột lọc bên trái 270px (PC 1245:1280 & 1496:8824) / 185px (Tablet 1508:9657) -->
+          <aside class="catalog-sidebar" aria-label="Bộ lọc sản phẩm">
+            <div class="catalog-sidebar__search">
+              <img src="./assets/v3/ed8da8e1-143c-471d-97dd-f809638c75f2.svg" alt="" width="18" height="18" />
+              <input
+                type="search"
+                id="catalog-search-desktop"
+                placeholder="Tìm kiếm sản phẩm"
+              />
+            </div>
+
+            <div class="catalog-filter-group">
+              <h2 class="catalog-filter-group__title">
+                <span>Danh mục</span>
+                <span>⌃</span>
+              </h2>
+              <div class="catalog-cat-list" id="catalog-sidebar-cats"></div>
+            </div>
+
+            <div class="catalog-filter-group">
+              <h2 class="catalog-filter-group__title">
+                <span>Khoảng giá</span>
+                <span>⌃</span>
+              </h2>
+              <div class="catalog-cat-list" id="catalog-sidebar-prices">
+                <button type="button" class="catalog-cat-btn is-active" data-price-filter="all">Tất cả mức giá</button>
+                <button type="button" class="catalog-cat-btn" data-price-filter="under60">Dưới 60.000đ</button>
+                <button type="button" class="catalog-cat-btn" data-price-filter="from60">Từ 60.000đ trở lên</button>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Lưới sản phẩm bên phải (3 cột PC · 2 cột Tablet & Mobile) -->
+          <section>
+            <div class="catalog-grid" id="catalog-products-grid"></div>
+            <div class="catalog-pagination">
+              <span id="catalog-count-summary">Hiển thị 9 / 9 sản phẩm</span>
+              <div class="catalog-page-btns" id="catalog-pagination-btns"></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- Hộp thoại "LỌC SẢN PHẨM" chuẩn Figma Tablet 1508:11579 & Mobile 1385:5510 -->
+    <div class="cv-filter-sheet" id="cv-filter-sheet" role="dialog" aria-label="Lọc sản phẩm">
+      <div class="cv-filter-sheet__content">
+        <div>
+          <div class="cv-filter-sheet__head">
+            <h2 class="cv-filter-sheet__title">LỌC SẢN PHẨM</h2>
+            <button type="button" class="cv-explore-menu__close" id="btn-close-filter-sheet">✕</button>
+          </div>
+          <h3 class="cv-filter-sheet__group-title">DANH MỤC BÁNH</h3>
+          <div id="sheet-cat-radios"></div>
+        </div>
+
+        <div>
+          <div class="cv-filter-sheet__box">
+            <h3 class="cv-filter-sheet__group-title">KHOẢNG GIÁ</h3>
+            <label class="cv-radio-label">
+              <input type="radio" name="sheet-price" value="all" checked />
+              <span>Tất cả mức giá</span>
+            </label>
+            <label class="cv-radio-label">
+              <input type="radio" name="sheet-price" value="under60" />
+              <span>Dưới 60.000đ</span>
+            </label>
+            <label class="cv-radio-label">
+              <input type="radio" name="sheet-price" value="from60" />
+              <span>Từ 60.000đ trở lên</span>
+            </label>
+          </div>
+
+          <div>
+            <h3 class="cv-filter-sheet__group-title">SẮP XẾP SẢN PHẨM</h3>
+            <label class="cv-radio-label">
+              <input type="radio" name="sheet-sort" value="newest" checked />
+              <span>Mới ra lò nhất</span>
+            </label>
+            <label class="cv-radio-label">
+              <input type="radio" name="sheet-sort" value="price-asc" />
+              <span>Giá: Thấp đến cao</span>
+            </label>
+            <label class="cv-radio-label">
+              <input type="radio" name="sheet-sort" value="price-desc" />
+              <span>Giá: Cao đến thấp</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="cv-filter-sheet__footer">
+        <button type="button" class="cv-btn cv-btn--outline" id="btn-reset-filter-sheet">
+          XÓA BỘ LỌC
+        </button>
+        <button type="button" class="cv-btn cv-btn--primary" id="btn-apply-filter-sheet">
+          XEM SẢN PHẨM
+        </button>
+      </div>
+    </div>
+
+    <div id="site-footer-mount"></div>
+
+    <script src="./js/data.js"></script>
+    <script src="./js/api.js"></script>
+    <script src="./js/shell.js"></script>
+    <script src="./js/products.js"></script>
+  </body>
+</html>

@@ -3,16 +3,178 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CỔ VIỆT — Vẹn Vị Đoàn Viên &amp; Tiệm Bánh Thủ Công</title>
+    <title>CỔ VIỆT</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=ADLaM+Display&family=Alata&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Caveat:wght@600;700&family=Noto+Sans:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/layout.css" />
+    <link rel="stylesheet" href="./css/pages.css" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div id="site-header-mount"></div>
+
+    <main data-node-id="1245:2432">
+      <!-- HERO — Vẹn Vị Đoàn Viên (1245:2707 / 1508:9533 / 1507:16034) -->
+      <section class="hero-cv">
+        <div class="cv-container hero-cv__grid">
+          <div>
+            <p class="hero-cv__eyebrow">TRUNG THU CỔ VIỆT 2026</p>
+            <h1 class="hero-cv__title">VẸN VỊ<br />ĐOÀN VIÊN</h1>
+            <p class="hero-cv__subtitle">Tinh hoa trong từng chiếc bánh.</p>
+            <p class="hero-cv__desc">
+              Có những yêu thương được gửi trao qua một chiếc bánh, một chén trà và một mùa trăng sum vầy.
+            </p>
+            <a href="./san-pham.html" class="hero-cv__cta">Khám phá bộ sưu tập</a>
+            <p class="hero-cv__motto">Gìn giữ vị quen. Kết nối tình thân.</p>
+          </div>
+          <div class="hero-cv__visual">
+            <img
+              src="./assets/v3/efdb3962-568e-4ce1-8d8f-f16c3b2a2bf0.png"
+              alt="Bánh trung thu thủ công Cổ Việt"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 1 — Tinh Hoa Ẩm Thực Trọn Vẹn Mùa Trăng (1245:2433) -->
+      <section class="home-atelier">
+        <div class="cv-container">
+          <div class="home-atelier__card">
+            <div class="home-atelier__photo">
+              <img
+                src="./assets/v3/371938c6-9482-46d0-b28e-68a10812f15b.png"
+                alt="Tinh hoa ẩm thực trọn vẹn mùa trăng"
+              />
+            </div>
+            <div>
+              <h2 class="home-atelier__title">TINH HOA ẨM THỰC<br />TRỌN VẸN MÙA TRĂNG</h2>
+              <p class="home-atelier__desc">
+                Mỗi chiếc bánh là một câu chuyện về hương vị, văn hóa và tình thân. Cổ Việt mang đến
+                những chiếc bánh thủ công được chăm chút tỉ mỉ, hòa quyện giữa tinh hoa ẩm thực truyền
+                thống và cảm hứng sáng tạo hiện đại.
+              </p>
+              <div class="home-atelier__stats">
+                <div class="home-atelier__stat">
+                  <strong>TRUYỀN THỐNG</strong>
+                  <span>Giữ gìn hương vị bánh Việt</span>
+                </div>
+                <div class="home-atelier__stat">
+                  <strong>TÂM HUYẾT</strong>
+                  <span>Chăm chút trong từng sản phẩm</span>
+                </div>
+              </div>
+              <a href="./san-pham.html?cat=banh-trung-thu" class="cv-btn cv-btn--primary">
+                KHÁM PHÁ BỘ SƯU TẬP
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2 — Bánh Bán Chạy Nhất (1245:2459 — 4 cột PC/Tablet, 2 cột Mobile) -->
+      <section class="home-bestsellers">
+        <div class="cv-container">
+          <div class="home-section-head">
+            <h2>BÁNH BÁN CHẠY NHẤT</h2>
+            <div class="home-section-head__line"></div>
+          </div>
+          <div class="home-best-grid" id="home-bestsellers-grid"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 3 — Trọn Vẹn Hương Vị Mùa Trăng (1245:2527) -->
+      <section class="home-cream">
+        <div class="cv-container">
+          <div class="home-cream__card">
+            <div>
+              <div class="home-cream__eyebrow">TINH HOA NGUYÊN LIỆU · CHỌN LỌC TỪ TÂM</div>
+              <h2 class="home-cream__title">TRỌN VẸN HƯƠNG VỊ<br />MÙA TRĂNG</h2>
+              <p class="home-cream__desc">
+                Từ những nguyên liệu được chọn lọc đến từng công đoạn chế biến, Cổ Việt luôn chú trọng
+                đến sự hài hòa trong hương vị và chất lượng sản phẩm.
+              </p>
+              <ul class="home-cream__bullets">
+                <li>• HƯƠNG VỊ TRUYỀN THỐNG HÒA QUYỆN CÙNG SÁNG TẠO HIỆN ĐẠI</li>
+                <li>• NHÂN BÁNH ĐA DẠNG, PHONG PHÚ TRONG TỪNG LỰA CHỌN</li>
+                <li>• THIẾT KẾ CHỈN CHU, GỬI GẮM TRỌN VẸN Ý NGHĨA ĐOÀN VIÊN</li>
+              </ul>
+            </div>
+            <div class="home-cream__photos">
+              <img
+                src="./assets/v3/cd85e16d-21b6-4784-8c6c-ad9cde16112e.png"
+                alt="Mâm bánh mùa trăng Cổ Việt"
+              />
+              <img
+                src="./assets/v3/a355a24d-f023-421d-ad5d-c9a93ef28041.png"
+                alt="Nguyên liệu tuyển chọn Cổ Việt"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4 — Hơn Cả Một Chiếc Bánh / Món Quà Đoàn Viên (1245:2567) -->
+      <section class="home-story">
+        <div class="cv-container home-story__grid">
+          <div>
+            <h2 class="home-story__title">
+              <span>HƠN CẢ MỘT CHIẾC BÁNH</span>
+              <span class="is-crimson">MÓN QUÀ</span>
+              <span class="is-crimson">ĐOÀN VIÊN</span>
+            </h2>
+            <p class="home-story__desc">
+              Trung thu không chỉ là mùa của những chiếc bánh, mà còn là mùa của yêu thương và sum họp.
+              Cổ Việt ra đời với mong muốn lưu giữ những giá trị văn hóa truyền thống qua từng hương vị
+              bánh thủ công.
+            </p>
+            <a href="./gioi-thieu.html" class="cv-btn cv-btn--outline">
+              CÂU CHUYỆN CỦA CỔ VIỆT
+            </a>
+          </div>
+          <div class="home-story__photo">
+            <img
+              src="./assets/v3/0e40e42c-d3ba-47a9-8e2d-03bb33b3d714.png"
+              alt="Hộp quà đoàn viên Cổ Việt"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5 — Đăng Ký Để Nhận Ưu Đãi (1245:2578) -->
+      <section class="home-newsletter">
+        <div class="cv-container">
+          <div class="home-newsletter__card">
+            <h2 class="home-newsletter__title">ĐĂNG KÝ ĐỂ NHẬN ƯU ĐÃI</h2>
+            <p class="home-newsletter__desc">
+              Nhập địa chỉ Gmail của bạn để nhận thông báo nóng hổi về các mẻ bánh mới ra lò, vị bánh
+              giới hạn và ưu đãi độc quyền 15% cho đơn hàng đầu tiên.
+            </p>
+            <form class="home-newsletter__form" id="home-newsletter-form">
+              <input
+                type="email"
+                id="home-newsletter-email"
+                placeholder="Nhập địa chỉ Gmail của bạn"
+                required
+              />
+              <button type="submit" class="cv-btn cv-btn--primary">ĐĂNG KÝ NGAY</button>
+            </form>
+            <div class="home-newsletter__note">
+              Cam kết bảo mật thông tin. Bạn có thể hủy đăng ký bất cứ lúc nào.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-mount"></div>
+
+    <script src="./js/data.js"></script>
+    <script src="./js/api.js"></script>
+    <script src="./js/shell.js"></script>
+    <script src="./js/home.js"></script>
   </body>
 </html>

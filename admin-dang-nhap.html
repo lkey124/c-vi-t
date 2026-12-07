@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng Nhập Quản Trị — CỔ VIỆT ADMIN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/layout.css" />
+    <link rel="stylesheet" href="./css/admin.css" />
+  </head>
+  <body>
+    <div class="admin-login-page" data-node-id="1324:3666">
+      <aside class="admin-login-brand">
+        <div>
+          <a href="./index.html" aria-label="Cổ Việt">
+            <span class="cv-brand-logo">
+              <img src="./assets/v3/3ef36106-a568-42b4-84e0-5564d93f9e15.svg" alt="" class="cv-brand-logo__mark" />
+              <img src="./assets/v3/04fe894c-b87a-4d7a-bceb-967a359cfb3d.svg" alt="Cổ Việt" class="cv-brand-logo__word" />
+            </span>
+          </a>
+          <span class="admin-login-brand__tag">TRUNG TÂM QUẢN TRỊ</span>
+        </div>
+
+        <div style="margin:36px 0;">
+          <h1 class="admin-login-brand__title">CHĂM CHÚT TỪ GIAN BẾP ĐẾN ĐƠN HÀNG</h1>
+          <p class="admin-login-brand__desc">
+            Hệ thống điều phối đơn bánh tươi, kiểm soát 27 dòng bánh thủ công &amp; bánh trung thu,
+            nguyên liệu đầu vào và báo cáo vận hành tại Hà Nội &amp; TP. Hồ Chí Minh.
+          </p>
+        </div>
+
+        <div class="admin-login-brand__foot">
+          <span>Cổ Việt Bakery · Hệ thống nội bộ</span>
+          <span>HTML/CSS/JS + SQLite v4.0</span>
+        </div>
+      </aside>
+
+      <main class="admin-login-main">
+        <div class="admin-login-card">
+          <p class="admin-head__eyebrow">ADMIN 01 · CỔNG ĐIỀU HÀNH</p>
+          <h2 class="admin-head__title" style="margin-bottom:8px;">ĐĂNG NHẬP QUẢN TRỊ</h2>
+          <p style="color:#5c5347;font-size:14px;margin:0 0 18px;">
+            Sử dụng tài khoản nhân sự Cổ Việt để quản lý đơn hàng, sản phẩm, kho nguyên liệu và báo cáo.
+          </p>
+
+          <div style="background:#fdf5ef;border:1px dashed #d6a98c;border-radius:12px;padding:12px 14px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;">
+            <div>
+              <strong>Quản trị viên mẫu:</strong>
+              <div>admin@coviet.vn · CoViet@2026</div>
+            </div>
+            <button type="button" class="cv-btn cv-btn--primary cv-btn--sm" id="btn-fill-admin-demo">
+              Điền nhanh
+            </button>
+          </div>
+
+          <div id="admin-login-err" style="display:none;background:#fdecec;color:#991d20;padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:13.5px;"></div>
+
+          <form id="admin-login-form">
+            <div style="margin-bottom:14px;">
+              <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">Email công việc</label>
+              <input id="adm-email" type="email" value="admin@coviet.vn" required style="width:100%;height:44px;padding:0 14px;border-radius:12px;border:1px solid #d9d0c3;" />
+            </div>
+            <div style="margin-bottom:18px;">
+              <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">Mật khẩu</label>
+              <input id="adm-pass" type="password" value="CoViet@2026" required style="width:100%;height:44px;padding:0 14px;border-radius:12px;border:1px solid #d9d0c3;" />
+            </div>
+            <button type="submit" class="cv-btn cv-btn--primary cv-btn--full">ĐĂNG NHẬP QUẢN TRỊ</button>
+          </form>
+
+          <a href="./index.html" style="display:inline-block;margin-top:18px;font-size:13.5px;font-weight:700;color:#5c5347;">
+            ← Quay lại website Cổ Việt
+          </a>
+        </div>
+      </main>
+    </div>
+
+    <script src="./js/data.js"></script>
+    <script src="./js/api.js"></script>
+    <script src="./js/admin.js"></script>
+  </body>
+</html>

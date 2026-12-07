@@ -1,0 +1,531 @@
+/* ==========================================================================
+   KHUNG HEADER, MENU KHÁM PHÁ, GIỎ HÀNG, TÌM KIẾM & FOOTER DÙNG CHUNG (VANILLA JS)
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  const Data = window.CoVietData;
+  const App = window.CoViet;
+  const ASSETS = Data.ASSETS;
+  const esc = Data.escapeHtml;
+  const fmt = Data.formatVND;
+
+  let isExploreOpen = false;
+  let isCartOpen = false;
+  let isSearchOpen = false;
+  let toastTimer = null;
+
+  function renderBrandLogo(variant) {
+    const cls = variant === 'footer' ? 'cv-brand-logo cv-brand-logo--footer' : 'cv-brand-logo';
+    return (
+      '<span class="' + cls + '" aria-label="Cổ Việt">' +
+        '<img src="' + ASSETS.logoMarkEmblem + '" alt="" class="cv-brand-logo__mark" />' +
+        '<img src="' + ASSETS.logoWordmark + '" alt="Cổ Việt" class="cv-brand-logo__word" />' +
+      '</span>'
+    );
+  }
+
+  function getActiveNavKey() {
+    const p = (window.location.pathname || '').toLowerCase();
+    if (p.indexOf('gioi-thieu') !== -1) return 'about';
+    if (p.indexOf('san-pham') !== -1 || p.indexOf('chi-tiet-san-pham') !== -1) return 'products';
+    if (p.indexOf('lien-he') !== -1) return 'contact';
+    if (
+      p.indexOf('dang-nhap') !== -1 ||
+      p.indexOf('dang-ky') !== -1 ||
+      p.indexOf('thanh-toan') !== -1 ||
+      p.indexOf('nhan-tai-cua-hang') !== -1 ||
+      p.indexOf('xac-nhan-don-hang') !== -1 ||
+      p.indexOf('dat-hang-thanh-cong') !== -1 ||
+      p.indexOf('tai-khoan') !== -1
+    ) {
+      return '';
+    }
+    return 'home';
+  }
+
+  function renderHeader() {
+    const mount = document.getElementById('site-header-mount');
+    if (!mount) return;
+
+    const active = getActiveNavKey();
+    const totals = App.getCartTotals();
+    const user = App.getUser();
+    const adminRole = App.isAdmin();
+    const userHref = user ? './tai-khoan.html' : './dang-nhap.html';
+
+    mount.innerHTML =
+      '<header class="site-header" data-node-id="1245:2432-header">' +
+        '<div class="cv-container site-header__inner">' +
+          '<a href="./index.html" class="site-header__brand" aria-label="Trang chủ Cổ Việt">' +
+            renderBrandLogo('header') +
+          '</a>' +
+
+          '<nav class="site-header__nav" aria-label="Điều hướng chính">' +
+            '<a href="./index.html" class="site-header__nav-link ' + (active === 'home' ? 'is-active' : '') + '">TRANG CHỦ</a>' +
+            '<a href="./gioi-thieu.html" class="site-header__nav-link ' + (active === 'about' ? 'is-active' : '') + '">GIỚI THIỆU</a>' +
+            '<a href="./san-pham.html" class="site-header__nav-link ' + (active === 'products' ? 'is-active' : '') + '">SẢN PHẨM</a>' +
+            '<a href="./lien-he.html" class="site-header__nav-link ' + (active === 'contact' ? 'is-active' : '') + '">LIÊN HỆ</a>' +
+          '</nav>' +
+
+          '<div class="site-header__actions">' +
+            (adminRole
+              ? '<a href="./admin.html" class="site-header__admin-chip">Quản trị</a>'
+              : '') +
+            '<button type="button" class="site-header__icon-btn" id="btn-open-search" aria-label="Tìm kiếm bánh">' +
+              '<img src="' + ASSETS.iconHeaderSearch + '" alt="" width="14" height="14" />' +
+            '</button>' +
+            '<button type="button" class="site-header__cart-btn" id="btn-open-cart" aria-label="Mở giỏ hàng">' +
+              '<img src="' + ASSETS.iconHeaderCart + '" alt="" width="18" height="18" />' +
+              '<span class="site-header__cart-label">GIỎ HÀNG</span>' +
+              '<span class="site-header__cart-count" id="header-cart-count">' + totals.count + '</span>' +
+            '</button>' +
+            '<a href="' + userHref + '" class="site-header__icon-btn" aria-label="Tài khoản">' +
+              '<img src="' + ASSETS.iconHeaderUser + '" alt="" width="20" height="20" />' +
+              (user ? '<span class="site-header__user-dot" title="Đã đăng nhập: ' + esc(user.fullName) + '"></span>' : '') +
+            '</a>' +
+            '<button type="button" class="site-header__icon-btn site-header__menu-toggle" id="btn-toggle-explore" aria-label="Mở menu khám phá">' +
+              '<span style="font-size:18px;line-height:1;">☰</span>' +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+      '</header>' +
+
+      /* Menu Khám Phá Cổ Việt (Chuẩn Figma Tablet 1508:11481 & Mobile 1385:5484) */
+      '<div class="cv-explore-menu ' + (isExploreOpen ? 'is-open' : '') + '" id="cv-explore-menu">' +
+        '<div class="cv-container cv-explore-menu__grid">' +
+          '<div>' +
+            '<div class="cv-explore-menu__head">' +
+              '<h2 class="cv-explore-menu__title">KHÁM PHÁ CỔ VIỆT</h2>' +
+              '<button type="button" class="cv-explore-menu__close" id="btn-close-explore" aria-label="Đóng menu">✕</button>' +
+            '</div>' +
+            '<div class="cv-explore-menu__primary-list">' +
+              '<a href="./index.html" class="cv-explore-menu__primary-item"><span>TRANG CHỦ</span><span>›</span></a>' +
+              '<a href="./gioi-thieu.html" class="cv-explore-menu__primary-item"><span>GIỚI THIỆU</span><span>›</span></a>' +
+              '<a href="./san-pham.html" class="cv-explore-menu__primary-item"><span>SẢN PHẨM</span><span>›</span></a>' +
+              '<a href="./lien-he.html" class="cv-explore-menu__primary-item"><span>LIÊN HỆ</span><span>›</span></a>' +
+            '</div>' +
+            '<div class="cv-explore-menu__sub-list">' +
+              '<a href="./lien-he.html" class="cv-explore-menu__sub-item"><span>Thông tin liên hệ</span><span>›</span></a>' +
+              '<a href="./lien-he.html?tab=huong-dan" class="cv-explore-menu__sub-item"><span>Hướng dẫn đặt hàng</span><span>›</span></a>' +
+              '<a href="./lien-he.html?tab=doi-tra" class="cv-explore-menu__sub-item"><span>Chính sách đổi trả</span><span>›</span></a>' +
+              '<a href="./lien-he.html?tab=faq" class="cv-explore-menu__sub-item"><span>Câu hỏi thường gặp</span><span>›</span></a>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="cv-explore-menu__account-box">' +
+            '<a href="./nhan-tai-cua-hang.html" class="cv-btn cv-btn--primary cv-btn--full">ĐẶT NHẬN TẠI CỬA HÀNG</a>' +
+            '<h3 class="cv-explore-menu__account-title">TÀI KHOẢN CỔ VIỆT</h3>' +
+            (user
+              ? '<p style="margin:0;font-size:14px;">Xin chào, <strong>' + esc(user.fullName) + '</strong> (' + esc(user.email) + ')</p>' +
+                '<a href="./tai-khoan.html" class="cv-btn cv-btn--primary cv-btn--full">QUẢN LÝ TÀI KHOẢN</a>' +
+                (adminRole ? '<a href="./admin.html" class="cv-btn cv-btn--dark cv-btn--full">TRUNG TÂM QUẢN TRỊ</a>' : '') +
+                '<button type="button" class="cv-btn cv-btn--outline cv-btn--full" id="btn-explore-logout">ĐĂNG XUẤT</button>'
+              : '<a href="./dang-nhap.html" class="cv-btn cv-btn--primary cv-btn--full">ĐĂNG NHẬP TÀI KHOẢN</a>' +
+                '<a href="./dang-ky.html" class="cv-btn cv-btn--outline cv-btn--full">TẠO TÀI KHOẢN MỚI</a>') +
+            '<p class="cv-explore-menu__hours">7:00 – 21:30 mỗi ngày</p>' +
+            '<p class="cv-explore-menu__motto">Gìn giữ vị quen. Kết nối tình thân.</p>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    const btnSearch = document.getElementById('btn-open-search');
+    if (btnSearch) btnSearch.addEventListener('click', openSearch);
+    const btnCart = document.getElementById('btn-open-cart');
+    if (btnCart) btnCart.addEventListener('click', openCart);
+    const btnToggleExplore = document.getElementById('btn-toggle-explore');
+    if (btnToggleExplore) {
+      btnToggleExplore.addEventListener('click', function () {
+        isExploreOpen = !isExploreOpen;
+        renderHeader();
+      });
+    }
+    const btnCloseExplore = document.getElementById('btn-close-explore');
+    if (btnCloseExplore) {
+      btnCloseExplore.addEventListener('click', function () {
+        isExploreOpen = false;
+        renderHeader();
+      });
+    }
+    const btnExploreLogout = document.getElementById('btn-explore-logout');
+    if (btnExploreLogout) {
+      btnExploreLogout.addEventListener('click', function () {
+        App.logout();
+        isExploreOpen = false;
+        showToast('Đã đăng xuất tài khoản Cổ Việt.');
+        renderHeader();
+      });
+    }
+  }
+
+  function renderFooter() {
+    const mount = document.getElementById('site-footer-mount');
+    if (!mount) return;
+
+    mount.innerHTML =
+      '<div class="brand-strip" data-node-id="1245:2602">' +
+        '<div class="cv-container brand-strip__track">' +
+          '<span>CỔ VIỆT</span>' +
+          '<span>TRỌN VỊ TRĂNG RẰM</span>' +
+          '<span>GÌN GIỮ TINH HOA VIỆT</span>' +
+          '<span>TRAO GỬI ĐOÀN VIÊN</span>' +
+          '<span>CỔ VIỆT</span>' +
+        '</div>' +
+      '</div>' +
+      '<footer class="site-footer">' +
+        '<div class="cv-container">' +
+          '<div class="site-footer__grid">' +
+            '<div>' +
+              '<a href="./index.html" aria-label="Cổ Việt">' + renderBrandLogo('footer') + '</a>' +
+              '<p class="site-footer__desc">' +
+                'Thương hiệu bánh trung thu & bánh thủ công mang cảm hứng từ nét đẹp văn hóa Việt, nơi hương vị truyền thống hòa quyện cùng tinh thần sáng tạo hiện đại. Cổ Việt trân trọng từng nguyên liệu, chăm chút từng chiếc bánh và gửi gắm trong mỗi hộp quà những giá trị của sự sum vầy, yêu thương và đoàn viên.' +
+              '</p>' +
+              '<div class="site-footer__hours">CỬA HÀNG ĐANG MỞ CỬA · 7:00 – 21:30</div>' +
+            '</div>' +
+
+            '<div>' +
+              '<h3 class="site-footer__col-title">THỰC ĐƠN BÁNH</h3>' +
+              '<ul class="site-footer__links">' +
+                '<li><a href="./san-pham.html?cat=banh-trung-thu">Bánh Trung thu</a></li>' +
+                '<li><a href="./san-pham.html?cat=banh-quy">Bánh Quy</a></li>' +
+                '<li><a href="./san-pham.html?cat=banh-ngot">Bánh ngọt</a></li>' +
+                '<li><a href="./san-pham.html?cat=socola">Socola</a></li>' +
+                '<li><a href="./san-pham.html?cat=hop-qua">Hộp Quà Đoàn Viên</a></li>' +
+              '</ul>' +
+            '</div>' +
+
+            '<div>' +
+              '<h3 class="site-footer__col-title">HỆ THỐNG CỬA HÀNG</h3>' +
+              '<ul class="site-footer__links">' +
+                '<li><strong style="color:#fff;">Hà Nội Tràng Tiền</strong><br/>48 Tràng Tiền, Hoàn Kiếm, Hà Nội</li>' +
+                '<li><strong style="color:#fff;">TP. Hồ Chí Minh Pasteur</strong><br/>128 Pasteur, Quận 1, TP.HCM</li>' +
+                '<li><a href="./nhan-tai-cua-hang.html" class="site-footer__pickup-cta">Đặt Nhận Tại Quầy →</a></li>' +
+              '</ul>' +
+            '</div>' +
+
+            '<div>' +
+              '<h3 class="site-footer__col-title">CHĂM SÓC KHÁCH HÀNG</h3>' +
+              '<ul class="site-footer__links">' +
+                '<li><a href="./lien-he.html?tab=huong-dan">Hướng Dẫn Đặt Hàng</a></li>' +
+                '<li><a href="./lien-he.html?tab=doi-tra">Chính Sách Đổi Trả & Bảo Quản</a></li>' +
+                '<li><a href="./lien-he.html?tab=faq">Câu Hỏi Thường Gặp</a></li>' +
+                '<li><a href="./tai-khoan.html?tab=voucher">Ví Voucher Ưu Đãi</a></li>' +
+                '<li><a href="./lien-he.html">Liên Hệ Bếp Bánh</a></li>' +
+              '</ul>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="site-footer__bottom">' +
+            '<span>© 2026 CỔ VIỆT. Bảo lưu mọi quyền.</span>' +
+            '<div class="site-footer__bottom-links">' +
+              '<a href="./lien-he.html?tab=doi-tra">Chính Sách Bảo Mật</a>' +
+              '<span>·</span>' +
+              '<a href="./lien-he.html?tab=huong-dan">Điều Khoản Dịch Vụ</a>' +
+              '<span>·</span>' +
+              '<a href="./admin-dang-nhap.html">Quản Trị Nội Bộ</a>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</footer>';
+  }
+
+  function ensureOverlayContainer() {
+    let wrap = document.getElementById('cv-shared-overlays');
+    if (!wrap) {
+      wrap = document.createElement('div');
+      wrap.id = 'cv-shared-overlays';
+      document.body.appendChild(wrap);
+    }
+    return wrap;
+  }
+
+  function renderOverlays(searchKeyword) {
+    const wrap = ensureOverlayContainer();
+    const totals = App.getCartTotals();
+    const kw = (searchKeyword || '').trim().toLowerCase();
+    const allProds = App.getProducts();
+    const matched = kw
+      ? allProds.filter(function (p) {
+          return (
+            p.fullName.toLowerCase().indexOf(kw) !== -1 ||
+            p.shortSummary.toLowerCase().indexOf(kw) !== -1
+          );
+        })
+      : allProds.slice(0, 6);
+
+    const cartRowsHtml =
+      totals.items.length === 0
+        ? '<div style="text-align:center;padding:48px 16px;color:#6e5648;">' +
+            '<p style="font-weight:700;font-size:16px;margin-bottom:8px;">Giỏ bánh của bạn đang trống</p>' +
+            '<p style="font-size:13.5px;margin-bottom:18px;">Hãy chọn những mẻ bánh tươi mới vừa ra lò từ bếp Cổ Việt.</p>' +
+            '<a href="./san-pham.html" class="cv-btn cv-btn--primary">KHÁM PHÁ THỰC ĐƠN</a>' +
+          '</div>'
+        : totals.items
+            .map(function (it) {
+              return (
+                '<div class="cv-cart-item">' +
+                  '<img src="' + esc(Data.normalizeImgPath(it.img)) + '" alt="' + esc(it.name) + '" class="cv-cart-item__img" />' +
+                  '<div class="cv-cart-item__info">' +
+                    '<p class="cv-cart-item__name">' + esc(it.name) + '</p>' +
+                    '<div style="font-size:12px;color:#6e5648;">Quy cách: ' + esc(it.packLabel) + '</div>' +
+                    '<div class="cv-cart-item__controls">' +
+                      '<span class="cv-cart-item__price">' + fmt(it.unitPrice * it.quantity) + '</span>' +
+                      '<div style="display:flex;align-items:center;gap:8px;">' +
+                        '<div class="cv-qty-pill">' +
+                          '<button type="button" data-cart-dec="' + esc(it.key) + '">-</button>' +
+                          '<span>' + it.quantity + '</span>' +
+                          '<button type="button" data-cart-inc="' + esc(it.key) + '">+</button>' +
+                        '</div>' +
+                        '<button type="button" data-cart-del="' + esc(it.key) + '" style="border:none;background:none;color:#991d20;font-size:12px;font-weight:700;cursor:pointer;">Xóa</button>' +
+                      '</div>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>'
+              );
+            })
+            .join('');
+
+    const searchCardsHtml = matched
+      .slice(0, 6)
+      .map(function (p) {
+        return (
+          '<a href="./chi-tiet-san-pham.html?slug=' + encodeURIComponent(p.slug) + '" class="cv-cart-item" style="text-decoration:none;">' +
+            '<img src="' + esc(p.catalogImg) + '" alt="' + esc(p.fullName) + '" class="cv-cart-item__img" />' +
+            '<div class="cv-cart-item__info">' +
+              '<p class="cv-cart-item__name">' + esc(p.fullName) + '</p>' +
+              '<span class="cv-cart-item__price">' + fmt(p.price) + '</span>' +
+            '</div>' +
+          '</a>'
+        );
+      })
+      .join('');
+
+    wrap.innerHTML =
+      '<div class="cv-backdrop ' + (isCartOpen || isSearchOpen ? 'is-open' : '') + '" id="cv-overlay-backdrop"></div>' +
+
+      /* Ngăn kéo Giỏ hàng 480px (1255:2261) */
+      '<aside class="cv-cart-drawer ' + (isCartOpen ? 'is-open' : '') + '" aria-label="Giỏ hàng Cổ Việt">' +
+        '<div class="cv-cart-drawer__head">' +
+          '<h2 class="cv-cart-drawer__title">GIỎ HÀNG (' + totals.count + ')</h2>' +
+          '<button type="button" class="cv-explore-menu__close" id="btn-close-cart">✕</button>' +
+        '</div>' +
+        '<div class="cv-cart-drawer__body">' + cartRowsHtml + '</div>' +
+        '<div class="cv-cart-drawer__foot">' +
+          '<div class="cv-cart-drawer__row">' +
+            '<span>Tạm tính (' + totals.count + ' món)</span>' +
+            '<strong>' + fmt(totals.subtotal) + '</strong>' +
+          '</div>' +
+          '<a href="./thanh-toan.html" class="cv-btn cv-btn--primary cv-btn--full">TIẾN HÀNH THANH TOÁN</a>' +
+          '<a href="./nhan-tai-cua-hang.html" class="cv-btn cv-btn--outline cv-btn--full">ĐẶT NHẬN TẠI CỬA HÀNG</a>' +
+        '</div>' +
+      '</aside>' +
+
+      /* Hộp thoại Tìm kiếm 1016px (1292:3642) */
+      '<div class="cv-search-modal ' + (isSearchOpen ? 'is-open' : '') + '" role="dialog" aria-label="Tìm kiếm bánh Cổ Việt">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">' +
+          '<strong style="font-family:var(--font-condensed-black);font-size:22px;text-transform:uppercase;">TÌM KIẾM VỊ BÁNH CỔ VIỆT</strong>' +
+          '<button type="button" class="cv-explore-menu__close" id="btn-close-search">✕</button>' +
+        '</div>' +
+        '<div class="cv-search-modal__bar">' +
+          '<img src="' + ASSETS.iconSearchDark + '" alt="" width="18" height="18" />' +
+          '<input type="search" id="cv-global-search-input" placeholder="Tìm bánh trung thu, bánh quy hạnh nhân, hộp quà..." value="' + esc(searchKeyword || '') + '" />' +
+        '</div>' +
+        '<div class="cv-search-modal__tags">' +
+          '<button type="button" class="cv-search-tag" data-quick-kw="Bánh trung thu">Bánh trung thu</button>' +
+          '<button type="button" class="cv-search-tag" data-quick-kw="Hạnh nhân">Hạnh nhân</button>' +
+          '<button type="button" class="cv-search-tag" data-quick-kw="Matcha">Matcha trứng muối</button>' +
+          '<button type="button" class="cv-search-tag" data-quick-kw="Socola">Socola</button>' +
+          '<button type="button" class="cv-search-tag" data-quick-kw="Tiramisu">Tiramisu</button>' +
+        '</div>' +
+        '<div class="cv-search-results" id="cv-global-search-results">' + searchCardsHtml + '</div>' +
+      '</div>' +
+
+      '<div class="cv-toast" id="cv-toast-banner" role="status">' +
+        '<span class="cv-toast__dot"></span>' +
+        '<span id="cv-toast-text"></span>' +
+      '</div>';
+
+    const backdrop = document.getElementById('cv-overlay-backdrop');
+    if (backdrop) {
+      backdrop.addEventListener('click', function () {
+        isCartOpen = false;
+        isSearchOpen = false;
+        renderOverlays();
+      });
+    }
+    const closeCartBtn = document.getElementById('btn-close-cart');
+    if (closeCartBtn) {
+      closeCartBtn.addEventListener('click', function () {
+        isCartOpen = false;
+        renderOverlays();
+      });
+    }
+    const closeSearchBtn = document.getElementById('btn-close-search');
+    if (closeSearchBtn) {
+      closeSearchBtn.addEventListener('click', function () {
+        isSearchOpen = false;
+        renderOverlays();
+      });
+    }
+
+    wrap.querySelectorAll('[data-cart-dec]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        App.updateCartQty(btn.getAttribute('data-cart-dec'), -1);
+      });
+    });
+    wrap.querySelectorAll('[data-cart-inc]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        App.updateCartQty(btn.getAttribute('data-cart-inc'), 1);
+      });
+    });
+    wrap.querySelectorAll('[data-cart-del]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        App.removeCartItem(btn.getAttribute('data-cart-del'));
+      });
+    });
+
+    const searchInput = document.getElementById('cv-global-search-input');
+    if (searchInput) {
+      if (isSearchOpen) {
+        setTimeout(function () {
+          searchInput.focus();
+        }, 30);
+      }
+      searchInput.addEventListener('input', function () {
+        const val = searchInput.value;
+        updateSearchResultsOnly(val);
+      });
+      searchInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && searchInput.value.trim()) {
+          window.location.href =
+            './san-pham.html?q=' + encodeURIComponent(searchInput.value.trim());
+        }
+      });
+    }
+
+    wrap.querySelectorAll('[data-quick-kw]').forEach(function (tag) {
+      tag.addEventListener('click', function () {
+        const val = tag.getAttribute('data-quick-kw');
+        if (searchInput) {
+          searchInput.value = val;
+          updateSearchResultsOnly(val);
+        }
+      });
+    });
+  }
+
+  function updateSearchResultsOnly(rawKw) {
+    const box = document.getElementById('cv-global-search-results');
+    if (!box) return;
+    const kw = String(rawKw || '').trim().toLowerCase();
+    const list = App.getProducts().filter(function (p) {
+      return (
+        !kw ||
+        p.fullName.toLowerCase().indexOf(kw) !== -1 ||
+        p.shortSummary.toLowerCase().indexOf(kw) !== -1
+      );
+    });
+    box.innerHTML =
+      list.length === 0
+        ? '<p style="grid-column:1/-1;color:#6e5648;">Không tìm thấy sản phẩm khớp từ khóa.</p>'
+        : list
+            .slice(0, 6)
+            .map(function (p) {
+              return (
+                '<a href="./chi-tiet-san-pham.html?slug=' + encodeURIComponent(p.slug) + '" class="cv-cart-item">' +
+                  '<img src="' + esc(p.catalogImg) + '" alt="' + esc(p.fullName) + '" class="cv-cart-item__img" />' +
+                  '<div class="cv-cart-item__info">' +
+                    '<p class="cv-cart-item__name">' + esc(p.fullName) + '</p>' +
+                    '<span class="cv-cart-item__price">' + fmt(p.price) + '</span>' +
+                  '</div>' +
+                '</a>'
+              );
+            })
+            .join('');
+  }
+
+  function openCart() {
+    isSearchOpen = false;
+    isExploreOpen = false;
+    isCartOpen = true;
+    renderHeader();
+    renderOverlays();
+  }
+
+  function openSearch() {
+    isCartOpen = false;
+    isExploreOpen = false;
+    isSearchOpen = true;
+    renderHeader();
+    renderOverlays('');
+  }
+
+  function showToast(msg) {
+    ensureOverlayContainer();
+    let banner = document.getElementById('cv-toast-banner');
+    if (!banner) {
+      renderOverlays();
+      banner = document.getElementById('cv-toast-banner');
+    }
+    const txt = document.getElementById('cv-toast-text');
+    if (txt) txt.textContent = msg;
+    if (banner) {
+      banner.classList.add('is-visible');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        banner.classList.remove('is-visible');
+      }, 2800);
+    }
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && (isCartOpen || isSearchOpen || isExploreOpen)) {
+      isCartOpen = false;
+      isSearchOpen = false;
+      isExploreOpen = false;
+      renderHeader();
+      renderOverlays();
+    }
+  });
+
+  function initShell() {
+    renderHeader();
+    renderFooter();
+    renderOverlays();
+
+    let lastCartCount = App.getCartTotals().count;
+    let lastUserId = App.getUser() ? App.getUser().id : null;
+
+    App.subscribe(function () {
+      const curCount = App.getCartTotals().count;
+      const curUserId = App.getUser() ? App.getUser().id : null;
+      if (curUserId !== lastUserId) {
+        lastUserId = curUserId;
+        lastCartCount = curCount;
+        renderHeader();
+      } else if (curCount !== lastCartCount) {
+        lastCartCount = curCount;
+        const badge = document.getElementById('header-cart-count');
+        if (badge) badge.textContent = String(curCount);
+      }
+      if (isCartOpen) {
+        renderOverlays();
+      }
+    });
+    App.loadProducts();
+  }
+
+  window.CoVietShell = {
+    initShell: initShell,
+    renderBrandLogo: renderBrandLogo,
+    openCart: openCart,
+    openSearch: openSearch,
+    showToast: showToast,
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initShell);
+  } else {
+    initShell();
+  }
+})();
