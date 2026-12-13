@@ -17,68 +17,124 @@
   <body>
     <div id="site-header-mount"></div>
 
-    <main class="auth-page" data-node-id="1245:3801">
-      <div class="cv-container auth-grid">
-        <div class="auth-visual">
-          <img
-            src="./assets/2ce480b6-0d9f-44f8-aa8c-8259bc52b88b.png"
-            alt="Bếp bánh thủ công Cổ Việt"
-          />
-        </div>
+    <main class="auth-page auth-page--figma" data-node-id="1245:3801">
+      <div class="cv-container">
+        <nav class="cv-breadcrumb" aria-label="Đường dẫn">
+          <a href="./index.html">Trang chủ</a>
+          <span>/</span>
+          <a href="./tai-khoan.html">Tài khoản</a>
+          <span>/</span>
+          <span>Đăng nhập</span>
+        </nav>
 
-        <div class="cv-card">
-          <p class="hero-cv__eyebrow">THÀNH VIÊN CỔ VIỆT</p>
-          <h1 style="font-family:var(--font-condensed-black);font-size:36px;text-transform:uppercase;margin:0 0 8px;">
-            ĐĂNG NHẬP TÀI KHOẢN
-          </h1>
-          <p style="color:#5c5347;margin:0 0 18px;font-size:14.5px;">
-            Đăng nhập để tích lũy ưu đãi ví voucher, lưu sổ địa chỉ và theo dõi đơn bánh tươi mỗi ngày.
-          </p>
-
-          <div class="auth-demo-bar">
-            <div>
-              <strong>Tài khoản khách mẫu:</strong>
-              <div>khachhang@coviet.vn · KhachHang@123</div>
-            </div>
-            <button type="button" class="cv-btn cv-btn--primary cv-btn--sm" id="btn-fill-customer-demo">
-              Điền nhanh
-            </button>
-          </div>
-
-          <div id="login-error-box" style="display:none;background:#fdecec;color:#991d20;padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:13.5px;"></div>
-
-          <form id="customer-login-form">
-            <div class="cv-field">
-              <label for="login-id">Email hoặc Số điện thoại *</label>
-              <input
-                id="login-id"
-                class="cv-input"
-                type="text"
-                placeholder="Nhập email hoặc số điện thoại"
-                required
+        <div class="auth-grid auth-grid--figma">
+          <aside class="auth-cream-panel">
+            <p class="auth-cream-panel__tag">GÓC THÀNH VIÊN</p>
+            <h2 class="auth-cream-panel__title">MỪNG BẠN TRỞ LẠI<br />VỚI CỔ VIỆT</h2>
+            <p class="auth-cream-panel__desc">
+              Đăng nhập để xem lại những món bánh bạn yêu thích và theo dõi đơn hàng của mình.
+            </p>
+            <div class="auth-cream-panel__img">
+              <img
+                src="./assets/v3/40501800c5375965.png"
+                alt="Bánh Trung thu và trà Cổ Việt"
               />
             </div>
+            <p class="auth-cream-panel__motto">Gìn giữ vị quen. Kết nối tình thân.</p>
+          </aside>
 
-            <div class="cv-field">
-              <label for="login-pass">Mật khẩu *</label>
-              <input
-                id="login-pass"
-                class="cv-input"
-                type="password"
-                placeholder="Nhập mật khẩu của bạn"
-                required
-              />
+          <section class="auth-form-panel">
+            <h1 class="auth-form-panel__title">ĐĂNG NHẬP</h1>
+            <p class="auth-form-panel__sub">Chào bạn! Đăng nhập vào tài khoản Cổ Việt nhé.</p>
+
+            <div class="auth-demo-bar">
+              <div>
+                <strong>Tài khoản khách mẫu:</strong>
+                <div>khachhang@coviet.vn · KhachHang@123</div>
+              </div>
+              <button type="button" class="cv-btn cv-btn--primary cv-btn--sm" id="btn-fill-customer-demo">
+                Điền nhanh
+              </button>
             </div>
 
-            <button type="submit" class="cv-btn cv-btn--primary cv-btn--full" id="btn-login-submit">
-              ĐĂNG NHẬP
-            </button>
-          </form>
+            <div id="login-error-box" class="auth-error-box" style="display:none;"></div>
 
-          <p style="margin:18px 0 0;text-align:center;font-size:14px;color:#5c5347;">
-            Chưa có tài khoản Cổ Việt?
-            <a href="./dang-ky.html" style="color:#991d20;font-weight:700;">Đăng ký ngay</a>
-          </p>
+            <form id="customer-login-form">
+              <div class="cv-field">
+                <label for="login-id">Email hoặc số điện thoại</label>
+                <input
+                  id="login-id"
+                  class="cv-input cv-input--auth"
+                  type="text"
+                  placeholder="Nhập email hoặc số điện thoại"
+                  required
+                />
+              </div>
+
+              <div class="cv-field">
+                <label for="login-pass">Mật khẩu</label>
+                <div class="cv-input-pass-wrap">
+                  <input
+                    id="login-pass"
+                    class="cv-input cv-input--auth"
+                    type="password"
+                    placeholder="Nhập mật khẩu của bạn"
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="cv-pass-eye-btn"
+                    data-toggle-password="login-pass"
+                    aria-label="Hiện hoặc ẩn mật khẩu"
+                  >
+                    <img src="./assets/v3/46004da89dd1cefb.svg" alt="" width="22" height="22" />
+                  </button>
+                </div>
+              </div>
+
+              <div class="auth-meta-row">
+                <label class="auth-check-label">
+                  <input type="checkbox" id="login-remember" checked />
+                  <span>Ghi nhớ đăng nhập</span>
+                </label>
+                <button type="button" class="auth-forgot-link" id="btn-forgot-password">
+                  Quên mật khẩu?
+                </button>
+              </div>
+
+              <button type="submit" class="cv-btn cv-btn--primary cv-btn--full auth-submit-btn cv-magnetic-btn" id="btn-login-submit">
+                ĐĂNG NHẬP
+              </button>
+            </form>
+
+            <!-- Tiếp tục với tài khoản khác (Figma 1805:7385) -->
+            <div class="auth-social-block" data-node-id="1805:7407">
+              <div class="auth-social-divider"><span>Hoặc tiếp tục với</span></div>
+              <div class="auth-social-grid">
+                <button type="button" class="auth-social-btn" data-social-provider="Google">
+                  <img src="./assets/v3/0b207d9b6ef85988.svg" alt="" width="20" height="20" />
+                  <span>Google</span>
+                </button>
+                <button type="button" class="auth-social-btn" data-social-provider="Facebook">
+                  <img src="./assets/v3/9e6a3b05488dc807.svg" alt="" width="20" height="20" />
+                  <span>Facebook</span>
+                </button>
+                <button type="button" class="auth-social-btn" data-social-provider="TikTok">
+                  <img src="./assets/v3/078f8a2ff120cd50.svg" alt="" width="20" height="20" />
+                  <span>TikTok</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="auth-switch-row">
+              <span>Bạn chưa có tài khoản?</span>
+              <a href="./dang-ky.html">Đăng ký ngay</a>
+            </div>
+            <p class="auth-security-note">
+              Thông tin của bạn luôn được bảo mật.<br />
+              Chỉ đăng nhập trên thiết bị mà bạn tin tưởng.
+            </p>
+          </section>
         </div>
       </div>
     </main>
@@ -87,6 +143,8 @@
 
     <script src="./js/data.js"></script>
     <script src="./js/api.js"></script>
+    <script src="./js/anime.min.js"></script>
+    <script src="./js/motion.js"></script>
     <script src="./js/shell.js"></script>
     <script src="./js/contact-auth.js"></script>
   </body>

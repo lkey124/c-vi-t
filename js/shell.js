@@ -64,7 +64,9 @@
           '<nav class="site-header__nav" aria-label="Điều hướng chính">' +
             '<a href="./index.html" class="site-header__nav-link ' + (active === 'home' ? 'is-active' : '') + '">TRANG CHỦ</a>' +
             '<a href="./gioi-thieu.html" class="site-header__nav-link ' + (active === 'about' ? 'is-active' : '') + '">GIỚI THIỆU</a>' +
-            '<a href="./san-pham.html" class="site-header__nav-link ' + (active === 'products' ? 'is-active' : '') + '">SẢN PHẨM</a>' +
+            '<div class="site-header__nav-mega" id="nav-mega-products">' +
+              '<a href="./san-pham.html" class="site-header__nav-link ' + (active === 'products' ? 'is-active' : '') + '">SẢN PHẨM</a>' +
+            '</div>' +
             '<a href="./lien-he.html" class="site-header__nav-link ' + (active === 'contact' ? 'is-active' : '') + '">LIÊN HỆ</a>' +
           '</nav>' +
 
@@ -87,6 +89,16 @@
             '<button type="button" class="site-header__icon-btn site-header__menu-toggle" id="btn-toggle-explore" aria-label="Mở menu khám phá">' +
               '<span style="font-size:18px;line-height:1;">☰</span>' +
             '</button>' +
+          '</div>' +
+        '</div>' +
+        /* Thanh danh mục thả xuống khi rê chuột vào SẢN PHẨM (Figma 1813:7429) */
+        '<div class="cv-mega-menu" id="cv-mega-menu" role="menu" aria-label="Danh mục bánh Cổ Việt">' +
+          '<div class="cv-mega-menu__inner">' +
+            '<a href="./san-pham.html?cat=banh-trung-thu" class="cv-mega-menu__link">Bánh trung thu</a>' +
+            '<a href="./san-pham.html?cat=banh-quy" class="cv-mega-menu__link">Bánh quy</a>' +
+            '<a href="./san-pham.html?cat=banh-ngot" class="cv-mega-menu__link">Bánh ngọt</a>' +
+            '<a href="./san-pham.html?cat=socola" class="cv-mega-menu__link">Socola</a>' +
+            '<a href="./san-pham.html?cat=banh-dung-lanh" class="cv-mega-menu__link">Bánh dùng lạnh</a>' +
           '</div>' +
         '</div>' +
       '</header>' +
@@ -133,6 +145,36 @@
     if (btnSearch) btnSearch.addEventListener('click', openSearch);
     const btnCart = document.getElementById('btn-open-cart');
     if (btnCart) btnCart.addEventListener('click', openCart);
+
+    /* Xử lý rê chuột mở thanh danh mục Sản phẩm (Figma 1813:7429) */
+    const megaTrigger = document.getElementById('nav-mega-products');
+    const megaBar = document.getElementById('cv-mega-menu');
+    if (megaTrigger && megaBar) {
+      let closeTimer = null;
+      const openMega = function () {
+        if (closeTimer) {
+          clearTimeout(closeTimer);
+          closeTimer = null;
+        }
+        const wasOpen = megaBar.classList.contains('is-open');
+        megaTrigger.classList.add('is-open');
+        megaBar.classList.add('is-open');
+        if (!wasOpen && window.CoVietMotion && window.CoVietMotion.animateMegaMenu) {
+          window.CoVietMotion.animateMegaMenu(megaBar);
+        }
+      };
+      const scheduleCloseMega = function () {
+        if (closeTimer) clearTimeout(closeTimer);
+        closeTimer = setTimeout(function () {
+          megaTrigger.classList.remove('is-open');
+          megaBar.classList.remove('is-open');
+        }, 120);
+      };
+      megaTrigger.addEventListener('mouseenter', openMega);
+      megaTrigger.addEventListener('mouseleave', scheduleCloseMega);
+      megaBar.addEventListener('mouseenter', openMega);
+      megaBar.addEventListener('mouseleave', scheduleCloseMega);
+    }
     const btnToggleExplore = document.getElementById('btn-toggle-explore');
     if (btnToggleExplore) {
       btnToggleExplore.addEventListener('click', function () {
@@ -162,15 +204,24 @@
     const mount = document.getElementById('site-footer-mount');
     if (!mount) return;
 
+    const marqueeCycle =
+      '<div class="brand-strip__track">' +
+        '<span class="brand-strip__brand">CỔ VIỆT</span>' +
+        '<span class="brand-strip__sep"></span>' +
+        '<span class="brand-strip__text">TRỌN VỊ TRĂNG RẰM</span>' +
+        '<span class="brand-strip__sep"></span>' +
+        '<span class="brand-strip__text">GÌN GIỮ TINH HOA VIỆT</span>' +
+        '<span class="brand-strip__sep"></span>' +
+        '<span class="brand-strip__text">TRAO GỬI ĐOÀN VIÊN</span>' +
+        '<span class="brand-strip__sep"></span>' +
+      '</div>';
+
     mount.innerHTML =
-      '<div class="brand-strip" data-node-id="1245:2602">' +
-        '<div class="cv-container brand-strip__track">' +
-          '<span>CỔ VIỆT</span>' +
-          '<span>TRỌN VỊ TRĂNG RẰM</span>' +
-          '<span>GÌN GIỮ TINH HOA VIỆT</span>' +
-          '<span>TRAO GỬI ĐOÀN VIÊN</span>' +
-          '<span>CỔ VIỆT</span>' +
+      '<div class="brand-strip" data-node-id="1778:7821">' +
+        '<div class="brand-strip__marquee" aria-hidden="false">' +
+          marqueeCycle + marqueeCycle + marqueeCycle + marqueeCycle +
         '</div>' +
+        '<div class="brand-strip__fade"></div>' +
       '</div>' +
       '<footer class="site-footer">' +
         '<div class="cv-container">' +
@@ -504,9 +555,13 @@
         lastCartCount = curCount;
         renderHeader();
       } else if (curCount !== lastCartCount) {
+        const grew = curCount > lastCartCount;
         lastCartCount = curCount;
         const badge = document.getElementById('header-cart-count');
         if (badge) badge.textContent = String(curCount);
+        if (grew && window.CoVietMotion && window.CoVietMotion.animateCartBump) {
+          window.CoVietMotion.animateCartBump();
+        }
       }
       if (isCartOpen) {
         renderOverlays();

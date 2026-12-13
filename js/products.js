@@ -97,26 +97,53 @@
     }
 
     function renderSidebarCategories() {
-      if (!catContainer) return;
-      catContainer.innerHTML = Data.CATEGORIES.map(function (c) {
-        return (
-          '<button type="button" class="catalog-cat-btn ' +
-          (state.category === c.slug ? 'is-active' : '') +
-          '" data-cat-slug="' +
-          esc(c.slug) +
-          '">' +
-          '<span>' + esc(c.name) + '</span>' +
-          '</button>'
-        );
-      }).join('');
-
-      catContainer.querySelectorAll('[data-cat-slug]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          state.category = btn.getAttribute('data-cat-slug');
-          state.page = 1;
-          renderCatalog();
-        });
+      const catMainSlugs = Data.CATEGORIES.filter(function (c) {
+        return c.slug !== 'hop-qua';
       });
+      if (catContainer) {
+        catContainer.innerHTML = catMainSlugs
+          .map(function (c) {
+            return (
+              '<button type="button" class="catalog-cat-btn ' +
+              (state.category === c.slug ? 'is-active' : '') +
+              '" data-cat-slug="' +
+              esc(c.slug) +
+              '">' +
+              '<span>' + esc(c.name) + '</span>' +
+              '</button>'
+            );
+          })
+          .join('');
+
+        catContainer.querySelectorAll('[data-cat-slug]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.category = btn.getAttribute('data-cat-slug');
+            state.page = 1;
+            renderCatalog();
+          });
+        });
+      }
+
+      const giftBox = document.getElementById('catalog-sidebar-gifts');
+      const giftToggle = document.getElementById('btn-toggle-gift-group');
+      if (giftBox) {
+        if (state.category === 'hop-qua') {
+          giftBox.hidden = false;
+          if (giftToggle) giftToggle.setAttribute('aria-expanded', 'true');
+        }
+        giftBox.querySelectorAll('[data-gift-cat]').forEach(function (btn) {
+          const slug = btn.getAttribute('data-gift-cat');
+          btn.classList.toggle('is-active', state.category === slug);
+          if (!btn.dataset.bound) {
+            btn.dataset.bound = '1';
+            btn.addEventListener('click', function () {
+              state.category = btn.getAttribute('data-gift-cat');
+              state.page = 1;
+              renderCatalog();
+            });
+          }
+        });
+      }
 
       document.querySelectorAll('[data-price-filter]').forEach(function (btn) {
         btn.classList.toggle('is-active', btn.getAttribute('data-price-filter') === state.priceRange);
@@ -208,14 +235,26 @@
           btn.addEventListener('click', function () {
             const slug = btn.getAttribute('data-card-dec');
             state.cardQtys[slug] = Math.max(1, (state.cardQtys[slug] || 1) - 1);
-            renderCatalog();
+            const span = btn.parentElement.querySelector('span');
+            if (span) {
+              span.textContent = String(state.cardQtys[slug]);
+              if (window.CoVietMotion && window.CoVietMotion.animateQtyBump) {
+                window.CoVietMotion.animateQtyBump(span);
+              }
+            }
           });
         });
         grid.querySelectorAll('[data-card-inc]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             const slug = btn.getAttribute('data-card-inc');
             state.cardQtys[slug] = (state.cardQtys[slug] || 1) + 1;
-            renderCatalog();
+            const span = btn.parentElement.querySelector('span');
+            if (span) {
+              span.textContent = String(state.cardQtys[slug]);
+              if (window.CoVietMotion && window.CoVietMotion.animateQtyBump) {
+                window.CoVietMotion.animateQtyBump(span);
+              }
+            }
           });
         });
         grid.querySelectorAll('[data-card-add]').forEach(function (btn) {
@@ -224,9 +263,18 @@
             const qty = state.cardQtys[slug] || 1;
             App.addToCart(slug, qty, '1 CÁI');
             state.cardQtys[slug] = 1;
-            renderCatalog();
+            const foot = btn.closest('.catalog-card__foot');
+            const pillSpan = foot ? foot.querySelector('.cv-qty-pill span') : null;
+            if (pillSpan) pillSpan.textContent = '1';
+            if (window.CoVietMotion && window.CoVietMotion.animateFlyToCart) {
+              window.CoVietMotion.animateFlyToCart(btn);
+            }
           });
         });
+
+        if (window.CoVietMotion && window.CoVietMotion.animateCardsStagger) {
+          window.CoVietMotion.animateCardsStagger('#catalog-products-grid', '.catalog-card');
+        }
       }
 
       const pageBtns = document.getElementById('catalog-pagination-btns');
@@ -262,6 +310,23 @@
         }
       }
     }
+
+    [
+      ['btn-toggle-cat-group', 'catalog-sidebar-cats'],
+      ['btn-toggle-gift-group', 'catalog-sidebar-gifts'],
+      ['btn-toggle-price-group', 'catalog-sidebar-prices'],
+    ].forEach(function (pair) {
+      const btn = document.getElementById(pair[0]);
+      const listEl = document.getElementById(pair[1]);
+      if (!btn || !listEl) return;
+      btn.addEventListener('click', function () {
+        const nextHidden = !listEl.hidden;
+        listEl.hidden = nextHidden;
+        btn.setAttribute('aria-expanded', nextHidden ? 'false' : 'true');
+        const chev = btn.querySelector('.catalog-filter-group__chev');
+        if (chev) chev.textContent = nextHidden ? '⌄' : '⌃';
+      });
+    });
 
     document.querySelectorAll('[data-price-filter]').forEach(function (btn) {
       btn.addEventListener('click', function () {

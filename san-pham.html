@@ -68,18 +68,29 @@
             </div>
 
             <div class="catalog-filter-group">
-              <h2 class="catalog-filter-group__title">
+              <button type="button" class="catalog-filter-group__title" id="btn-toggle-cat-group" aria-expanded="true">
                 <span>Danh mục</span>
-                <span>⌃</span>
-              </h2>
+                <span class="catalog-filter-group__chev">⌃</span>
+              </button>
               <div class="catalog-cat-list" id="catalog-sidebar-cats"></div>
             </div>
 
             <div class="catalog-filter-group">
-              <h2 class="catalog-filter-group__title">
+              <button type="button" class="catalog-filter-group__title" id="btn-toggle-gift-group" aria-expanded="false">
+                <span>Hộp quà</span>
+                <span class="catalog-filter-group__chev">⌄</span>
+              </button>
+              <div class="catalog-cat-list" id="catalog-sidebar-gifts" hidden>
+                <button type="button" class="catalog-cat-btn" data-gift-cat="hop-qua">Tất cả hộp quà đoàn viên</button>
+                <button type="button" class="catalog-cat-btn" data-gift-cat="banh-trung-thu">Hộp quà Trung thu</button>
+              </div>
+            </div>
+
+            <div class="catalog-filter-group">
+              <button type="button" class="catalog-filter-group__title" id="btn-toggle-price-group" aria-expanded="true">
                 <span>Khoảng giá</span>
-                <span>⌃</span>
-              </h2>
+                <span class="catalog-filter-group__chev">⌃</span>
+              </button>
               <div class="catalog-cat-list" id="catalog-sidebar-prices">
                 <button type="button" class="catalog-cat-btn is-active" data-price-filter="all">Tất cả mức giá</button>
                 <button type="button" class="catalog-cat-btn" data-price-filter="under60">Dưới 60.000đ</button>
@@ -161,6 +172,8 @@
 
     <script src="./js/data.js"></script>
     <script src="./js/api.js"></script>
+    <script src="./js/anime.min.js"></script>
+    <script src="./js/motion.js"></script>
     <script src="./js/shell.js"></script>
     <script src="./js/products.js"></script>
   </body>

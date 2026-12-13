@@ -390,35 +390,70 @@
 
     function draw(order) {
       const isPending = type === 'pending';
+      const orderCodeDisplay = order && order.orderCode ? order.orderCode : 'CV-001248';
+      const statusText = isPending ? 'Chờ bếp xác nhận · trong 15 phút' : 'Chờ xác nhận';
+
       root.innerHTML =
-        '<div class="cv-card" style="max-width:760px;margin:0 auto;text-align:center;padding:40px 28px;">' +
-          '<span class="detail-badge" style="background:' + (isPending ? '#fff4e5;color:#b85c14' : '#eaf7ef;color:#237443') + ';">' +
-            (isPending ? 'CHỜ BẾP XÁC NHẬN · TRONG 15 PHÚT' : 'ĐÃ GHI NHẬN ĐƠN BÁNH THÀNH CÔNG') +
-          '</span>' +
-          '<h1 style="font-family:var(--font-condensed-black);font-size:38px;text-transform:uppercase;margin:8px 0 10px;">' +
-            (isPending ? 'ĐƠN HÀNG ĐANG CHỜ XÁC NHẬN' : 'CẢM ƠN BẠN ĐÃ CHỌN CỔ VIỆT!') +
+        '<nav class="cv-breadcrumb" aria-label="Đường dẫn">' +
+          '<a href="./index.html">Trang chủ</a>' +
+          '<span>/</span>' +
+          '<a href="./thanh-toan.html">Thanh toán</a>' +
+          '<span>/</span>' +
+          '<span>' + (isPending ? 'Xác nhận đơn hàng' : 'Hoàn tất') + '</span>' +
+        '</nav>' +
+
+        '<div class="order-stepper" aria-label="Tiến trình đặt hàng">' +
+          '<div class="order-stepper__step"><span class="order-stepper__num">1</span><span>Giỏ hàng</span></div>' +
+          '<span class="order-stepper__arrow">›</span>' +
+          '<div class="order-stepper__step"><span class="order-stepper__num">2</span><span>Thanh toán</span></div>' +
+          '<span class="order-stepper__arrow">›</span>' +
+          '<div class="order-stepper__step is-current"><span class="order-stepper__num">3</span><span>Hoàn tất</span></div>' +
+        '</div>' +
+
+        '<section class="order-confirm-card" data-node-id="1245:4389">' +
+          '<div class="order-check-anim" id="cv-order-check-anim" data-node-id="1802:7401" aria-hidden="true">' +
+            '<div class="cv-check-halo"></div>' +
+            '<svg class="cv-check-svg" viewBox="0 0 88 88" width="88" height="88" fill="none">' +
+              '<circle class="cv-check-ring" cx="44" cy="44" r="34" stroke="#991d20" stroke-width="5" stroke-linecap="round" />' +
+              '<path class="cv-check-tick" d="M30 44.5L39.5 54L59 34.5" stroke="#991d20" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />' +
+            '</svg>' +
+          '</div>' +
+
+          '<h1 class="order-confirm-card__title">' +
+            (isPending ? 'ĐƠN HÀNG ĐANG CHỜ XÁC NHẬN' : 'ĐẶT HÀNG THÀNH CÔNG!') +
           '</h1>' +
-          '<p style="color:#5c5347;max-width:520px;margin:0 auto 24px;">' +
-            'Mã đơn hàng của bạn là <strong style="color:#991d20;">#' + esc(order.orderCode) + '</strong>. Bếp bánh Cổ Việt đang kiểm tra mẻ bánh mới nhất để chuẩn bị cho bạn.' +
+          '<p class="order-confirm-card__desc">' +
+            'Cảm ơn bạn đã chọn Cổ Việt!<br/>' +
+            'Đơn hàng đã được ghi nhận và đang chờ cửa hàng xác nhận.' +
           '</p>' +
-
-          '<div style="text-align:left;background:#f8f5ee;border-radius:16px;padding:20px;margin-bottom:24px;">' +
-            '<div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span>Người nhận:</span><strong>' + esc(order.customerName) + ' · ' + esc(order.customerPhone) + '</strong></div>' +
-            '<div style="display:flex;justify-content:space-between;gap:16px;margin-bottom:8px;"><span>Giao / Nhận:</span><strong style="text-align:right;">' + esc(order.addressSummary) + '</strong></div>' +
-            '<div style="display:flex;justify-content:space-between;border-top:1px solid #e4ddd4;padding-top:10px;margin-top:10px;font-size:17px;">' +
-              '<strong>Tổng thanh toán:</strong>' +
-              '<strong style="color:#991d20;">' + fmt(order.grandTotal) + '</strong>' +
-            '</div>' +
+          '<div class="order-confirm-card__code">' +
+            'Mã đơn: <strong>#' + esc(orderCodeDisplay) + '</strong> &nbsp;•&nbsp; ' + esc(statusText) +
           '</div>' +
 
-          '<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">' +
-            (isPending
-              ? '<a href="./dat-hang-thanh-cong.html?code=' + encodeURIComponent(order.orderCode) + '" class="cv-btn cv-btn--primary">XÁC NHẬN CHI TIẾT ĐƠN</a>'
-              : '') +
-            '<a href="./tai-khoan.html?tab=don-hang" class="cv-btn cv-btn--outline">THEO DÕI ĐƠN TRONG TÀI KHOẢN</a>' +
-            '<a href="./san-pham.html" class="cv-btn cv-btn--ghost">TIẾP TỤC CHỌN BÁNH</a>' +
-          '</div>' +
-        '</div>';
+          (order && order.customerName
+            ? '<div class="order-confirm-card__receipt">' +
+                '<div><span>Người nhận</span><strong>' + esc(order.customerName) + ' · ' + esc(order.customerPhone || '') + '</strong></div>' +
+                '<div><span>Hình thức</span><strong>' + esc(order.addressSummary || 'Giao tiêu chuẩn Cổ Việt') + '</strong></div>' +
+                '<div><span>Tổng thanh toán</span><strong style="color:#991d20;">' + fmt(order.grandTotal || 0) + '</strong></div>' +
+              '</div>'
+            : '') +
+        '</section>' +
+
+        '<div class="order-confirm-actions">' +
+          (isPending
+            ? '<a href="./dat-hang-thanh-cong.html?code=' + encodeURIComponent(orderCodeDisplay) + '" class="cv-btn cv-btn--primary">XÁC NHẬN CHI TIẾT ĐƠN</a>'
+            : '<a href="./san-pham.html" class="cv-btn cv-btn--primary order-confirm-btn cv-magnetic-btn">TIẾP TỤC MUA SẮM</a>') +
+          '<a href="./index.html" class="cv-btn cv-btn--outline order-confirm-btn">VỀ TRANG CHỦ</a>' +
+          '<a href="./tai-khoan.html?tab=don-hang" class="cv-btn cv-btn--ghost">THEO DÕI ĐƠN HÀNG</a>' +
+        '</div>' +
+
+        '<p class="order-confirm-support">' +
+          'Cần hỗ trợ? <a href="./lien-he.html">Liên hệ Cổ Việt</a> để được tư vấn.' +
+        '</p>';
+
+      if (window.CoVietMotion && window.CoVietMotion.animateSuccessCheck) {
+        window.CoVietMotion.animateSuccessCheck();
+      }
     }
 
     if (codeParam) {

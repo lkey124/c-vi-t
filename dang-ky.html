@@ -17,51 +17,124 @@
   <body>
     <div id="site-header-mount"></div>
 
-    <main class="auth-page" data-node-id="1245:3966">
-      <div class="cv-container auth-grid">
-        <div class="auth-visual">
-          <img
-            src="./assets/2ce480b6-0d9f-44f8-aa8c-8259bc52b88b.png"
-            alt="Đăng ký thành viên Cổ Việt"
-          />
-        </div>
+    <main class="auth-page auth-page--figma" data-node-id="1245:3966">
+      <div class="cv-container">
+        <nav class="cv-breadcrumb" aria-label="Đường dẫn">
+          <a href="./index.html">Trang chủ</a>
+          <span>/</span>
+          <a href="./tai-khoan.html">Tài khoản</a>
+          <span>/</span>
+          <span>Đăng ký</span>
+        </nav>
 
-        <div class="cv-card">
-          <p class="hero-cv__eyebrow">CHÀO ĐÓN BẠN MỚI</p>
-          <h1 style="font-family:var(--font-condensed-black);font-size:36px;text-transform:uppercase;margin:0 0 8px;">
-            TẠO TÀI KHOẢN MỚI
-          </h1>
-          <p style="color:#5c5347;margin:0 0 18px;font-size:14.5px;">
-            Đăng ký thành viên hôm nay để nhận ngay voucher <strong>BANMOI30</strong> (-30.000đ) vào ví ưu đãi.
-          </p>
+        <div class="auth-grid auth-grid--figma">
+          <aside class="auth-cream-panel">
+            <p class="auth-cream-panel__tag">GÓC THÀNH VIÊN</p>
+            <h2 class="auth-cream-panel__title">CHÀO MỪNG BẠN<br />ĐẾN VỚI CỔ VIỆT</h2>
+            <p class="auth-cream-panel__desc">
+              Lưu lại những vị bánh bạn yêu thích để dễ dàng tìm lại khi muốn thưởng thức hoặc gửi tặng người thân.
+            </p>
+            <div class="auth-cream-panel__img">
+              <img
+                src="./assets/v3/f585efdc44794056.png"
+                alt="Mời bạn dùng bánh cùng Cổ Việt"
+              />
+            </div>
+            <p class="auth-cream-panel__motto">Gìn giữ vị quen. Kết nối tình thân.</p>
+          </aside>
 
-          <div id="register-error-box" style="display:none;background:#fdecec;color:#991d20;padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:13.5px;"></div>
+          <section class="auth-form-panel">
+            <h1 class="auth-form-panel__title">ĐĂNG KÝ</h1>
+            <p class="auth-form-panel__sub">
+              Tạo tài khoản để lưu món yêu thích, nhận ngay voucher <strong>BANMOI30</strong> và theo dõi đơn hàng.
+            </p>
 
-          <form id="customer-register-form">
-            <div class="cv-field">
-              <label for="reg-name">Họ và tên *</label>
-              <input id="reg-name" class="cv-input" type="text" placeholder="VD: Trần Minh Ngọc" required />
+            <div id="register-error-box" class="auth-error-box" style="display:none;"></div>
+
+            <form id="customer-register-form">
+              <div class="cv-field">
+                <label for="reg-name">Họ và tên</label>
+                <input id="reg-name" class="cv-input cv-input--auth" type="text" placeholder="Nhập họ và tên của bạn" required />
+              </div>
+
+              <div class="cv-field">
+                <label for="reg-id">Email hoặc số điện thoại</label>
+                <input id="reg-id" class="cv-input cv-input--auth" type="text" placeholder="Nhập email hoặc số điện thoại" required />
+              </div>
+
+              <div class="cv-field">
+                <label for="reg-pass">Mật khẩu</label>
+                <div class="cv-input-pass-wrap">
+                  <input id="reg-pass" class="cv-input cv-input--auth" type="password" minlength="6" placeholder="Tạo mật khẩu (ít nhất 6 ký tự)" required />
+                  <button
+                    type="button"
+                    class="cv-pass-eye-btn"
+                    data-toggle-password="reg-pass"
+                    aria-label="Hiện hoặc ẩn mật khẩu"
+                  >
+                    <img src="./assets/v3/46004da89dd1cefb.svg" alt="" width="22" height="22" />
+                  </button>
+                </div>
+              </div>
+
+              <div class="cv-field">
+                <label for="reg-pass-confirm">Nhập lại mật khẩu</label>
+                <div class="cv-input-pass-wrap">
+                  <input id="reg-pass-confirm" class="cv-input cv-input--auth" type="password" minlength="6" placeholder="Nhập lại mật khẩu của bạn" required />
+                  <button
+                    type="button"
+                    class="cv-pass-eye-btn"
+                    data-toggle-password="reg-pass-confirm"
+                    aria-label="Hiện hoặc ẩn mật khẩu"
+                  >
+                    <img src="./assets/v3/46004da89dd1cefb.svg" alt="" width="22" height="22" />
+                  </button>
+                </div>
+              </div>
+
+              <label class="auth-check-label auth-terms-check">
+                <input type="checkbox" id="reg-terms" checked required />
+                <span>
+                  Tôi đồng ý với
+                  <a href="./lien-he.html?tab=huong-dan">Điều khoản sử dụng</a>
+                  và
+                  <a href="./lien-he.html?tab=doi-tra">Chính sách bảo mật</a>
+                  của Cổ Việt.
+                </span>
+              </label>
+
+              <button type="submit" class="cv-btn cv-btn--primary cv-btn--full auth-submit-btn cv-magnetic-btn" id="btn-register-submit">
+                TẠO TÀI KHOẢN
+              </button>
+            </form>
+
+            <!-- Tiếp tục với tài khoản khác (Figma 1805:7429) -->
+            <div class="auth-social-block" data-node-id="1805:7429">
+              <div class="auth-social-divider"><span>Hoặc tiếp tục với</span></div>
+              <div class="auth-social-grid">
+                <button type="button" class="auth-social-btn" data-social-provider="Google">
+                  <img src="./assets/v3/0b207d9b6ef85988.svg" alt="" width="20" height="20" />
+                  <span>Google</span>
+                </button>
+                <button type="button" class="auth-social-btn" data-social-provider="Facebook">
+                  <img src="./assets/v3/9e6a3b05488dc807.svg" alt="" width="20" height="20" />
+                  <span>Facebook</span>
+                </button>
+                <button type="button" class="auth-social-btn" data-social-provider="TikTok">
+                  <img src="./assets/v3/078f8a2ff120cd50.svg" alt="" width="20" height="20" />
+                  <span>TikTok</span>
+                </button>
+              </div>
             </div>
 
-            <div class="cv-field">
-              <label for="reg-id">Email hoặc Số điện thoại *</label>
-              <input id="reg-id" class="cv-input" type="text" placeholder="minhngoc@gmail.com hoặc 0909..." required />
+            <div class="auth-switch-row">
+              <span>Bạn đã có tài khoản?</span>
+              <a href="./dang-nhap.html">Đăng nhập ngay</a>
             </div>
-
-            <div class="cv-field">
-              <label for="reg-pass">Mật khẩu (tối thiểu 6 ký tự) *</label>
-              <input id="reg-pass" class="cv-input" type="password" minlength="6" placeholder="Nhập mật khẩu bảo mật" required />
-            </div>
-
-            <button type="submit" class="cv-btn cv-btn--primary cv-btn--full" id="btn-register-submit">
-              TẠO TÀI KHOẢN
-            </button>
-          </form>
-
-          <p style="margin:18px 0 0;text-align:center;font-size:14px;color:#5c5347;">
-            Đã có tài khoản?
-            <a href="./dang-nhap.html" style="color:#991d20;font-weight:700;">Đăng nhập tại đây</a>
-          </p>
+            <p class="auth-security-note">
+              Thông tin của bạn được bảo mật và chỉ dùng để chăm sóc trải nghiệm mua sắm của bạn.
+            </p>
+          </section>
         </div>
       </div>
     </main>
@@ -70,6 +143,8 @@
 
     <script src="./js/data.js"></script>
     <script src="./js/api.js"></script>
+    <script src="./js/anime.min.js"></script>
+    <script src="./js/motion.js"></script>
     <script src="./js/shell.js"></script>
     <script src="./js/contact-auth.js"></script>
   </body>

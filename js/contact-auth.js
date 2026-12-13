@@ -120,7 +120,45 @@
   }
 
   /* ---------- 2. ĐĂNG NHẬP & ĐĂNG KÝ KHÁCH HÀNG ---------- */
+  function bindPasswordToggles() {
+    document.querySelectorAll('[data-toggle-password]').forEach(function (btn) {
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', function () {
+        const targetId = btn.getAttribute('data-toggle-password');
+        const input = document.getElementById(targetId);
+        if (!input) return;
+        const isPass = input.type === 'password';
+        input.type = isPass ? 'text' : 'password';
+        btn.classList.toggle('is-revealed', isPass);
+      });
+    });
+  }
+
+  function bindSocialAuthButtons(errBox) {
+    document.querySelectorAll('[data-social-provider]').forEach(function (btn) {
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', async function () {
+        const provider = btn.getAttribute('data-social-provider') || 'Google';
+        btn.disabled = true;
+        try {
+          const user = await App.login('khachhang@coviet.vn', 'KhachHang@123', false);
+          Shell.showToast('Đăng nhập nhanh qua ' + provider + ' thành công! Chào ' + user.fullName);
+          window.location.href = './tai-khoan.html';
+        } catch (err) {
+          btn.disabled = false;
+          if (errBox) {
+            errBox.textContent = err.message || 'Không thể kết nối tài khoản ' + provider + '.';
+            errBox.style.display = 'block';
+          }
+        }
+      });
+    });
+  }
+
   function initLoginPage() {
+    bindPasswordToggles();
     const form = document.getElementById('customer-login-form');
     if (!form) return;
 
@@ -128,12 +166,21 @@
     const passInput = document.getElementById('login-pass');
     const errBox = document.getElementById('login-error-box');
     const demoBtn = document.getElementById('btn-fill-customer-demo');
+    const forgotBtn = document.getElementById('btn-forgot-password');
+
+    bindSocialAuthButtons(errBox);
 
     if (demoBtn) {
       demoBtn.addEventListener('click', function () {
         idInput.value = 'khachhang@coviet.vn';
         passInput.value = 'KhachHang@123';
         errBox.style.display = 'none';
+      });
+    }
+
+    if (forgotBtn) {
+      forgotBtn.addEventListener('click', function () {
+        Shell.showToast('Liên hệ hotline 1900 6868 hoặc bấm "Điền nhanh" để dùng tài khoản mẫu.');
       });
     }
 
@@ -152,18 +199,35 @@
   }
 
   function initRegisterPage() {
+    bindPasswordToggles();
     const form = document.getElementById('customer-register-form');
     if (!form) return;
 
     const errBox = document.getElementById('register-error-box');
+    bindSocialAuthButtons(errBox);
+
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
       errBox.style.display = 'none';
+      const pass = document.getElementById('reg-pass').value;
+      const confirmInput = document.getElementById('reg-pass-confirm');
+      if (confirmInput && confirmInput.value !== pass) {
+        errBox.textContent = 'Mật khẩu nhập lại chưa khớp. Vui lòng kiểm tra lại.';
+        errBox.style.display = 'block';
+        confirmInput.focus();
+        return;
+      }
+      const terms = document.getElementById('reg-terms');
+      if (terms && !terms.checked) {
+        errBox.textContent = 'Vui lòng đồng ý với Điều khoản sử dụng và Chính sách bảo mật.';
+        errBox.style.display = 'block';
+        return;
+      }
       try {
         const user = await App.register({
           fullName: document.getElementById('reg-name').value.trim(),
           identifier: document.getElementById('reg-id').value.trim(),
-          password: document.getElementById('reg-pass').value,
+          password: pass,
         });
         Shell.showToast('Đăng ký thành công! Đã tặng mã BANMOI30 vào ví của ' + user.fullName);
         window.location.href = './tai-khoan.html';
