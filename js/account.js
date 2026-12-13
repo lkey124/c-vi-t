@@ -214,17 +214,27 @@
           '</div>';
       } else if (activeTab === 'don-hang') {
         const list = orders.length ? orders : [App.getLastOrder()];
+        const STATUS_VI = {
+          PENDING: 'Chờ xác nhận',
+          CONFIRMED: 'Đã xác nhận',
+          PREPARING: 'Đang chuẩn bị bánh',
+          SHIPPING: 'Đang giao hàng',
+          COMPLETED: 'Hoàn tất',
+          CANCELLED: 'Đã hủy',
+        };
         panelHtml =
           '<div class="cv-card">' +
             '<h2 style="font-family:var(--font-condensed-black);font-size:24px;margin:0 0 16px;">LỊCH SỬ ĐẶT BÁNH (' + list.length + ')</h2>' +
             '<div style="display:flex;flex-direction:column;gap:14px;">' +
               list
                 .map(function (o) {
+                  const rawSt = String(o.status || 'PENDING').toUpperCase();
+                  const statusLabel = STATUS_VI[rawSt] || o.status || 'Chờ xác nhận';
                   return (
                     '<div class="detail-spec-item">' +
                       '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">' +
                         '<strong style="margin:0;font-size:16px;">Đơn hàng #' + esc(o.orderCode) + '</strong>' +
-                        '<span class="detail-badge" style="margin:0;">' + esc(o.status || 'Chờ xác nhận') + '</span>' +
+                        '<span class="detail-badge" style="margin:0;">' + esc(statusLabel) + '</span>' +
                       '</div>' +
                       '<div style="font-size:13.5px;color:#5c5347;margin-bottom:6px;">Giao / Nhận: ' + esc(o.addressSummary) + '</div>' +
                       '<div style="display:flex;justify-content:space-between;align-items:center;">' +

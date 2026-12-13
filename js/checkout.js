@@ -21,17 +21,10 @@
     let cartItems = App.getCart();
     if (cartItems.length === 0) {
       const p1 = App.getProducts()[0];
-      cartItems = [
-        {
-          key: p1.slug + '__1 CÁI',
-          slug: p1.slug,
-          name: p1.fullName,
-          img: p1.catalogImg,
-          packLabel: '1 CÁI',
-          unitPrice: p1.price,
-          quantity: 3,
-        },
-      ];
+      if (p1) {
+        App.addToCart(p1.slug, 3, '1 CÁI');
+        cartItems = App.getCart();
+      }
     }
 
     const state = {
@@ -441,10 +434,10 @@
 
         '<div class="order-confirm-actions">' +
           (isPending
-            ? '<a href="./dat-hang-thanh-cong.html?code=' + encodeURIComponent(orderCodeDisplay) + '" class="cv-btn cv-btn--primary">XÁC NHẬN CHI TIẾT ĐƠN</a>'
+            ? '<a href="./dat-hang-thanh-cong.html?code=' + encodeURIComponent(orderCodeDisplay) + '" class="cv-btn cv-btn--primary order-confirm-btn">XÁC NHẬN CHI TIẾT ĐƠN</a>'
             : '<a href="./san-pham.html" class="cv-btn cv-btn--primary order-confirm-btn cv-magnetic-btn">TIẾP TỤC MUA SẮM</a>') +
           '<a href="./index.html" class="cv-btn cv-btn--outline order-confirm-btn">VỀ TRANG CHỦ</a>' +
-          '<a href="./tai-khoan.html?tab=don-hang" class="cv-btn cv-btn--ghost">THEO DÕI ĐƠN HÀNG</a>' +
+          '<a href="./tai-khoan.html?tab=don-hang" class="cv-btn cv-btn--ghost order-confirm-btn">THEO DÕI ĐƠN HÀNG</a>' +
         '</div>' +
 
         '<p class="order-confirm-support">' +

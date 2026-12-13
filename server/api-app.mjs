@@ -594,7 +594,7 @@ app.post('/api/orders', (req, res) => {
     return {
       productSlug: String(it.productSlug || 'banh-dong-tien-ngu-hat'),
       productName: String(it.productName || 'Bánh Cổ Việt'),
-      productImg: String(it.productImg || '/assets/v3/ef552316-d20a-41c3-9b44-fd68574c5236.png'),
+      productImg: String(it.productImg || '/assets/v3/ef552316-d20a-41c3-9b44-fd68574c5236.webp'),
       unitPrice,
       quantity: qty,
       packLabel: String(it.packLabel || '1 CÁI'),
@@ -860,7 +860,7 @@ app.post('/api/admin/products', requireAdmin, (req, res) => {
     unitLabel = '/ cái',
     shortSummary = '',
     description = '',
-    catalogImg = '/assets/v3/ef552316-d20a-41c3-9b44-fd68574c5236.png',
+    catalogImg = '/assets/v3/ef552316-d20a-41c3-9b44-fd68574c5236.webp',
     isCatalogMain = true,
   } = req.body || {};
 

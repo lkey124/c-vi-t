@@ -42,14 +42,6 @@
       const s = overrideState || state;
       let list = App.getProducts().slice();
 
-      if (s.category === 'all' && !s.query.trim() && s.priceRange === 'all') {
-        // Ưu tiên 18 sản phẩm danh mục chính (9 Bánh quy/ngọt 1245:1280 + 9 Bánh trung thu 1496:8824)
-        const mains = list.filter(function (p) {
-          return p.isCatalogMain;
-        });
-        if (mains.length >= 9) list = mains;
-      }
-
       if (s.category && s.category !== 'all') {
         list = list.filter(function (p) {
           return (
@@ -289,7 +281,9 @@
                 ? '1 · Bánh quy & Ngọt'
                 : state.category === 'all' && i === 2
                   ? '2 · Bánh Trung Thu'
-                  : 'Trang ' + i;
+                  : state.category === 'all' && i === 3
+                    ? '3 · Đặc tuyển & Quà'
+                    : 'Trang ' + i;
             html +=
               '<button type="button" class="catalog-page-btn ' +
               (state.page === i ? 'is-active' : '') +

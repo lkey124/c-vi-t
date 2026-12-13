@@ -162,17 +162,56 @@
         easing: 'linear',
       });
     }
+    // Parallax chiều sâu mượt 60fps bằng lerp rAF khi rê chuột trong Hero (Desktop)
+    if (window.innerWidth >= 1024) {
+      const scenesLayer = document.getElementById('hero-scenes-layer');
+      let targetX = 0;
+      let targetY = 0;
+      let curX = 0;
+      let curY = 0;
+      let rafId = null;
+
+      function tickParallax() {
+        curX += (targetX - curX) * 0.085;
+        curY += (targetY - curY) * 0.085;
+        if (scenesLayer) {
+          scenesLayer.style.transform =
+            'translate3d(' + (curX * -10).toFixed(2) + 'px,' + (curY * -6).toFixed(2) + 'px,0) scale(1.02)';
+        }
+        if (Math.abs(targetX - curX) > 0.002 || Math.abs(targetY - curY) > 0.002) {
+          rafId = window.requestAnimationFrame(tickParallax);
+        } else {
+          rafId = null;
+        }
+      }
+
+      hero.addEventListener(
+        'mousemove',
+        function (e) {
+          const r = hero.getBoundingClientRect();
+          targetX = ((e.clientX - r.left) / r.width - 0.5) * 2;
+          targetY = ((e.clientY - r.top) / r.height - 0.5) * 2;
+          if (!rafId) rafId = window.requestAnimationFrame(tickParallax);
+        },
+        { passive: true }
+      );
+      hero.addEventListener('mouseleave', function () {
+        targetX = 0;
+        targetY = 0;
+        if (!rafId) rafId = window.requestAnimationFrame(tickParallax);
+      });
+    }
   }
 
-  /* 3. Hiệu ứng chuyển vị bánh Hero (Spring Slider + Crossfade) */
-  function animateHeroSwitch(flavorKey, activeSceneEl, activeCopyEl, indicatorEl, targetTabEl) {
-    // Dọn inline style trên các bản sao không active để tránh đè lớp CSS opacity: 0
+  /* 3. Hiệu ứng chuyển vị bánh Hero (Layered Crossfade + Directional Pan + Staggered Copy + Spring Bar) */
+  function animateHeroSwitch(flavorKey, activeSceneEl, activeCopyEl, indicatorEl, targetTabEl, prevSceneEl, dir) {
+    const direction = dir || 1;
     document.querySelectorAll('.hero-cv__flavor-copy:not(.is-active)').forEach(function (el) {
       if (hasAnime()) window.anime.remove(el);
       el.style.opacity = '';
       el.style.transform = '';
     });
-    document.querySelectorAll('.hero-cv__scene:not(.is-active)').forEach(function (el) {
+    document.querySelectorAll('.hero-cv__scene:not(.is-active):not(.is-prev)').forEach(function (el) {
       if (hasAnime()) window.anime.remove(el);
       el.style.opacity = '';
       el.style.transform = '';
@@ -180,21 +219,40 @@
 
     if (!hasAnime()) {
       if (indicatorEl && targetTabEl) {
-        indicatorEl.style.width = Math.max(72, targetTabEl.offsetWidth - 40) + 'px';
-        indicatorEl.style.transform =
-          'translateX(' + (targetTabEl.offsetLeft + (targetTabEl.offsetWidth - Math.max(72, targetTabEl.offsetWidth - 40)) / 2) + 'px)';
+        const barW = Math.max(72, Math.min(156, targetTabEl.offsetWidth - 20));
+        const tx = targetTabEl.offsetLeft + (targetTabEl.offsetWidth - barW) / 2;
+        indicatorEl.style.width = barW + 'px';
+        indicatorEl.style.transform = 'translate3d(' + tx + 'px, 0, 0)';
       }
       return;
     }
     const anime = window.anime;
 
+    if (prevSceneEl) {
+      anime.remove(prevSceneEl);
+      anime({
+        targets: prevSceneEl,
+        opacity: [1, 0],
+        scale: [1, 0.97],
+        translateX: [0, direction * -24],
+        duration: 620,
+        easing: 'cubicBezier(0.22, 1, 0.36, 1)',
+        complete: function () {
+          prevSceneEl.classList.remove('is-prev');
+          prevSceneEl.style.opacity = '';
+          prevSceneEl.style.transform = '';
+        },
+      });
+    }
+
     if (activeSceneEl) {
       anime.remove(activeSceneEl);
       anime({
         targets: activeSceneEl,
-        opacity: [0.2, 1],
-        scale: [1.05, 1],
-        duration: 680,
+        opacity: [0, 1],
+        scale: [1.065, 1],
+        translateX: [direction * 34, 0],
+        duration: 740,
         easing: 'cubicBezier(0.16, 1, 0.3, 1)',
         complete: function () {
           activeSceneEl.style.opacity = '';
@@ -204,14 +262,23 @@
     }
 
     if (activeCopyEl) {
+      const parts = activeCopyEl.querySelectorAll('.hero-cv__flavor-name, .hero-cv__flavor-desc');
       anime.remove(activeCopyEl);
+      anime.remove(parts);
+      activeCopyEl.style.opacity = '1';
+      activeCopyEl.style.transform = 'none';
       anime({
-        targets: activeCopyEl,
+        targets: parts,
         opacity: [0, 1],
-        translateY: [20, 0],
-        duration: 480,
+        translateY: [18, 0],
+        delay: anime.stagger(65),
+        duration: 500,
         easing: 'cubicBezier(0.16, 1, 0.3, 1)',
         complete: function () {
+          parts.forEach(function (pt) {
+            pt.style.opacity = '';
+            pt.style.transform = '';
+          });
           activeCopyEl.style.opacity = '';
           activeCopyEl.style.transform = '';
         },
@@ -219,14 +286,14 @@
     }
 
     if (indicatorEl && targetTabEl) {
-      const barW = Math.max(72, Math.min(156, targetTabEl.offsetWidth - 28));
+      const barW = Math.max(72, Math.min(156, targetTabEl.offsetWidth - 20));
       const tx = targetTabEl.offsetLeft + (targetTabEl.offsetWidth - barW) / 2;
       anime.remove(indicatorEl);
       anime({
         targets: indicatorEl,
         translateX: tx,
         width: barW,
-        duration: 500,
+        duration: 520,
         easing: 'spring(1, 95, 14, 0)',
       });
     }
@@ -474,16 +541,18 @@
     }
   }
 
-  /* 9. Hiệu ứng nút từ tính nhẹ trên CTA nổi bật */
+  /* 9. Hiệu ứng nút từ tính nhẹ trên CTA nổi bật (giới hạn biên độ tối đa 6px) */
   function initMagneticButtons() {
     if (prefersReduced || window.innerWidth < 900) return;
     document.querySelectorAll('.cv-magnetic-btn').forEach(function (btn) {
-      if (btn.dataset.magneticInit) return;
+      if (btn.dataset.magneticInit || btn.classList.contains('cv-btn--full')) return;
       btn.dataset.magneticInit = '1';
       btn.addEventListener('mousemove', function (e) {
         const rect = btn.getBoundingClientRect();
-        const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.14;
-        const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.18;
+        const rawX = (e.clientX - (rect.left + rect.width / 2)) * 0.08;
+        const rawY = (e.clientY - (rect.top + rect.height / 2)) * 0.12;
+        const dx = Math.max(-6, Math.min(6, rawX));
+        const dy = Math.max(-4, Math.min(4, rawY));
         btn.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0)';
       });
       btn.addEventListener('mouseleave', function () {

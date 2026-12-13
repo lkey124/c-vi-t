@@ -21,15 +21,15 @@
       <!-- HERO — Vẹn Vị Đoàn Viên & Trung thu · Chuyển vị (Figma 1245:2707 & 1731:7409) -->
       <section class="hero-cv hero-cv--crimson" id="hero-mooncake-section" data-active-flavor="matcha">
         <!-- 3 cảnh nền chuyển vị mượt mà -->
-        <div class="hero-cv__scenes" aria-hidden="true">
+        <div class="hero-cv__scenes" id="hero-scenes-layer" aria-hidden="true">
           <div class="hero-cv__scene is-active" data-scene="matcha">
-            <img src="./assets/v3/cb900308a4f73200.png" alt="Bánh Trung thu matcha trứng muối" />
+            <img src="./assets/v3/cb900308a4f73200.webp" alt="Bánh Trung thu matcha trứng muối" fetchpriority="high" decoding="async" />
           </div>
           <div class="hero-cv__scene" data-scene="khoaimon">
-            <img src="./assets/v3/6c986c1aa802fb77.png" alt="Bánh Trung thu khoai môn" />
+            <img src="./assets/v3/6c986c1aa802fb77.webp" alt="Bánh Trung thu khoai môn" decoding="async" />
           </div>
           <div class="hero-cv__scene" data-scene="meden">
-            <img src="./assets/v3/fc44baf5be8edd09.png" alt="Bánh Trung thu mè đen" />
+            <img src="./assets/v3/fc44baf5be8edd09.webp" alt="Bánh Trung thu mè đen" decoding="async" />
           </div>
         </div>
         <div class="hero-cv__vignette" aria-hidden="true"></div>
@@ -120,7 +120,9 @@
               >
                 Mè đen
               </button>
-              <span class="hero-cv__tab-indicator" id="hero-tab-indicator"></span>
+              <span class="hero-cv__tab-indicator" id="hero-tab-indicator">
+                <span class="hero-cv__tab-progress" id="hero-tab-progress"></span>
+              </span>
             </div>
           </div>
         </div>
@@ -134,7 +136,7 @@
           <div class="home-atelier__grid">
             <div class="home-atelier__photo">
               <img
-                src="./assets/v3/9a9ef43fcc95ccae.png"
+                src="./assets/v3/9a9ef43fcc95ccae.webp"
                 alt="Tinh hoa ẩm thực trọn vẹn mùa trăng Cổ Việt"
               />
             </div>
@@ -209,13 +211,13 @@
             <div class="home-cream__photos">
               <div class="home-cream__photo-frame">
                 <img
-                  src="./assets/v3/3c3e080a8314c9cc.png"
+                  src="./assets/v3/3c3e080a8314c9cc.webp"
                   alt="Nghệ nhân nặn bánh Trung thu thủ công Cổ Việt"
                 />
               </div>
               <div class="home-cream__photo-frame">
                 <img
-                  src="./assets/v3/9f09d4b749d43d1a.png"
+                  src="./assets/v3/9f09d4b749d43d1a.webp"
                   alt="Bánh Trung thu cắt đôi nhân trứng muối"
                 />
               </div>
@@ -245,7 +247,7 @@
           <div class="home-story__photo">
             <div class="home-story__box-frame">
               <img
-                src="./assets/v3/4013ece2fc9507a2.png"
+                src="./assets/v3/4013ece2fc9507a2.webp"
                 alt="Hộp quà đoàn viên Cổ Việt"
               />
               <div class="home-story__box-emblem" aria-hidden="true">

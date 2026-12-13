@@ -544,6 +544,13 @@
     renderFooter();
     renderOverlays();
 
+    function syncHeaderScrollShadow() {
+      const hdr = document.querySelector('.site-header');
+      if (hdr) hdr.classList.toggle('is-scrolled', window.scrollY > 12);
+    }
+    window.addEventListener('scroll', syncHeaderScrollShadow, { passive: true });
+    syncHeaderScrollShadow();
+
     let lastCartCount = App.getCartTotals().count;
     let lastUserId = App.getUser() ? App.getUser().id : null;
 

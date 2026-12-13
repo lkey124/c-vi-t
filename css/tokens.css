@@ -104,12 +104,16 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 html,
 body {
   margin: 0;
   padding: 0;
   width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   background-color: var(--surface-cream);
   color: var(--text-primary);
   font-family: var(--font-sans);
@@ -228,11 +232,11 @@ button img {
   color: var(--brand-red);
 }
 
-/* Huy hiệu & Toast thông báo */
+/* Huy hiệu & Toast thông báo (đặt dưới Header góc phải để không đè nút CTA) */
 .cv-toast {
   position: fixed;
   right: 24px;
-  bottom: 24px;
+  top: 94px;
   z-index: 9999;
   background: var(--espresso-900);
   color: #ffffff;
@@ -246,14 +250,14 @@ button img {
   font-weight: 600;
   max-width: calc(100vw - 32px);
   opacity: 0;
-  transform: translateY(12px);
+  transform: translate3d(0, -10px, 0);
   pointer-events: none;
-  transition: opacity 0.22s ease, transform 0.22s ease;
+  transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .cv-toast.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
 }
 
 .cv-toast__dot {

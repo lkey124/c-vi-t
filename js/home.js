@@ -17,15 +17,32 @@
     const hero = document.getElementById('hero-mooncake-section');
     const tabsWrap = document.getElementById('hero-flavor-tabs');
     const indicator = document.getElementById('hero-tab-indicator');
+    const progressEl = document.getElementById('hero-tab-progress');
     if (!hero || !tabsWrap) return;
 
     const flavors = ['matcha', 'khoaimon', 'meden'];
+    const AUTO_MS = 5500;
     let curIndex = 0;
     let autoTimer = null;
+    let isHovered = false;
+
+    function restartProgressBar() {
+      if (!progressEl) return;
+      progressEl.style.transition = 'none';
+      progressEl.style.transform = 'scaleX(0)';
+      // Force reflow để reset nhịp chạy thanh tiến trình mượt mà
+      void progressEl.offsetWidth;
+      if (!isHovered) {
+        progressEl.style.transition = 'transform ' + AUTO_MS + 'ms linear';
+        progressEl.style.transform = 'scaleX(1)';
+      }
+    }
 
     function switchTo(key, animate) {
       const idx = flavors.indexOf(key);
       if (idx === -1) return;
+      const prevIdx = curIndex;
+      const dir = idx === prevIdx ? 1 : (idx > prevIdx ? 1 : -1);
       curIndex = idx;
       hero.setAttribute('data-active-flavor', key);
 
@@ -33,19 +50,25 @@
       const copies = hero.querySelectorAll('.hero-cv__flavor-copy');
       const tabs = tabsWrap.querySelectorAll('.hero-cv__flavor-tab');
 
+      let prevSceneEl = null;
       let activeSceneEl = null;
       let activeCopyEl = null;
       let activeTabEl = null;
 
       scenes.forEach(function (el) {
-        const match = el.getAttribute('data-scene') === key;
-        if (!match) {
+        const scKey = el.getAttribute('data-scene');
+        const isPrev = scKey === flavors[prevIdx] && prevIdx !== idx;
+        const match = scKey === key;
+        el.classList.toggle('is-prev', isPrev);
+        el.classList.toggle('is-active', match);
+        if (isPrev) prevSceneEl = el;
+        if (match) activeSceneEl = el;
+        if (!match && !isPrev) {
           el.style.opacity = '';
           el.style.transform = '';
         }
-        el.classList.toggle('is-active', match);
-        if (match) activeSceneEl = el;
       });
+
       copies.forEach(function (el) {
         const match = el.getAttribute('data-copy') === key;
         if (!match) {
@@ -55,6 +78,7 @@
         el.classList.toggle('is-active', match);
         if (match) activeCopyEl = el;
       });
+
       tabs.forEach(function (btn) {
         const match = btn.getAttribute('data-flavor-tab') === key;
         btn.classList.toggle('is-active', match);
@@ -63,47 +87,76 @@
       });
 
       if (animate && window.CoVietMotion && window.CoVietMotion.animateHeroSwitch) {
-        window.CoVietMotion.animateHeroSwitch(key, activeSceneEl, activeCopyEl, indicator, activeTabEl);
+        window.CoVietMotion.animateHeroSwitch(
+          key,
+          activeSceneEl,
+          activeCopyEl,
+          indicator,
+          activeTabEl,
+          prevSceneEl,
+          dir
+        );
       } else if (indicator && activeTabEl) {
-        const barW = Math.max(72, Math.min(156, activeTabEl.offsetWidth - 28));
+        const barW = Math.max(72, Math.min(156, activeTabEl.offsetWidth - 20));
         const tx = activeTabEl.offsetLeft + (activeTabEl.offsetWidth - barW) / 2;
         indicator.style.width = barW + 'px';
-        indicator.style.transform = 'translateX(' + tx + 'px)';
+        indicator.style.transform = 'translate3d(' + tx + 'px, 0, 0)';
       }
+
+      restartProgressBar();
     }
 
     function restartAuto() {
       if (autoTimer) clearInterval(autoTimer);
+      if (isHovered) return;
+      restartProgressBar();
       autoTimer = setInterval(function () {
         const nextIdx = (curIndex + 1) % flavors.length;
         switchTo(flavors[nextIdx], true);
-      }, 5500);
+      }, AUTO_MS);
     }
 
     tabsWrap.querySelectorAll('[data-flavor-tab]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        switchTo(btn.getAttribute('data-flavor-tab'), true);
+        const nextKey = btn.getAttribute('data-flavor-tab');
+        if (nextKey !== flavors[curIndex]) {
+          switchTo(nextKey, true);
+        }
         restartAuto();
       });
     });
 
     hero.addEventListener('mouseenter', function () {
+      isHovered = true;
       if (autoTimer) {
         clearInterval(autoTimer);
         autoTimer = null;
       }
+      if (progressEl) {
+        const computed = window.getComputedStyle(progressEl).transform;
+        progressEl.style.transition = 'none';
+        progressEl.style.transform = computed;
+      }
     });
-    hero.addEventListener('mouseleave', restartAuto);
+    hero.addEventListener('mouseleave', function () {
+      isHovered = false;
+      restartAuto();
+    });
 
     window.addEventListener('resize', function () {
-      switchTo(flavors[curIndex], false);
+      const activeTabEl = tabsWrap.querySelector('.hero-cv__flavor-tab.is-active');
+      if (indicator && activeTabEl) {
+        const barW = Math.max(72, Math.min(156, activeTabEl.offsetWidth - 20));
+        const tx = activeTabEl.offsetLeft + (activeTabEl.offsetWidth - barW) / 2;
+        indicator.style.width = barW + 'px';
+        indicator.style.transform = 'translate3d(' + tx + 'px, 0, 0)';
+      }
     });
 
-    // Khởi tạo vị trí thanh chỉ báo khớp chữ Matcha trứng muối sau khi font sẵn sàng
     setTimeout(function () {
       switchTo('matcha', false);
+      restartAuto();
     }, 60);
-    restartAuto();
   }
 
   /* ---------- 2. BÁNH BÁN CHẠY NHẤT (1245:2459) ---------- */
