@@ -170,32 +170,18 @@
     });
     best = (best.length >= 4 ? best : prods).slice(0, 4);
 
-    const weights = {
-      'banh-dong-tien-ngu-hat': '80 g',
-      'banh-quy-hanh-nhan-nho-kho': '25 g',
-      'banh-quy-hanh-nhan': '15 g',
-      'banh-quy-cacao': '12 g',
-    };
-
     grid.innerHTML = best
       .map(function (p) {
         const q = bestQtys[p.slug] || 1;
-        const w = weights[p.slug] || '';
-        let titleHtml;
-        if (Array.isArray(p.nameLines) && p.nameLines.length) {
-          const lines = p.nameLines.slice();
-          if (w && lines[lines.length - 1].indexOf('g') === -1) {
-            lines[lines.length - 1] = lines[lines.length - 1] + ' - ' + w;
-          }
-          titleHtml = lines.map(esc).join('<br/>');
-        } else {
-          titleHtml = esc(p.fullName) + (w ? ' - ' + esc(w) : '');
-        }
+        const titleHtml =
+          Array.isArray(p.nameLines) && p.nameLines.length
+            ? p.nameLines.map(esc).join('<br/>')
+            : esc(p.fullName);
         return (
           '<article class="home-best-card">' +
             '<div>' +
               '<a href="./chi-tiet-san-pham.html?slug=' + encodeURIComponent(p.slug) + '" class="home-best-card__img">' +
-                '<img src="' + esc(p.homeImg || p.catalogImg) + '" alt="' + esc(p.fullName) + '" />' +
+                '<img src="' + esc(p.homeImg || p.catalogImg) + '" alt="' + esc(p.fullName) + '" loading="lazy" decoding="async" />' +
               '</a>' +
               '<a href="./chi-tiet-san-pham.html?slug=' + encodeURIComponent(p.slug) + '">' +
                 '<h3 class="home-best-card__name">' + titleHtml + '</h3>' +
@@ -212,13 +198,9 @@
                 '<div class="cv-qty-pill">' +
                   '<button type="button" data-best-dec="' + esc(p.slug) + '" aria-label="Giảm số lượng">-</button>' +
                   '<span data-best-qty="' + esc(p.slug) + '">' + q + '</span>' +
-                  '<button type="button" data-best-inc="' + esc(p.slug) + '" aria-label="Tăng số lượng">+</button>' +
+                  '<button type="button" data-best-inc="' + esc(p.slug) + '" aria-label="Thêm vào giỏ hàng">+</button>' +
                 '</div>' +
               '</div>' +
-              '<button type="button" class="catalog-card__add-btn home-best-card__add" data-add-best="' + esc(p.slug) + '">' +
-                '<span>THÊM VÀO GIỎ HÀNG</span>' +
-                '<img src="' + Data.ASSETS.iconCardBag + '" alt="" width="14" height="14" />' +
-              '</button>' +
             '</div>' +
           '</article>'
         );
@@ -250,17 +232,7 @@
             window.CoVietMotion.animateQtyBump(qtySpan);
           }
         }
-      });
-    });
-
-    grid.querySelectorAll('[data-add-best]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        const slug = btn.getAttribute('data-add-best');
-        const qty = bestQtys[slug] || 1;
-        App.addToCart(slug, qty, '1 HỘP');
-        bestQtys[slug] = 1;
-        const qtySpan = grid.querySelector('[data-best-qty="' + slug + '"]');
-        if (qtySpan) qtySpan.textContent = '1';
+        App.addToCart(slug, 1, '1 HỘP');
         if (window.CoVietMotion && window.CoVietMotion.animateFlyToCart) {
           window.CoVietMotion.animateFlyToCart(btn);
         }

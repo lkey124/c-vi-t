@@ -229,39 +229,38 @@
             '<div>' +
               '<a href="./index.html" aria-label="Cổ Việt">' + renderBrandLogo('footer') + '</a>' +
               '<p class="site-footer__desc">' +
-                'Thương hiệu bánh trung thu & bánh thủ công mang cảm hứng từ nét đẹp văn hóa Việt, nơi hương vị truyền thống hòa quyện cùng tinh thần sáng tạo hiện đại. Cổ Việt trân trọng từng nguyên liệu, chăm chút từng chiếc bánh và gửi gắm trong mỗi hộp quà những giá trị của sự sum vầy, yêu thương và đoàn viên.' +
+                'Thương hiệu bánh trung thu mang cảm hứng từ nét đẹp văn hóa Việt, nơi hương vị truyền thống hòa quyện cùng tinh thần sáng tạo hiện đại. Cổ Việt trân trọng từng nguyên liệu, chăm chút từng chiếc bánh và gửi gắm trong mỗi hộp quà những giá trị của sự sum vầy, yêu thương và đoàn viên.' +
               '</p>' +
-              '<div class="site-footer__hours">CỬA HÀNG ĐANG MỞ CỬA · 7:00 – 21:30</div>' +
             '</div>' +
 
             '<div>' +
               '<h3 class="site-footer__col-title">THỰC ĐƠN BÁNH</h3>' +
               '<ul class="site-footer__links">' +
                 '<li><a href="./san-pham.html?cat=banh-trung-thu">Bánh Trung thu</a></li>' +
-                '<li><a href="./san-pham.html?cat=banh-quy">Bánh Quy</a></li>' +
+                '<li><a href="./san-pham.html?cat=banh-quy">Bánh quy</a></li>' +
                 '<li><a href="./san-pham.html?cat=banh-ngot">Bánh ngọt</a></li>' +
                 '<li><a href="./san-pham.html?cat=socola">Socola</a></li>' +
-                '<li><a href="./san-pham.html?cat=hop-qua">Hộp Quà Đoàn Viên</a></li>' +
+                '<li><a href="./san-pham.html?cat=hop-qua">Hộp quà</a></li>' +
               '</ul>' +
             '</div>' +
 
             '<div>' +
               '<h3 class="site-footer__col-title">HỆ THỐNG CỬA HÀNG</h3>' +
               '<ul class="site-footer__links">' +
-                '<li><strong style="color:#fff;">Hà Nội Tràng Tiền</strong><br/>48 Tràng Tiền, Hoàn Kiếm, Hà Nội</li>' +
-                '<li><strong style="color:#fff;">TP. Hồ Chí Minh Pasteur</strong><br/>128 Pasteur, Quận 1, TP.HCM</li>' +
-                '<li><a href="./nhan-tai-cua-hang.html" class="site-footer__pickup-cta">Đặt Nhận Tại Quầy →</a></li>' +
+                '<li><strong style="color:#fff;">Hà Nội · Tràng Tiền</strong><br/>48 Tràng Tiền, Hoàn Kiếm, Hà Nội</li>' +
+                '<li><strong style="color:#fff;">TP. Hồ Chí Minh · Pasteur</strong><br/>128 Pasteur, Quận 1, TP.HCM</li>' +
+                '<li><a href="./nhan-tai-cua-hang.html" class="site-footer__pickup-cta">Đặt nhận tại quầy</a></li>' +
               '</ul>' +
             '</div>' +
 
             '<div>' +
               '<h3 class="site-footer__col-title">CHĂM SÓC KHÁCH HÀNG</h3>' +
               '<ul class="site-footer__links">' +
-                '<li><a href="./lien-he.html?tab=huong-dan">Hướng Dẫn Đặt Hàng</a></li>' +
-                '<li><a href="./lien-he.html?tab=doi-tra">Chính Sách Đổi Trả & Bảo Quản</a></li>' +
-                '<li><a href="./lien-he.html?tab=faq">Câu Hỏi Thường Gặp</a></li>' +
-                '<li><a href="./tai-khoan.html?tab=voucher">Ví Voucher Ưu Đãi</a></li>' +
-                '<li><a href="./lien-he.html">Liên Hệ Bếp Bánh</a></li>' +
+                '<li><a href="./lien-he.html?tab=huong-dan">Chính sách giao hàng</a></li>' +
+                '<li><a href="./lien-he.html?tab=doi-tra">Hướng dẫn bảo quản</a></li>' +
+                '<li><a href="./lien-he.html">Đặt tiệc sự kiện</a></li>' +
+                '<li><a href="./lien-he.html?tab=faq">Thiệp chúc tùy chỉnh</a></li>' +
+                '<li><a href="./lien-he.html">Liên hệ bếp bánh</a></li>' +
               '</ul>' +
             '</div>' +
           '</div>' +

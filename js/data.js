@@ -81,8 +81,8 @@
     {
       id: '1', sku: 'CV-BQ-001', slug: 'banh-dong-tien-ngu-hat',
       category: 'banh-quy', categoryLabel: 'Bánh quy', extraCategories: ['hop-qua'],
-      fullName: 'BÁNH ĐỒNG TIỀN NGŨ HẠT', nameLines: ['BÁNH ĐỒNG TIỀN', 'NGŨ HẠT'],
-      badgeText: 'BÁN CHẠY', price: 70000, unitLabel: '/ cái', stock: 64,
+      fullName: 'BÁNH ĐỒNG TIỀN NGŨ HẠT', nameLines: ['BÁNH ĐỒNG TIỀN', 'NGŨ HẠT - 80 G'],
+      badgeText: 'BÁN CHẠY', price: 70000, unitLabel: '/ Hộp', stock: 64,
       shortSummary: 'Đế bánh giòn tan, hạt bùi béo và trái cây sấy chua ngọt.',
       detailDescription: 'Lớp đế bánh giòn tan, hòa quyện cùng vị bùi béo của hạnh nhân, hạt điều, hạt bí và vị chua ngọt của trái cây sấy.',
       storyHeadline: ['GIÒN TAN.', 'BÙI BÉO.', 'ĐẬM VỊ HẠNH NHÂN.'],
@@ -93,10 +93,10 @@
         'Ngũ hạt dinh dưỡng tuyển chọn và trái cây sấy dẻo tự nhiên.',
         'Bảo quản nơi khô thoáng, đậy kín sau khi mở hộp; ngon hơn khi dùng cùng trà nóng.'
       ),
-      catalogImg: './assets/v3/ef552316-d20a-41c3-9b44-fd68574c5236.webp',
-      homeImg: './assets/v3/a7b85417-3773-42ed-bde6-daed662a15a3.webp',
+      catalogImg: './assets/v3/studio-banh-dong-tien-ngu-hat.webp',
+      homeImg: './assets/v3/studio-banh-dong-tien-ngu-hat.webp',
       gallery: [
-        './assets/v3/de2c589d-98a2-4f36-8ecf-2aaff4eff196.webp',
+        './assets/v3/studio-banh-dong-tien-ngu-hat.webp',
         './assets/v3/c2c76590-2297-4d1d-b519-20a2ae85b1ff.webp',
         './assets/v3/a472a24b-5862-4448-b5cc-ab4ef0e2c8ad.webp',
       ],
@@ -105,8 +105,8 @@
     {
       id: '2', sku: 'CV-BQ-002', slug: 'banh-quy-hanh-nhan-nho-kho',
       category: 'banh-quy', categoryLabel: 'Bánh quy', extraCategories: ['hop-qua'],
-      fullName: 'BÁNH QUY HẠNH NHÂN NHO KHÔ', nameLines: ['BÁNH QUY HẠNH NHÂN', 'NHO KHÔ'],
-      badgeText: 'YÊU THÍCH', price: 70000, unitLabel: '/ cái', stock: 52,
+      fullName: 'BÁNH QUY HẠNH NHÂN NHO KHÔ', nameLines: ['BÁNH QUY HẠNH NHÂN', 'NHO KHÔ - 25 G'],
+      badgeText: 'YÊU THÍCH', price: 40000, unitLabel: '/ Cái', stock: 52,
       shortSummary: 'Hạnh nhân bùi béo, yến mạch thơm nhẹ và nho khô ngọt dịu.',
       detailDescription: 'Bánh quy nướng vàng giòn kết hợp cùng hạnh nhân bùi béo, yến mạch thơm nhẹ và nho khô ngọt dịu hài hòa.',
       storyHeadline: ['GIÒN XỐP.', 'NGỌT THANH.', 'THƠM VỊ HẠNH NHÂN.'],
@@ -117,10 +117,10 @@
         'Hạnh nhân California, yến mạch cán dẹt và nho khô tự nhiên.',
         'Bảo quản nơi khô mát, tránh ánh nắng trực tiếp.'
       ),
-      catalogImg: './assets/v3/e12bd38b-41bf-4ed5-bfe7-1ab351b2a8fc.webp',
-      homeImg: './assets/v3/4e51f0d3-a0bd-4daf-ab74-1a11ad7e48b7.webp',
+      catalogImg: './assets/v3/studio-banh-quy-hanh-nhan-nho-kho.webp',
+      homeImg: './assets/v3/studio-banh-quy-hanh-nhan-nho-kho.webp',
       gallery: [
-        './assets/v3/19a12b38-1701-4923-b41e-38523bdc57c7.webp',
+        './assets/v3/studio-banh-quy-hanh-nhan-nho-kho.webp',
         './assets/v3/7acb2e7b-0ebc-4684-b565-ba62cad543cf.webp',
         './assets/v3/f9d91d7f-d224-4e73-968f-d106f6c9756a.webp',
       ],
@@ -129,8 +129,8 @@
     {
       id: '3', sku: 'CV-BQ-003', slug: 'banh-quy-hanh-nhan',
       category: 'banh-quy', categoryLabel: 'Bánh quy', extraCategories: ['hop-qua'],
-      fullName: 'BÁNH QUY HẠNH NHÂN', nameLines: ['BÁNH QUY', 'HẠNH NHÂN'],
-      badgeText: 'ĐẶC TRƯNG', price: 75000, unitLabel: '/ cái', stock: 48,
+      fullName: 'BÁNH QUY HẠNH NHÂN', nameLines: ['BÁNH QUY', 'HẠNH NHÂN - 15 G'],
+      badgeText: 'ĐẶC TRƯNG', price: 40000, unitLabel: '/ Cái', stock: 48,
       shortSummary: 'Bánh quy giòn, phủ hạnh nhân lát thơm bùi, ngọt dịu.',
       detailDescription: 'Bánh quy nướng vàng giòn phủ lớp hạnh nhân lát thơm bùi, hòa quyện cùng vị bơ béo nhẹ.',
       storyHeadline: ['GIÒN TAN.', 'NGỌT DỊU.', 'THƠM BÙI HẠNH NHÂN.'],
@@ -141,10 +141,10 @@
         'Hạnh nhân lát rang vàng cùng bơ tươi nguyên chất.',
         'Đóng kín hộp sau khi sử dụng, thưởng thức cùng trà nóng hoặc cà phê.'
       ),
-      catalogImg: './assets/v3/527a6344-6db3-4a69-a4cc-8d5786f02a93.webp',
-      homeImg: './assets/v3/19c231fb-0814-4f3b-9c37-273ad223bc3b.webp',
+      catalogImg: './assets/v3/studio-banh-quy-hanh-nhan.webp',
+      homeImg: './assets/v3/studio-banh-quy-hanh-nhan.webp',
       gallery: [
-        './assets/v3/250c4d78-49b9-47dd-a3d0-ad8320e3f3ab.webp',
+        './assets/v3/studio-banh-quy-hanh-nhan.webp',
         './assets/v3/5e80b4e6-ec7e-4caa-b98c-d012ceda2fc3.webp',
         './assets/v3/671841ad-1873-46a0-af6b-09cfb3419062.webp',
       ],
@@ -153,8 +153,8 @@
     {
       id: '4', sku: 'CV-BQ-004', slug: 'banh-quy-cacao',
       category: 'socola', categoryLabel: 'Socola', extraCategories: ['banh-quy'],
-      fullName: 'BÁNH QUY CACAO', nameLines: ['BÁNH QUY', 'CACAO'],
-      badgeText: 'CACAO ĐẬM', price: 70000, unitLabel: '/ cái', stock: 44,
+      fullName: 'BÁNH QUY CACAO', nameLines: ['BÁNH QUY', 'CACAO - 12 G'],
+      badgeText: 'CACAO ĐẬM', price: 40000, unitLabel: '/ Hộp', stock: 44,
       shortSummary: 'Bánh que giòn, cacao đậm đà hòa quyện hạnh nhân thơm bùi.',
       detailDescription: 'Bánh quy dạng que giòn hòa quyện cùng vị cacao đậm đà và hạnh nhân thơm bùi.',
       storyHeadline: ['GIÒN TAN.', 'THƠM BÙI.', 'ĐẬM VỊ CACAO.'],
@@ -165,10 +165,10 @@
         'Bột cacao nguyên chất, bơ Pháp và hạnh nhân cắt hạt.',
         'Bảo quản nơi khô ráo, dùng cùng sữa tươi, trà hoặc cà phê.'
       ),
-      catalogImg: './assets/v3/e4e3917b-ce88-4d1d-88ae-10756593b739.webp',
-      homeImg: './assets/v3/2dfd1617-ecfa-44ef-8d7a-f15bd844e772.webp',
+      catalogImg: './assets/v3/studio-banh-quy-cacao.webp',
+      homeImg: './assets/v3/studio-banh-quy-cacao.webp',
       gallery: [
-        './assets/v3/3d510bac-a37c-486b-bc70-5bb74be3a451.webp',
+        './assets/v3/studio-banh-quy-cacao.webp',
         './assets/v3/886c61c6-dd39-4cc3-a69f-3efb224ed458.webp',
         './assets/v3/a4a97568-57cc-4d69-8af3-d4f7a4d70c37.webp',
       ],
@@ -177,8 +177,8 @@
     {
       id: '5', sku: 'CV-BQ-005', slug: 'banh-quy-socola',
       category: 'socola', categoryLabel: 'Socola', extraCategories: ['banh-quy'],
-      fullName: 'BÁNH QUY SOCOLA', nameLines: ['BÁNH QUY', 'SOCOLA'],
-      badgeText: 'MỚI RA LÒ', price: 40000, unitLabel: '/ cái', stock: 80,
+      fullName: 'BÁNH QUY SOCOLA', nameLines: ['BÁNH QUY', 'SOCOLA - 20 G'],
+      badgeText: 'MỚI RA LÒ', price: 40000, unitLabel: '/ Hộp', stock: 80,
       shortSummary: 'Bánh quy giòn tan, socola thơm béo, ngọt dịu và đắng nhẹ.',
       detailDescription: 'Lớp bánh quy vàng ươm giòn tan kết hợp cùng thanh socola thơm béo, ngọt dịu xen đắng nhẹ.',
       storyHeadline: ['GIÒN TAN.', 'THƠM BÉO.', 'ĐẬM VỊ SOCOLA.'],
@@ -189,10 +189,10 @@
         'Sô-cô-la đen tuyển chọn và bột mì bơ Pháp.',
         'Bảo quản nơi thoáng mát, tránh nhiệt độ cao.'
       ),
-      catalogImg: './assets/v3/a469aaa0-bcef-4ea3-a7db-80f1f7c1bd70.webp',
-      homeImg: './assets/v3/a469aaa0-bcef-4ea3-a7db-80f1f7c1bd70.webp',
+      catalogImg: './assets/v3/studio-banh-quy-socola.webp',
+      homeImg: './assets/v3/studio-banh-quy-socola.webp',
       gallery: [
-        './assets/v3/6674799c-470b-4c33-8e30-1d5aff1bb533.webp',
+        './assets/v3/studio-banh-quy-socola.webp',
         './assets/v3/1cd38b1f-7ca9-43e1-8b79-9abc3500e955.webp',
         './assets/v3/59f115b4-1492-498f-92c5-ed1afe171f09.webp',
       ],
@@ -201,8 +201,8 @@
     {
       id: '6', sku: 'CV-BQ-006', slug: 'banh-quy-bo-sua',
       category: 'banh-quy', categoryLabel: 'Bánh quy', extraCategories: ['banh-ngot'],
-      fullName: 'BÁNH QUY BƠ SỮA', nameLines: ['BÁNH QUY', 'BƠ SỮA'],
-      badgeText: 'BƠ TƯƠI', price: 50000, unitLabel: '/ cái', stock: 72,
+      fullName: 'BÁNH QUY BƠ SỮA', nameLines: ['BÁNH QUY', 'BƠ SỮA - 20 G'],
+      badgeText: 'BƠ TƯƠI', price: 50000, unitLabel: '/ Hộp', stock: 72,
       shortSummary: 'Bánh vàng giòn xốp, thơm hương bơ và vị sữa ngọt dịu.',
       detailDescription: 'Bánh quy nướng vàng ươm giòn xốp, hòa quyện hương bơ thơm béo và vị sữa ngọt dịu.',
       storyHeadline: ['GIÒN XỐP.', 'THƠM BƠ.', 'NGỌT DỊU VỊ SỮA.'],
@@ -213,10 +213,10 @@
         'Bơ lạt nguyên chất và sữa tươi nguyên kem.',
         'Bảo quản nơi khô ráo, đậy kín sau khi dùng.'
       ),
-      catalogImg: './assets/v3/95f9afed-b5f0-4ba2-a818-a8e99775c63e.webp',
-      homeImg: './assets/v3/95f9afed-b5f0-4ba2-a818-a8e99775c63e.webp',
+      catalogImg: './assets/v3/studio-banh-quy-bo-sua.webp',
+      homeImg: './assets/v3/studio-banh-quy-bo-sua.webp',
       gallery: [
-        './assets/v3/23936a82-7e7c-4f58-8197-b30d50da418e.webp',
+        './assets/v3/studio-banh-quy-bo-sua.webp',
         './assets/v3/a2ce39d6-9013-4b6e-be69-ec9450715133.webp',
         './assets/v3/f67f2d4a-626f-4f31-a8f8-8382a130131c.webp',
       ],
@@ -225,8 +225,8 @@
     {
       id: '7', sku: 'CV-BQ-007', slug: 'banh-quy-gau-nhan-kem',
       category: 'banh-quy', categoryLabel: 'Bánh quy', extraCategories: ['banh-ngot'],
-      fullName: 'BÁNH QUY GẤU NHÂN KEM', nameLines: ['BÁNH QUY GẤU', 'NHÂN KEM'],
-      badgeText: 'NGỘ NGHĨNH', price: 70000, unitLabel: '/ cái', stock: 38,
+      fullName: 'BÁNH QUY GẤU NHÂN KEM', nameLines: ['BÁNH QUY GẤU', 'NHÂN KEM - 20 G'],
+      badgeText: 'NGỘ NGHĨNH', price: 70000, unitLabel: '/ Hộp', stock: 38,
       shortSummary: 'Bánh quy hình gấu giòn tan, nhân kem ngọt dịu, thơm béo.',
       detailDescription: 'Bánh quy giòn tan với tạo hình chú gấu đáng yêu kết hợp lớp nhân kem ngọt dịu, thơm béo.',
       storyHeadline: ['GIÒN TAN.', 'THƠM BÉO.', 'NGỌT NGÀO VỊ KEM.'],
@@ -237,10 +237,10 @@
         'Bơ sữa tự nhiên và kem trái cây thanh nhẹ.',
         'Bảo quản nơi thoáng mát, đậy kín hộp sau khi mở.'
       ),
-      catalogImg: './assets/v3/da3b5fd6-cda9-4e75-a2b0-82d99b7bdc93.webp',
-      homeImg: './assets/v3/da3b5fd6-cda9-4e75-a2b0-82d99b7bdc93.webp',
+      catalogImg: './assets/v3/studio-banh-quy-gau-nhan-kem.webp',
+      homeImg: './assets/v3/studio-banh-quy-gau-nhan-kem.webp',
       gallery: [
-        './assets/v3/4873f019-149b-423c-988b-0da7c448fbe1.webp',
+        './assets/v3/studio-banh-quy-gau-nhan-kem.webp',
         './assets/v3/efc5ea44-f22e-404e-96ee-1010f9948f7c.webp',
         './assets/v3/4670477d-b5da-42e2-b0a6-bd5e17b41f76.webp',
       ],
@@ -249,8 +249,8 @@
     {
       id: '8', sku: 'CV-BQ-008', slug: 'banh-quy-bo-nhan-mut',
       category: 'banh-ngot', categoryLabel: 'Bánh ngọt', extraCategories: ['banh-quy'],
-      fullName: 'BÁNH QUY BƠ NHÂN MỨT', nameLines: ['BÁNH QUY BƠ', 'NHÂN MỨT'],
-      badgeText: 'TRÁI CÂY', price: 70000, unitLabel: '/ cái', stock: 46,
+      fullName: 'BÁNH QUY BƠ NHÂN MỨT', nameLines: ['BÁNH QUY BƠ', 'NHÂN MỨT - 20 G'],
+      badgeText: 'TRÁI CÂY', price: 70000, unitLabel: '/ Hộp', stock: 46,
       shortSummary: 'Bánh quy giòn xốp, thơm bơ, nhân mứt trái cây chua ngọt.',
       detailDescription: 'Lớp bánh quy giòn xốp thơm lừng hương bơ kết hợp nhân mứt trái cây chua ngọt.',
       storyHeadline: ['GIÒN XỐP.', 'THƠM BƠ.', 'NGỌT DỊU VỊ MỨT.'],
@@ -261,10 +261,10 @@
         'Bơ tươi Pháp và mứt dâu mâm xôi cô đặc tự nhiên.',
         'Bảo quản nơi khô thoáng, thưởng thức cùng trà chiều.'
       ),
-      catalogImg: './assets/v3/afb00a41-bcca-4b1d-8d59-95b4886dd87d.webp',
-      homeImg: './assets/v3/afb00a41-bcca-4b1d-8d59-95b4886dd87d.webp',
+      catalogImg: './assets/v3/studio-banh-quy-bo-nhan-mut.webp',
+      homeImg: './assets/v3/studio-banh-quy-bo-nhan-mut.webp',
       gallery: [
-        './assets/v3/393daa4e-dc01-4a09-92dd-37ce5d38b0b6.webp',
+        './assets/v3/studio-banh-quy-bo-nhan-mut.webp',
         './assets/v3/38148dfa-d0e7-4d63-917f-45c19d2429f0.webp',
         './assets/v3/249b0865-ba6d-4ccb-9a23-1f0c8e59ff2a.webp',
       ],
@@ -273,8 +273,8 @@
     {
       id: '9', sku: 'CV-BDL-009', slug: 'banh-tiramisu',
       category: 'banh-dung-lanh', categoryLabel: 'Bánh dùng lạnh', extraCategories: ['banh-ngot'],
-      fullName: 'BÁNH TIRAMISU', nameLines: ['BÁNH', 'TIRAMISU'],
-      badgeText: 'MÁT LẠNH', price: 50000, unitLabel: '/ cái', stock: 32,
+      fullName: 'BÁNH QUY MATCHA LATE', nameLines: ['BÁNH QUY', 'MATCHA LATE - 15 G'],
+      badgeText: 'MÁT LẠNH', price: 50000, unitLabel: '/ 1 cái', stock: 32,
       shortSummary: 'Kem mềm mịn, hương cà phê thơm nồng và cacao đậm đà.',
       detailDescription: 'Lớp kem mascarpone mềm mịn hòa quyện cốt bánh thấm đẫm hương espresso và bột cacao nguyên chất.',
       storyHeadline: ['MỀM MỊN.', 'THƠM NỒNG.', 'ĐẬM ĐÀ CACAO.'],
@@ -285,10 +285,10 @@
         'Phô mai Mascarpone Ý, cà phê rang mộc và bột cacao.',
         'Bảo quản ngăn mát tủ lạnh 2–6°C, dùng ngon trong 48 giờ.'
       ),
-      catalogImg: './assets/v3/59afc3bc-b90e-46d0-9012-5c3082a1fb0a.webp',
-      homeImg: './assets/v3/59afc3bc-b90e-46d0-9012-5c3082a1fb0a.webp',
+      catalogImg: './assets/v3/studio-banh-quy-matcha-late.webp',
+      homeImg: './assets/v3/studio-banh-quy-matcha-late.webp',
       gallery: [
-        './assets/v3/59afc3bc-b90e-46d0-9012-5c3082a1fb0a.webp',
+        './assets/v3/studio-banh-quy-matcha-late.webp',
         './assets/v3/6e1b3cd4-64d8-4ef0-b776-b42021d609a0.webp',
         './assets/v3/e4f5565b-d3ff-4af9-aab5-cd1b7b3be3ae.webp',
       ],
@@ -299,7 +299,7 @@
     {
       id: '19', sku: 'CV-TT-001', slug: 'banh-trung-thu-dau-xanh',
       category: 'banh-trung-thu', categoryLabel: 'Bánh trung thu', extraCategories: ['hop-qua'],
-      fullName: 'BÁNH TRUNG THU ĐẬU XANH', nameLines: ['BÁNH TRUNG THU', 'ĐẬU XANH'],
+      fullName: 'BÁNH TRUNG THU ĐẬU XANH', nameLines: ['BÁNH TRUNG THU', 'ĐẬU XANH - 200 G'],
       badgeText: 'TRUYỀN THỐNG', price: 70000, unitLabel: '/ cái', stock: 60,
       shortSummary: 'Vỏ bánh nướng vàng thơm, ôm lớp nhân đậu xanh mềm mịn, bùi nhẹ.',
       detailDescription: 'Vỏ bánh nướng vàng thơm màu mật ong, ôm trọn lớp nhân đậu xanh sên chậm mềm mịn, bùi nhẹ chuẩn vị truyền thống.',
@@ -311,10 +311,10 @@
         'Đậu xanh tuyển chọn hạt mẩy và mật đường ủ truyền thống.',
         'Bảo quản nơi khô thoáng, thưởng thức cùng chén trà sen nóng.'
       ),
-      catalogImg: './assets/v3/a633cf64-571c-4290-90df-d0b84a388493.webp',
-      homeImg: './assets/v3/a633cf64-571c-4290-90df-d0b84a388493.webp',
+      catalogImg: './assets/v3/studio-trung-thu-dau-xanh.webp',
+      homeImg: './assets/v3/studio-trung-thu-dau-xanh.webp',
       gallery: [
-        './assets/v3/a633cf64-571c-4290-90df-d0b84a388493.webp',
+        './assets/v3/studio-trung-thu-dau-xanh.webp',
         './assets/v3/cb86066e-b610-41d3-a567-dc47317a2620.webp',
         './assets/v3/c6d21d28-9ed8-4f24-a0d5-422984b28fbc.webp',
       ],
@@ -323,7 +323,7 @@
     {
       id: '20', sku: 'CV-TT-002', slug: 'banh-trung-thu-macha-trung-muoi',
       category: 'banh-trung-thu', categoryLabel: 'Bánh trung thu', extraCategories: ['hop-qua'],
-      fullName: 'BÁNH TRUNG THU MATCHA TRỨNG MUỐI', nameLines: ['BÁNH TRUNG THU', 'MATCHA TRỨNG MUỐI'],
+      fullName: 'BÁNH TRUNG THU MATCHA TRỨNG MUỐI', nameLines: ['BÁNH TRUNG THU', 'MATCHA TRỨNG MUỐI - 200 G'],
       badgeText: 'BÁN CHẠY', price: 70000, unitLabel: '/ cái', stock: 55,
       shortSummary: 'Nhân matcha thơm vị trà, đắng nhẹ, cân bằng với vị mặn béo của trứng.',
       detailDescription: 'Nhân trà xanh matcha thơm mát, chát dịu nhẹ nhàng cân bằng hoàn hảo với lòng đỏ trứng muối bùi mặn béo.',
@@ -335,10 +335,10 @@
         'Bột trà xanh nguyên chất, hạt sen nền mịn và trứng vịt muối.',
         'Đậy kín sau khi cắt bánh, dùng kèm trà ô long ấm.'
       ),
-      catalogImg: './assets/v3/2419c3cb-04ce-49ce-996e-95b0d59ea31d.webp',
-      homeImg: './assets/v3/2419c3cb-04ce-49ce-996e-95b0d59ea31d.webp',
+      catalogImg: './assets/v3/studio-trung-thu-matcha-trung-muoi.webp',
+      homeImg: './assets/v3/studio-trung-thu-matcha-trung-muoi.webp',
       gallery: [
-        './assets/v3/2419c3cb-04ce-49ce-996e-95b0d59ea31d.webp',
+        './assets/v3/studio-trung-thu-matcha-trung-muoi.webp',
         './assets/v3/a633cf64-571c-4290-90df-d0b84a388493.webp',
         './assets/v3/c6d21d28-9ed8-4f24-a0d5-422984b28fbc.webp',
       ],
@@ -347,7 +347,7 @@
     {
       id: '21', sku: 'CV-TT-003', slug: 'banh-trung-thu-thap-cam',
       category: 'banh-trung-thu', categoryLabel: 'Bánh trung thu', extraCategories: ['hop-qua'],
-      fullName: 'BÁNH TRUNG THU THẬP CẨM', nameLines: ['BÁNH TRUNG THU', 'THẬP CẨM'],
+      fullName: 'BÁNH TRUNG THU THẬP CẨM', nameLines: ['BÁNH TRUNG THU', 'THẬP CẨM - 200 G'],
       badgeText: 'ĐẶC TRƯNG', price: 75000, unitLabel: '/ cái', stock: 68,
       shortSummary: 'Nhân thập cẩm mặn ngọt hài hòa, xen chút giòn bùi của các loại hạt.',
       detailDescription: 'Nhân thập cẩm truyền thống mặn ngọt hài hòa, quy tụ hạt điều, hạt dưa, mứt bí, lạp xưởng, lá chanh và trứng muối.',
@@ -359,10 +359,10 @@
         'Ngũ hạt rang mới, mứt cổ truyền, lạp xưởng thượng hạng và trứng muối.',
         'Bảo quản nơi thoáng mát, nhâm nhi cùng trà mạn đậm vị.'
       ),
-      catalogImg: './assets/v3/2b94f885-72d6-4a19-b89a-83d8dc504c16.webp',
-      homeImg: './assets/v3/2b94f885-72d6-4a19-b89a-83d8dc504c16.webp',
+      catalogImg: './assets/v3/studio-trung-thu-thap-cam.webp',
+      homeImg: './assets/v3/studio-trung-thu-thap-cam.webp',
       gallery: [
-        './assets/v3/2b94f885-72d6-4a19-b89a-83d8dc504c16.webp',
+        './assets/v3/studio-trung-thu-thap-cam.webp',
         './assets/v3/efdb3962-568e-4ce1-8d8f-f16c3b2a2bf0.webp',
         './assets/v3/c6d21d28-9ed8-4f24-a0d5-422984b28fbc.webp',
       ],
@@ -371,7 +371,7 @@
     {
       id: '22', sku: 'CV-TT-004', slug: 'banh-trung-thu-socola',
       category: 'banh-trung-thu', categoryLabel: 'Bánh trung thu', extraCategories: ['socola', 'hop-qua'],
-      fullName: 'BÁNH TRUNG THU SOCOLA', nameLines: ['BÁNH TRUNG THU', 'SOCOLA'],
+      fullName: 'BÁNH TRUNG THU SOCOLA', nameLines: ['BÁNH TRUNG THU', 'SOCOLA - 150 G'],
       badgeText: 'HIỆN ĐẠI', price: 70000, unitLabel: '/ cái', stock: 48,
       shortSummary: 'Nhân socola mềm mịn, thơm đậm vị cacao, ngọt dịu và hơi đắng nhẹ.',
       detailDescription: 'Nhân socola đen mềm mịn, thơm đậm vị cacao nguyên chất, vị ngọt dịu cân bằng cùng hậu đắng thanh lịch.',
@@ -383,10 +383,10 @@
         'Bột cacao nguyên chất, sô-cô-la đen 70% và hạt sen nền mịn.',
         'Dùng ngon ở nhiệt độ phòng hoặc làm mát nhẹ trước khi cắt.'
       ),
-      catalogImg: './assets/v3/da3aa489-22b3-4c1c-ad86-79675108efaf.webp',
-      homeImg: './assets/v3/da3aa489-22b3-4c1c-ad86-79675108efaf.webp',
+      catalogImg: './assets/v3/studio-trung-thu-socola.webp',
+      homeImg: './assets/v3/studio-trung-thu-socola.webp',
       gallery: [
-        './assets/v3/da3aa489-22b3-4c1c-ad86-79675108efaf.webp',
+        './assets/v3/studio-trung-thu-socola.webp',
         './assets/v3/2419c3cb-04ce-49ce-996e-95b0d59ea31d.webp',
         './assets/v3/c6d21d28-9ed8-4f24-a0d5-422984b28fbc.webp',
       ],
@@ -395,7 +395,7 @@
     {
       id: '23', sku: 'CV-TT-005', slug: 'banh-trung-thu-khoai-mon',
       category: 'banh-trung-thu', categoryLabel: 'Bánh trung thu', extraCategories: ['hop-qua'],
-      fullName: 'BÁNH TRUNG THU KHOAI MÔN', nameLines: ['BÁNH TRUNG THU', 'KHOAI MÔN'],
+      fullName: 'BÁNH TRUNG THU KHOAI MÔN', nameLines: ['BÁNH TRUNG THU', 'KHOAI MÔN - 150 G'],
       badgeText: 'BÙI DẺO', price: 40000, unitLabel: '/ cái', stock: 52,
       shortSummary: 'Nhân khoai môn mềm dẻo, bùi béo, có hương thơm nhẹ và vị ngọt dịu.',
       detailDescription: 'Nhân khoai môn tím tự nhiên mềm dẻo, bùi béo, lan tỏa hương thơm mộc mạc và vị ngọt dịu dàng.',
@@ -407,10 +407,10 @@
         'Khoai môn sáp tươi tuyển chọn, hạt dưa rang và mật đường thanh.',
         'Bảo quản nơi khô mát, dùng kèm trà lài hoặc trà xanh.'
       ),
-      catalogImg: './assets/v3/f0236d86-b294-439a-9fe3-6de3bf76fcf7.webp',
-      homeImg: './assets/v3/f0236d86-b294-439a-9fe3-6de3bf76fcf7.webp',
+      catalogImg: './assets/v3/studio-trung-thu-khoai-mon.webp',
+      homeImg: './assets/v3/studio-trung-thu-khoai-mon.webp',
       gallery: [
-        './assets/v3/f0236d86-b294-439a-9fe3-6de3bf76fcf7.webp',
+        './assets/v3/studio-trung-thu-khoai-mon.webp',
         './assets/v3/a633cf64-571c-4290-90df-d0b84a388493.webp',
         './assets/v3/c6d21d28-9ed8-4f24-a0d5-422984b28fbc.webp',
       ],
@@ -419,7 +419,7 @@
     {
       id: '24', sku: 'CV-TT-006', slug: 'banh-trung-thu-sau-rieng',
       category: 'banh-trung-thu', categoryLabel: 'Bánh trung thu', extraCategories: ['hop-qua'],
-      fullName: 'BÁNH TRUNG THU SẦU RIÊNG', nameLines: ['BÁNH TRUNG THU', 'SẦU RIÊNG'],
+      fullName: 'BÁNH TRUNG THU SẦU RIÊNG', nameLines: ['BÁNH TRUNG THU', 'SẦU RIÊNG - 100 G'],
       badgeText: 'ĐẬM HƯƠNG', price: 50000, unitLabel: '/ cái', stock: 44,
       shortSummary: 'Nhân sầu riêng béo mịn, dậy hương đặc trưng ngay từ miếng đầu tiên.',
       detailDescription: 'Nhân sầu riêng chín cây hòa quyện đậu xanh mịn màng, béo thơm dậy hương đặc trưng.',
@@ -431,10 +431,10 @@
         'Cơm sầu riêng Ri6 chín cây và đậu xanh đãi vỏ.',
         'Đậy kín hộp sau khi mở, thưởng thức cùng trà nóng.'
       ),
-      catalogImg: './assets/v3/7210fb82-126e-4496-b450-da007c47cf78.webp',
-      homeImg: './assets/v3/7210fb82-126e-4496-b450-da007c47cf78.webp',
+      catalogImg: './assets/v3/studio-trung-thu-sau-rieng.webp',
+      homeImg: './assets/v3/studio-trung-thu-sau-rieng.webp',
       gallery: [
-        './assets/v3/7210fb82-126e-4496-b450-da007c47cf78.webp',
+        './assets/v3/studio-trung-thu-sau-rieng.webp',
         './assets/v3/4d534a7f-1b79-4991-89d1-d3f305d75553.webp',
         './assets/v3/c6d21d28-9ed8-4f24-a0d5-422984b28fbc.webp',
       ],
@@ -443,7 +443,7 @@
     {
       id: '25', sku: 'CV-TT-007', slug: 'banh-trung-thu-hat-sen',
       category: 'banh-trung-thu', categoryLabel: 'Bánh trung thu', extraCategories: ['hop-qua'],
-      fullName: 'BÁNH TRUNG THU HẠT SEN', nameLines: ['BÁNH TRUNG THU', 'HẠT SEN'],
+      fullName: 'BÁNH TRUNG THU HẠT SEN', nameLines: ['BÁNH TRUNG THU', 'HẠT SEN - 100 G'],
       badgeText: 'THANH TAO', price: 70000, unitLabel: '/ cái', stock: 58,
       shortSummary: 'Nhân hạt sen mịn màng, bùi thanh và để lại vị ngọt nhẹ nơi đầu lưỡi.',
       detailDescription: 'Nhân hạt sen Huế sên nhuyễn mịn màng, bùi thanh thuần khiết và để lại vị ngọt nhẹ nơi đầu lưỡi.',
@@ -455,10 +455,10 @@
         'Hạt sen Huế tuyển chọn, hạt dưa tách vỏ và mật đường.',
         'Thưởng thức hoàn hảo cùng ấm trà ướp sen Tây Hồ.'
       ),
-      catalogImg: './assets/v3/4d534a7f-1b79-4991-89d1-d3f305d75553.webp',
-      homeImg: './assets/v3/4d534a7f-1b79-4991-89d1-d3f305d75553.webp',
+      catalogImg: './assets/v3/studio-trung-thu-hat-sen.webp',
+      homeImg: './assets/v3/studio-trung-thu-hat-sen.webp',
       gallery: [
-        './assets/v3/4d534a7f-1b79-4991-89d1-d3f305d75553.webp',
+        './assets/v3/studio-trung-thu-hat-sen.webp',
         './assets/v3/a633cf64-571c-4290-90df-d0b84a388493.webp',
         './assets/v3/cb86066e-b610-41d3-a567-dc47317a2620.webp',
       ],
@@ -467,7 +467,7 @@
     {
       id: '26', sku: 'CV-TT-008', slug: 'banh-trung-thu-dau-do',
       category: 'banh-trung-thu', categoryLabel: 'Bánh trung thu', extraCategories: ['hop-qua'],
-      fullName: 'BÁNH TRUNG THU ĐẬU ĐỎ', nameLines: ['BÁNH TRUNG THU', 'ĐẬU ĐỎ'],
+      fullName: 'BÁNH TRUNG THU ĐẬU ĐỎ', nameLines: ['BÁNH TRUNG THU', 'ĐẬU ĐỎ - 150 G'],
       badgeText: 'NGỌT DỊU', price: 70000, unitLabel: '/ cái', stock: 50,
       shortSummary: 'Nhân đậu đỏ mềm mịn, thơm vị đậu, bùi nhẹ và ngọt vừa.',
       detailDescription: 'Nhân đậu đỏ Azuki ninh mềm sên mịn, thơm vị đậu tự nhiên, bùi nhẹ và ngọt vừa phải.',
@@ -479,10 +479,10 @@
         'Đậu đỏ Azuki hạt nhỏ thơm bùi và mật đường thủ công.',
         'Bảo quản nơi khô thoáng, dùng cùng trà gạo rang.'
       ),
-      catalogImg: './assets/v3/d1e79cfb-6b4b-43de-baf8-ef1ea8331d81.webp',
-      homeImg: './assets/v3/d1e79cfb-6b4b-43de-baf8-ef1ea8331d81.webp',
+      catalogImg: './assets/v3/studio-trung-thu-dau-do.webp',
+      homeImg: './assets/v3/studio-trung-thu-dau-do.webp',
       gallery: [
-        './assets/v3/d1e79cfb-6b4b-43de-baf8-ef1ea8331d81.webp',
+        './assets/v3/studio-trung-thu-dau-do.webp',
         './assets/v3/f0236d86-b294-439a-9fe3-6de3bf76fcf7.webp',
         './assets/v3/c6d21d28-9ed8-4f24-a0d5-422984b28fbc.webp',
       ],
@@ -491,7 +491,7 @@
     {
       id: '27', sku: 'CV-TT-009', slug: 'banh-trung-thu-me-den',
       category: 'banh-trung-thu', categoryLabel: 'Bánh trung thu', extraCategories: ['hop-qua'],
-      fullName: 'BÁNH TRUNG THU MÈ ĐEN', nameLines: ['BÁNH TRUNG THU', 'MÈ ĐEN'],
+      fullName: 'BÁNH TRUNG THU MÈ ĐEN', nameLines: ['BÁNH TRUNG THU', 'MÈ ĐEN - 150 G'],
       badgeText: 'THƯỢNG HẠNG', price: 50000, unitLabel: '/ cái', stock: 46,
       shortSummary: 'Nhân mè đen dậy mùi mè rang, vị béo bùi đậm đà và ngọt nhẹ.',
       detailDescription: 'Vỏ bánh tinh than tre ôm lớp nhân mè đen rang mộc dậy hương thơm nồng cùng tâm kem sữa mềm mượt.',
@@ -503,10 +503,10 @@
         'Mè đen rang thủ công, nhân kem sữa nhẹ và vỏ bánh mềm.',
         'Bảo quản nơi thoáng mát, nhâm nhi cùng trà ô long.'
       ),
-      catalogImg: './assets/v3/eeb1ce21-91c5-40de-a575-23a00c66819c.webp',
-      homeImg: './assets/v3/eeb1ce21-91c5-40de-a575-23a00c66819c.webp',
+      catalogImg: './assets/v3/studio-trung-thu-me-den.webp',
+      homeImg: './assets/v3/studio-trung-thu-me-den.webp',
       gallery: [
-        './assets/v3/eeb1ce21-91c5-40de-a575-23a00c66819c.webp',
+        './assets/v3/studio-trung-thu-me-den.webp',
         './assets/v3/da3aa489-22b3-4c1c-ad86-79675108efaf.webp',
         './assets/v3/c6d21d28-9ed8-4f24-a0d5-422984b28fbc.webp',
       ],
