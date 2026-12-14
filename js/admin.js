@@ -69,6 +69,45 @@
     const main = document.getElementById('admin-main-content');
     if (!main) return;
 
+    // Bắt buộc đăng nhập bằng tài khoản Quản trị viên mới được vào Trung tâm Quản trị
+    if (!App.isAdmin()) {
+      window.location.replace('./admin-dang-nhap.html');
+      return;
+    }
+
+    const curAdmin = App.getUser() || { fullName: 'Minh Anh', email: 'admin@coviet.vn', role: 'admin' };
+    const nameParts = String(curAdmin.fullName || 'Minh Anh').trim().split(/\s+/);
+    const initials = nameParts.length >= 2
+      ? (nameParts[0][0] + nameParts[nameParts.length - 1][0]).toUpperCase()
+      : String(curAdmin.fullName || 'MA').slice(0, 2).toUpperCase();
+    const initEl = document.getElementById('admin-user-initials');
+    const nameEl = document.getElementById('admin-user-name');
+    const roleEl = document.getElementById('admin-user-role');
+    const emailMenuEl = document.getElementById('admin-menu-email');
+    if (initEl) initEl.textContent = initials;
+    if (nameEl) nameEl.textContent = curAdmin.fullName || 'Minh Anh';
+    if (roleEl) roleEl.textContent = 'Quản trị viên';
+    if (emailMenuEl) emailMenuEl.textContent = curAdmin.email || 'admin@coviet.vn';
+
+    const userBtn = document.getElementById('btn-admin-user-toggle');
+    const userMenu = document.getElementById('admin-user-dropdown');
+    if (userBtn && userMenu) {
+      userBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        userMenu.hidden = !userMenu.hidden;
+      });
+      document.addEventListener('click', function () {
+        userMenu.hidden = true;
+      });
+    }
+    const topLogoutBtn = document.getElementById('btn-admin-top-logout');
+    if (topLogoutBtn) {
+      topLogoutBtn.addEventListener('click', function () {
+        App.logout();
+        window.location.href = './admin-dang-nhap.html';
+      });
+    }
+
     const params = new URLSearchParams(window.location.search);
     const path = window.location.pathname;
     let currentView = params.get('view') || 'tong-quan';

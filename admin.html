@@ -79,11 +79,23 @@
             />
           </div>
 
-          <div class="admin-topbar__user">
-            <span class="admin-topbar__avatar" id="admin-user-initials">MA</span>
-            <div style="line-height:1.2;">
-              <strong style="font-size:13px;display:block;" id="admin-user-name">Minh Anh</strong>
-              <span style="font-size:11px;color:#6e5648;" id="admin-user-role">Quản trị viên</span>
+          <div class="admin-topbar__user-wrap">
+            <button type="button" class="admin-topbar__user" id="btn-admin-user-toggle" aria-label="Tài khoản quản trị viên">
+              <span class="admin-topbar__avatar" id="admin-user-initials">MA</span>
+              <div style="line-height:1.2;text-align:left;">
+                <strong style="font-size:13px;display:block;" id="admin-user-name">Minh Anh</strong>
+                <span style="font-size:11px;color:#6e5648;" id="admin-user-role">Quản trị viên</span>
+              </div>
+              <span style="font-size:11px;color:#6e5648;margin-left:4px;">▾</span>
+            </button>
+            <div class="admin-user-dropdown" id="admin-user-dropdown" hidden>
+              <div class="admin-user-dropdown__head">
+                <strong>Tài khoản Quản trị</strong>
+                <span id="admin-menu-email">admin@coviet.vn</span>
+              </div>
+              <a href="./admin-dang-nhap.html" class="admin-user-dropdown__item">Đổi tài khoản Quản trị</a>
+              <a href="./index.html" class="admin-user-dropdown__item">Xem Website Cổ Việt</a>
+              <button type="button" class="admin-user-dropdown__item is-danger" id="btn-admin-top-logout">Đăng xuất Quản trị</button>
             </div>
           </div>
         </header>

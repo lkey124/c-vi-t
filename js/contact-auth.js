@@ -206,7 +206,7 @@
       try {
         const user = await App.login(idInput.value.trim(), passInput.value, false);
         Shell.showToast('Xin chào ' + user.fullName + '!');
-        window.location.href = './tai-khoan.html';
+        window.location.href = App.isAdmin() ? './admin.html' : './tai-khoan.html';
       } catch (err) {
         errBox.textContent = err.message || 'Thông tin đăng nhập chưa chính xác.';
         errBox.style.display = 'block';
