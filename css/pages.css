@@ -914,6 +914,11 @@
   75% { transform: translateX(6px); }
 }
 
+.home-newsletter__form[hidden],
+.home-newsletter__success[hidden] {
+  display: none !important;
+}
+
 .home-newsletter__form {
   display: flex;
   align-items: center;
