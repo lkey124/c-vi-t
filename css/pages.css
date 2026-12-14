@@ -2462,8 +2462,7 @@
 }
 
 .checkout-right {
-  position: sticky;
-  top: 100px;
+  position: static;
 }
 
 .checkout-saved-addr-btn {
