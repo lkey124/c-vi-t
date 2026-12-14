@@ -193,9 +193,13 @@
                 '<div class="cv-qty-pill">' +
                   '<button type="button" data-best-dec="' + esc(p.slug) + '" aria-label="Giảm số lượng">-</button>' +
                   '<span data-best-qty="' + esc(p.slug) + '">' + q + '</span>' +
-                  '<button type="button" data-best-inc="' + esc(p.slug) + '" aria-label="Thêm vào giỏ hàng">+</button>' +
+                  '<button type="button" data-best-inc="' + esc(p.slug) + '" aria-label="Tăng số lượng">+</button>' +
                 '</div>' +
               '</div>' +
+              '<button type="button" class="catalog-card__add-btn home-best-card__add-btn" data-best-add="' + esc(p.slug) + '">' +
+                '<span>THÊM VÀO GIỎ HÀNG</span>' +
+                '<img src="' + Data.ASSETS.iconCardBag + '" alt="" width="15" height="15" />' +
+              '</button>' +
             '</div>' +
           '</article>'
         );
@@ -227,10 +231,23 @@
             window.CoVietMotion.animateQtyBump(qtySpan);
           }
         }
-        App.addToCart(slug, 1, '1 HỘP');
+      });
+    });
+
+    grid.querySelectorAll('[data-best-add]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const slug = btn.getAttribute('data-best-add');
+        const qty = bestQtys[slug] || 1;
+        const prod = best.find(function (item) {
+          return item.slug === slug;
+        });
+        const unitRaw = (prod && prod.unitLabel) || '/ Hộp';
+        const packLabel = unitRaw.toLowerCase().indexOf('cái') !== -1 ? '1 CÁI' : '1 HỘP';
+        App.addToCart(slug, qty, packLabel);
         if (window.CoVietMotion && window.CoVietMotion.animateFlyToCart) {
           window.CoVietMotion.animateFlyToCart(btn);
         }
+        Shell.showToast('Đã thêm ' + qty + ' ' + (prod ? prod.fullName : 'sản phẩm') + ' vào giỏ hàng!');
       });
     });
 

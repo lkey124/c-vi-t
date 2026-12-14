@@ -612,6 +612,9 @@
 
 .home-best-card__foot-wrap {
   padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .home-best-card__foot {
