@@ -294,12 +294,13 @@
       root.innerHTML =
         '<nav class="cv-breadcrumb">' +
           '<a href="./index.html">Trang chủ</a><span>/</span>' +
-          '<a href="./tai-khoan.html">Tài khoản</a><span>/</span>' +
-          '<span>' + esc(meta.crumb) + '</span>' +
+          (activeTab === 'ho-so'
+            ? '<span>Tài khoản</span>'
+            : '<a href="./tai-khoan.html">Tài khoản</a><span>/</span><span>' + esc(meta.crumb) + '</span>') +
         '</nav>' +
 
         '<h1 class="account-head-title account-head-title--crimson">Tài khoản của tôi</h1>' +
-        '<p class="account-greeting">Quản lý thông tin cá nhân và những trải nghiệm ngọt ngào cùng Cổ Việt.</p>' +
+        '<p class="account-greeting account-greeting--muted">Quản lý thông tin cá nhân và những trải nghiệm ngọt ngào cùng Cổ Việt.</p>' +
 
         guestNotice +
 
@@ -308,9 +309,9 @@
             '<p class="account-nav-card__label">TÀI KHOẢN</p>' +
             '<div class="account-nav-list">' +
               '<button type="button" class="account-nav-item ' + (activeTab === 'ho-so' ? 'is-active' : '') + '" data-acc-tab="ho-so">Hồ sơ cá nhân</button>' +
-              '<button type="button" class="account-nav-item ' + (activeTab === 'dia-chi' || activeTab === 'them-dia-chi' ? 'is-active' : '') + '" data-acc-tab="dia-chi">Địa chỉ của tôi</button>' +
+              '<button type="button" class="account-nav-item ' + (activeTab === 'dia-chi' || activeTab === 'them-dia-chi' ? 'is-active' : '') + '" data-acc-tab="dia-chi">Địa chỉ</button>' +
               '<button type="button" class="account-nav-item ' + (activeTab === 'voucher' ? 'is-active' : '') + '" data-acc-tab="voucher">Ví voucher</button>' +
-              '<button type="button" class="account-nav-item ' + (activeTab === 'don-hang' ? 'is-active' : '') + '" data-acc-tab="don-hang">Đơn hàng của tôi</button>' +
+              '<button type="button" class="account-nav-item ' + (activeTab === 'don-hang' ? 'is-active' : '') + '" data-acc-tab="don-hang">Đơn hàng</button>' +
               (App.isAdmin() ? '<a href="./admin.html" class="account-nav-item" style="color:#211a16;">Trung tâm Quản trị ↗</a>' : '') +
               '<button type="button" class="account-nav-item account-nav-item--logout" id="btn-acc-logout">Đăng xuất</button>' +
             '</div>' +

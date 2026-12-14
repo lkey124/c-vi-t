@@ -107,12 +107,33 @@
             '</div>'
           : '';
 
+      const shieldIconSvg =
+        '<svg class="checkout-support-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+          '<path d="M12 2.5L4.5 5.8V11.5C4.5 16.4 7.7 20.8 12 22C16.3 20.8 19.5 16.4 19.5 11.5V5.8L12 2.5Z" stroke="#991d20" stroke-width="1.8" stroke-linejoin="round"/>' +
+          '<path d="M9 12.2L11.1 14.3L15.3 10.1" stroke="#991d20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '</svg>';
+
       const loginHintBar = !user
         ? '<div class="checkout-login-bar">' +
             '<span>Đã có tài khoản Cổ Việt?</span>' +
-            '<a href="./dang-nhap.html">Đăng nhập để điền nhanh địa chỉ &amp; ví ưu đãi →</a>' +
+            '<a href="./dang-nhap.html">Đăng nhập để điền nhanh thông tin</a>' +
           '</div>'
         : '';
+
+      const deliveryMethodSwitchHtml =
+        '<section class="checkout-step-card">' +
+          '<h2 class="checkout-step-title"><span>02</span> HÌNH THỨC NHẬN HÀNG</h2>' +
+          '<div class="checkout-2col-cards">' +
+            '<a href="./thanh-toan.html" class="checkout-option-card checkout-method-card ' + (mode === 'delivery' ? 'is-selected' : '') + '">' +
+              '<input type="radio" name="delivery-mode" ' + (mode === 'delivery' ? 'checked' : '') + ' tabindex="-1" />' +
+              '<div><strong>Giao tận nơi</strong><div style="font-size:13px;color:#5c5347;">Giao nội thành từ 2 giờ · Miễn phí từ 500.000đ</div></div>' +
+            '</a>' +
+            '<a href="./nhan-tai-cua-hang.html" class="checkout-option-card checkout-method-card ' + (mode === 'pickup' ? 'is-selected' : '') + '">' +
+              '<input type="radio" name="delivery-mode" ' + (mode === 'pickup' ? 'checked' : '') + ' tabindex="-1" />' +
+              '<div><strong>Nhận tại cửa hàng</strong><div style="font-size:13px;color:#5c5347;">Miễn phí · Ghé Tràng Tiền hoặc Pasteur</div></div>' +
+            '</a>' +
+          '</div>' +
+        '</section>';
 
       const paymentCardsHtml =
         '<div class="checkout-option-card ' + (state.paymentMethod === 'cod' ? 'is-selected' : '') + '" data-pay-pick="cod">' +
@@ -121,70 +142,70 @@
         '</div>' +
         '<div class="checkout-option-card ' + (state.paymentMethod === 'bank' ? 'is-selected' : '') + '" data-pay-pick="bank">' +
           '<input type="radio" name="pay-method" ' + (state.paymentMethod === 'bank' ? 'checked' : '') + ' />' +
-          '<div><strong>Chuyển khoản ngân hàng VietQR</strong><div style="font-size:13px;color:#5c5347;">Tự động xác nhận nội dung mã đơn hàng Cổ Việt.</div></div>' +
-        '</div>' +
-        '<div class="checkout-option-card ' + (state.paymentMethod === 'ewallet' ? 'is-selected' : '') + '" data-pay-pick="ewallet">' +
-          '<input type="radio" name="pay-method" ' + (state.paymentMethod === 'ewallet' ? 'checked' : '') + ' />' +
-          '<div><strong>Ví điện tử MoMo / VNPay-QR</strong><div style="font-size:13px;color:#5c5347;">Quét mã QR tiện lợi, không mất phí giao dịch.</div></div>' +
+          '<div><strong>Chuyển khoản ngân hàng VietQR</strong><div style="font-size:13px;color:#5c5347;">Tự động xác nhận nội dung mã đơn hàng Cổ Việt, không mất phí giao dịch.</div></div>' +
         '</div>';
+
+      const pickupSlots = ['09:00 – 11:00', '15:00 – 17:00', '18:00 – 20:30'];
 
       const leftFormCards =
         mode === 'pickup'
           ? '<section class="checkout-step-card">' +
-              '<h2 class="checkout-step-title"><span>01</span> CHỌN CỬA HÀNG NHẬN BÁNH</h2>' +
-              '<div class="checkout-option-card ' + (state.pickupStoreCode === 'trang-tien' ? 'is-selected' : '') + '" data-store-pick="trang-tien">' +
-                '<input type="radio" name="store-pick" ' + (state.pickupStoreCode === 'trang-tien' ? 'checked' : '') + ' />' +
-                '<div><strong>Cổ Việt — Tràng Tiền (Hà Nội)</strong><div style="font-size:13px;color:#5c5347;">48 Tràng Tiền, Quận Hoàn Kiếm, Hà Nội · Mở cửa 07:00 – 21:30</div></div>' +
-              '</div>' +
-              '<div class="checkout-option-card ' + (state.pickupStoreCode === 'pasteur' ? 'is-selected' : '') + '" data-store-pick="pasteur">' +
-                '<input type="radio" name="store-pick" ' + (state.pickupStoreCode === 'pasteur' ? 'checked' : '') + ' />' +
-                '<div><strong>Cổ Việt — Pasteur (TP.HCM)</strong><div style="font-size:13px;color:#5c5347;">128 Pasteur, Quận 1, TP. Hồ Chí Minh · Mở cửa 07:00 – 21:30</div></div>' +
-              '</div>' +
-            '</section>' +
-            '<section class="checkout-step-card">' +
-              '<h2 class="checkout-step-title"><span>02</span> THỜI GIAN NHẬN BÁNH</h2>' +
-              '<div class="cv-grid-2">' +
-                '<div class="cv-field"><label>Ngày ghé nhận</label><select class="cv-select" id="co-pickup-date">' +
-                  '<option value="Hôm nay" ' + (state.pickupDateLabel === 'Hôm nay' ? 'selected' : '') + '>Hôm nay</option>' +
-                  '<option value="Ngày mai" ' + (state.pickupDateLabel === 'Ngày mai' ? 'selected' : '') + '>Ngày mai</option>' +
-                  '<option value="Cuối tuần này" ' + (state.pickupDateLabel === 'Cuối tuần này' ? 'selected' : '') + '>Cuối tuần này</option>' +
-                '</select></div>' +
-                '<div class="cv-field"><label>Khung giờ nhận bánh</label><select class="cv-select" id="co-pickup-slot">' +
-                  '<option value="09:00 – 11:00" ' + (state.pickupSlot === '09:00 – 11:00' ? 'selected' : '') + '>09:00 – 11:00</option>' +
-                  '<option value="15:00 – 17:00" ' + (state.pickupSlot === '15:00 – 17:00' ? 'selected' : '') + '>15:00 – 17:00</option>' +
-                  '<option value="18:00 – 20:30" ' + (state.pickupSlot === '18:00 – 20:30' ? 'selected' : '') + '>18:00 – 20:30</option>' +
-                '</select></div>' +
-              '</div>' +
-            '</section>' +
-            '<section class="checkout-step-card">' +
-              '<h2 class="checkout-step-title"><span>03</span> THÔNG TIN NGƯỜI NHẬN</h2>' +
-              '<div class="cv-grid-2">' +
-                '<div class="cv-field"><label>Họ và tên *</label><input class="cv-input" id="co-name" value="' + esc(state.fullName) + '" required /></div>' +
-                '<div class="cv-field"><label>Số điện thoại *</label><input class="cv-input" id="co-phone" value="' + esc(state.phone) + '" required /></div>' +
-              '</div>' +
-              '<div class="cv-field"><label>Email nhận thông báo đơn bánh</label><input class="cv-input" type="email" id="co-email" value="' + esc(state.email) + '" /></div>' +
-            '</section>' +
-            '<section class="checkout-step-card">' +
-              '<h2 class="checkout-step-title"><span>04</span> PHƯƠNG THỨC THANH TOÁN</h2>' +
-              paymentCardsHtml +
-            '</section>' +
-            '<section class="checkout-step-card">' +
-              '<h2 class="checkout-step-title"><span>05</span> GHI CHÚ CHO CỬA HÀNG</h2>' +
-              '<div class="cv-field" style="margin:0;">' +
-                '<textarea class="cv-textarea" rows="3" id="co-note" placeholder="VD: Đóng gói hộp quà biếu, ghi thiệp chúc Trung thu Đoàn Viên...">' + esc(state.note) + '</textarea>' +
-              '</div>' +
-            '</section>'
-          : '<section class="checkout-step-card">' +
               '<h2 class="checkout-step-title"><span>01</span> THÔNG TIN NGƯỜI NHẬN</h2>' +
               '<div class="cv-grid-2">' +
                 '<div class="cv-field"><label>Họ và tên *</label><input class="cv-input" id="co-name" value="' + esc(state.fullName) + '" required /></div>' +
                 '<div class="cv-field"><label>Số điện thoại *</label><input class="cv-input" id="co-phone" value="' + esc(state.phone) + '" required /></div>' +
               '</div>' +
               '<div class="cv-field"><label>Email nhận thông báo đơn bánh</label><input class="cv-input" type="email" id="co-email" value="' + esc(state.email) + '" /></div>' +
+              '<div class="cv-field" style="margin:0;">' +
+                '<label>Ghi chú cho cửa hàng</label>' +
+                '<textarea class="cv-textarea" rows="2" id="co-note" placeholder="VD: Đóng gói hộp quà biếu, ghi thiệp chúc Trung thu Đoàn Viên...">' + esc(state.note) + '</textarea>' +
+              '</div>' +
+            '</section>' +
+            deliveryMethodSwitchHtml +
+            '<section class="checkout-step-card">' +
+              '<h2 class="checkout-step-title"><span>03</span> CỬA HÀNG NHẬN BÁNH</h2>' +
+              '<div class="checkout-2col-cards">' +
+                '<div class="checkout-option-card ' + (state.pickupStoreCode === 'trang-tien' ? 'is-selected' : '') + '" data-store-pick="trang-tien">' +
+                  '<input type="radio" name="store-pick" ' + (state.pickupStoreCode === 'trang-tien' ? 'checked' : '') + ' />' +
+                  '<div><strong>Cổ Việt — Tràng Tiền</strong><div style="font-size:13px;color:#5c5347;">48 Tràng Tiền, Hoàn Kiếm, Hà Nội<br/>07:00 – 21:30</div></div>' +
+                '</div>' +
+                '<div class="checkout-option-card ' + (state.pickupStoreCode === 'pasteur' ? 'is-selected' : '') + '" data-store-pick="pasteur">' +
+                  '<input type="radio" name="store-pick" ' + (state.pickupStoreCode === 'pasteur' ? 'checked' : '') + ' />' +
+                  '<div><strong>Cổ Việt — Pasteur</strong><div style="font-size:13px;color:#5c5347;">128 Pasteur, Quận 1, TP.HCM<br/>07:00 – 21:30</div></div>' +
+                '</div>' +
+              '</div>' +
             '</section>' +
             '<section class="checkout-step-card">' +
-              '<h2 class="checkout-step-title"><span>02</span> ĐỊA CHỈ GIAO BÁNH</h2>' +
+              '<h2 class="checkout-step-title"><span>04</span> THỜI GIAN NHẬN</h2>' +
+              '<div class="checkout-2col-cards" style="margin-bottom:14px;">' +
+                '<div class="checkout-option-card ' + (state.pickupDateLabel === 'Hôm nay' ? 'is-selected' : '') + '" data-pickup-date="Hôm nay">' +
+                  '<input type="radio" name="pickup-date" ' + (state.pickupDateLabel === 'Hôm nay' ? 'checked' : '') + ' />' +
+                  '<div><strong>Hôm nay</strong><div style="font-size:12.5px;color:#5c5347;">Chuẩn bị bánh tươi trong 45 phút</div></div>' +
+                '</div>' +
+                '<div class="checkout-option-card ' + (state.pickupDateLabel === 'Ngày mai' ? 'is-selected' : '') + '" data-pickup-date="Ngày mai">' +
+                  '<input type="radio" name="pickup-date" ' + (state.pickupDateLabel === 'Ngày mai' ? 'checked' : '') + ' />' +
+                  '<div><strong>Ngày mai</strong><div style="font-size:12.5px;color:#5c5347;">Giữ suất mẻ bánh nướng mới sớm nhất</div></div>' +
+                '</div>' +
+              '</div>' +
+              '<label style="font-size:13px;font-weight:700;display:block;margin-bottom:8px;color:#161210;">Chọn khung giờ ghé nhận</label>' +
+              '<div class="checkout-slot-pills">' +
+                pickupSlots.map(function (slot) {
+                  return '<button type="button" class="checkout-slot-pill ' + (state.pickupSlot === slot ? 'is-active' : '') + '" data-pickup-slot="' + esc(slot) + '">' + esc(slot) + '</button>';
+                }).join('') +
+              '</div>' +
+            '</section>' +
+            '<section class="checkout-step-card">' +
+              '<h2 class="checkout-step-title"><span>05</span> PHƯƠNG THỨC THANH TOÁN</h2>' +
+              paymentCardsHtml +
+            '</section>'
+          : '<section class="checkout-step-card">' +
+              '<h2 class="checkout-step-title"><span>01</span> THÔNG TIN NHẬN HÀNG</h2>' +
               savedAddrBar +
+              '<div class="cv-grid-2">' +
+                '<div class="cv-field"><label>Họ và tên *</label><input class="cv-input" id="co-name" value="' + esc(state.fullName) + '" required /></div>' +
+                '<div class="cv-field"><label>Số điện thoại *</label><input class="cv-input" id="co-phone" value="' + esc(state.phone) + '" required /></div>' +
+              '</div>' +
+              '<div class="cv-field"><label>Email nhận thông báo đơn bánh</label><input class="cv-input" type="email" id="co-email" value="' + esc(state.email) + '" /></div>' +
               '<div class="cv-grid-2">' +
                 '<div class="cv-field"><label>Tỉnh / Thành phố *</label><select class="cv-select" id="co-province">' +
                   '<option value="Hà Nội" ' + (state.province === 'Hà Nội' ? 'selected' : '') + '>Hà Nội</option>' +
@@ -196,9 +217,10 @@
               '<div class="cv-field"><label>Số nhà, tên đường cụ thể *</label><input class="cv-input" id="co-street" value="' + esc(state.street) + '" required placeholder="VD: 24 Lý Thường Kiệt" /></div>' +
               '<div class="cv-field" style="margin:0;">' +
                 '<label>Lời nhắn cho bếp bánh / Nội dung thiệp chúc</label>' +
-                '<textarea class="cv-textarea" rows="3" id="co-note" placeholder="VD: Viết thiệp chúc Trung thu Đoàn Viên giúp mình...">' + esc(state.note) + '</textarea>' +
+                '<textarea class="cv-textarea" rows="2" id="co-note" placeholder="VD: Viết thiệp chúc Trung thu Đoàn Viên giúp mình...">' + esc(state.note) + '</textarea>' +
               '</div>' +
             '</section>' +
+            deliveryMethodSwitchHtml +
             '<section class="checkout-step-card">' +
               '<h2 class="checkout-step-title"><span>03</span> PHƯƠNG THỨC THANH TOÁN</h2>' +
               paymentCardsHtml +
@@ -213,7 +235,10 @@
         '<aside class="checkout-right">' +
           '<div class="cv-card checkout-summary">' +
             '<div class="checkout-summary__head">' +
-              '<h2 style="font-family:var(--font-condensed-black);font-size:24px;margin:0;">ĐƠN HÀNG CỦA BẠN (' + nums.count + ')</h2>' +
+              '<div>' +
+                '<h2 style="font-family:var(--font-condensed-black);margin:0;">ĐƠN HÀNG CỦA BẠN</h2>' +
+                '<div style="font-size:12.5px;color:#6e5648;margin-top:2px;">' + nums.count + ' sản phẩm</div>' +
+              '</div>' +
               '<button type="button" class="checkout-edit-cart-btn" id="btn-edit-cart-drawer">Sửa giỏ hàng</button>' +
             '</div>' +
             '<div style="display:flex;flex-direction:column;gap:12px;margin-bottom:18px;">' +
@@ -234,10 +259,10 @@
             '</div>' +
 
             '<div style="border-top:1px solid #e4ddd4;padding-top:14px;margin-bottom:14px;">' +
-              '<label style="font-size:12.5px;font-weight:700;display:block;margin-bottom:6px;">MÃ ƯU ĐÃI VOUCHER</label>' +
+              '<label style="font-size:12.5px;font-weight:700;display:block;margin-bottom:6px;">MÃ ƯU ĐÃI</label>' +
               '<div style="display:flex;gap:8px;">' +
                 '<input class="cv-input" id="co-voucher-input" placeholder="' + (mode === 'pickup' ? 'Thử mã NHANTAIQUAY' : 'Thử COVIET15, BANMOI30') + '" value="' + esc(state.voucherInput) + '" style="text-transform:uppercase;" />' +
-                '<button type="button" class="cv-btn cv-btn--dark cv-btn--sm" id="btn-apply-voucher" style="height:44px;">ÁP DỤNG</button>' +
+                '<button type="button" class="checkout-voucher-btn" id="btn-apply-voucher">Áp dụng</button>' +
               '</div>' +
               (state.appliedVoucher
                 ? '<div style="margin-top:6px;font-size:12.5px;color:#237443;font-weight:700;">✓ Đã áp dụng mã ' + esc(state.appliedVoucher.code) + ' (-' + fmt(state.appliedVoucher.discountAmount) + ')</div>'
@@ -256,13 +281,21 @@
               '</div>' +
             '</div>' +
 
-            '<button type="button" class="cv-btn cv-btn--primary cv-btn--full" style="margin-top:18px;height:50px;" id="btn-submit-order">' +
-              (mode === 'pickup' ? 'ĐẶT LỊCH NHẬN BÁNH' : 'ĐẶT HÀNG NGAY') +
+            '<button type="button" class="cv-btn cv-btn--primary cv-btn--full checkout-cta-btn" id="btn-submit-order">' +
+              'ĐẶT HÀNG • ' + fmt(nums.grandTotal) +
             '</button>' +
+            '<p class="checkout-cta-note">' +
+              (mode === 'pickup'
+                ? 'Không thu phí giao hàng. Đơn được giữ tại quầy theo khung giờ bạn chọn.'
+                : 'Miễn phí giao hàng cho đơn từ 500.000đ. Thông tin của bạn luôn được bảo mật.') +
+            '</p>' +
           '</div>' +
           '<div class="checkout-support-card">' +
-            '<strong>Cần hỗ trợ đặt hàng?</strong>' +
-            '<p>Gọi ngay <a href="tel:0901234567">0901 234 567</a> (07:00 – 21:30) hoặc nhắn tin trực tiếp với bếp Cổ Việt.</p>' +
+            shieldIconSvg +
+            '<div>' +
+              '<strong>An tâm đặt bánh tại Cổ Việt</strong>' +
+              '<p>Hỗ trợ đổi mới 100% trong 24h nếu bánh gặp sự cố vận chuyển. Hotline: <a href="tel:0901234567">0901 234 567</a>.</p>' +
+            '</div>' +
           '</div>' +
         '</aside>';
 
@@ -272,6 +305,22 @@
           if (Shell && Shell.openCart) Shell.openCart();
         });
       }
+
+      root.querySelectorAll('[data-pickup-date]').forEach(function (card) {
+        card.addEventListener('click', function () {
+          syncInputsToState();
+          state.pickupDateLabel = card.getAttribute('data-pickup-date');
+          renderCheckout();
+        });
+      });
+
+      root.querySelectorAll('[data-pickup-slot]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          syncInputsToState();
+          state.pickupSlot = btn.getAttribute('data-pickup-slot');
+          renderCheckout();
+        });
+      });
 
       function syncInputsToState() {
         const n = document.getElementById('co-name');
@@ -459,41 +508,63 @@
         };
         const payLabel = payLabelMap[order && order.paymentMethod] || 'Thanh toán khi nhận hàng (COD)';
 
+        const shieldSvg =
+          '<svg class="checkout-support-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+            '<path d="M12 2.5L4.5 5.8V11.5C4.5 16.4 7.7 20.8 12 22C16.3 20.8 19.5 16.4 19.5 11.5V5.8L12 2.5Z" stroke="#991d20" stroke-width="1.8" stroke-linejoin="round"/>' +
+            '<path d="M9 12.2L11.1 14.3L15.3 10.1" stroke="#991d20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '</svg>';
+
         root.innerHTML =
           '<nav class="cv-breadcrumb" aria-label="Đường dẫn">' +
             '<a href="./index.html">Trang chủ</a><span>/</span><a href="./thanh-toan.html">Thanh toán</a><span>/</span><span>Xác nhận đơn hàng</span>' +
           '</nav>' +
-          '<h1 class="checkout-figma-title">XÁC NHẬN ĐƠN HÀNG</h1>' +
-          '<p class="checkout-figma-sub">Kiểm tra lại thông tin giao nhận và danh sách bánh trước khi hoàn tất đơn hàng cùng bếp Cổ Việt.</p>' +
+          '<h1 class="checkout-figma-title">ĐƠN HÀNG ĐÃ ĐƯỢC GHI NHẬN</h1>' +
+          '<p class="checkout-figma-sub">Mã đơn hàng: <strong>#' + esc(orderCodeDisplay) + '</strong> &nbsp;•&nbsp; ' + esc(statusText) + '</p>' +
           '<div class="order-stepper" style="justify-content:flex-start;margin-bottom:28px;" aria-label="Tiến trình đặt hàng">' +
             '<div class="order-stepper__step"><span class="order-stepper__num">1</span><span>Giỏ hàng</span></div>' +
             '<span class="order-stepper__arrow">›</span>' +
             '<div class="order-stepper__step"><span class="order-stepper__num">2</span><span>Thanh toán</span></div>' +
             '<span class="order-stepper__arrow">›</span>' +
-            '<div class="order-stepper__step is-current"><span class="order-stepper__num">3</span><span>Xác nhận đơn</span></div>' +
+            '<div class="order-stepper__step is-current"><span class="order-stepper__num">3</span><span>Hoàn tất</span></div>' +
           '</div>' +
 
           '<div class="checkout-grid">' +
             '<div class="checkout-left checkout-left--stack">' +
-              '<section class="checkout-step-card confirm-banner-card">' +
-                '<div class="confirm-banner-card__badge">MÃ ĐƠN #' + esc(orderCodeDisplay) + ' · ' + esc(statusText.toUpperCase()) + '</div>' +
-                '<h2 class="confirm-banner-card__title">Cảm ơn bạn đã chọn Cổ Việt!</h2>' +
-                '<p class="confirm-banner-card__desc">Đơn bánh của bạn đã được chuyển tới bếp thủ công. Vui lòng rà soát lại thông tin dưới đây và nhấn xác nhận để hoàn tất.</p>' +
-              '</section>' +
-
               '<section class="checkout-step-card">' +
-                '<h2 class="checkout-step-title"><span>01</span> THÔNG TIN NHẬN BÁNH &amp; THANH TOÁN</h2>' +
+                '<h2 class="checkout-step-title checkout-step-title--plain">THÔNG TIN NHẬN BÁNH</h2>' +
                 '<div class="confirm-info-grid">' +
                   '<div><span>Người nhận</span><strong>' + esc((order && order.customerName) || 'Nguyễn Thu Hà') + '</strong></div>' +
                   '<div><span>Số điện thoại</span><strong>' + esc((order && order.customerPhone) || '0908 234 567') + '</strong></div>' +
-                  '<div><span>Địa chỉ / Hình thức</span><strong>' + esc((order && order.addressSummary) || '24 Lý Thường Kiệt, Hoàn Kiếm, Hà Nội') + '</strong></div>' +
-                  '<div><span>Thanh toán</span><strong>' + esc(payLabel) + '</strong></div>' +
+                  '<div style="grid-column:1 / -1;"><span>Địa chỉ / Hình thức nhận</span><strong>' + esc((order && order.addressSummary) || '24 Lý Thường Kiệt, Hoàn Kiếm, Hà Nội') + '</strong></div>' +
                 '</div>' +
               '</section>' +
 
               '<section class="checkout-step-card">' +
-                '<h2 class="checkout-step-title"><span>02</span> DANH SÁCH BÁNH ĐÃ CHỌN (' + items.length + ')</h2>' +
-                '<div style="display:flex;flex-direction:column;gap:14px;">' +
+                '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap;">' +
+                  '<h2 class="checkout-step-title checkout-step-title--plain" style="margin:0;">PHƯƠNG THỨC THANH TOÁN</h2>' +
+                  '<span class="confirm-pay-badge">Chưa thanh toán</span>' +
+                '</div>' +
+                '<p style="margin:0;font-size:14.5px;color:#5c5347;">' + esc(payLabel) + '</p>' +
+              '</section>' +
+
+              '<section class="checkout-step-card">' +
+                '<h2 class="checkout-step-title checkout-step-title--plain">TIẾP THEO LÀ GÌ?</h2>' +
+                '<div class="confirm-next-steps">' +
+                  '<div><strong>1. Bếp Cổ Việt xác nhận đơn</strong><span>Chúng mình sẽ gọi hoặc gửi thông báo xác nhận đơn trong vòng 15 phút.</span></div>' +
+                  '<div><strong>2. Chuẩn bị &amp; đóng gói mẻ bánh mới</strong><span>Từng chiếc bánh được xếp ngay ngắn trong hộp quà kèm thiệp chúc (nếu có).</span></div>' +
+                  '<div><strong>3. Giao bánh hoặc giữ tại quầy</strong><span>Bạn có thể theo dõi trạng thái đơn trực tiếp tại mục <a href="./tai-khoan.html?tab=don-hang" style="color:#991d20;font-weight:700;">Tài khoản → Đơn hàng</a>.</span></div>' +
+                '</div>' +
+                '<div style="margin-top:16px;">' +
+                  '<a href="./dat-hang-thanh-cong.html?code=' + encodeURIComponent(orderCodeDisplay) + '" style="color:#991d20;font-weight:700;font-size:13.5px;text-decoration:underline;">Xem biên nhận hoàn tất đơn hàng →</a>' +
+                '</div>' +
+              '</section>' +
+            '</div>' +
+
+            '<aside class="checkout-right">' +
+              '<div class="cv-card checkout-summary">' +
+                '<h2 style="font-family:var(--font-condensed-black);font-size:20px;margin:0 0 4px;">ĐƠN HÀNG CỦA BẠN</h2>' +
+                '<div style="font-size:12.5px;color:#6e5648;margin-bottom:16px;">' + items.length + ' sản phẩm</div>' +
+                '<div style="display:flex;flex-direction:column;gap:12px;margin-bottom:18px;">' +
                   items.map(function (it) {
                     const itemName = it.name || it.productName || it.product_name || 'Bánh thủ công Cổ Việt';
                     const itemPack = it.packLabel || it.pack_label || '1 CÁI';
@@ -501,24 +572,18 @@
                     const itemPrice = it.unitPrice || it.unit_price || 0;
                     const itemImg = it.img || it.image || (App.getProducts()[0] && App.getProducts()[0].img) || '';
                     return (
-                      '<div style="display:flex;gap:14px;align-items:center;padding-bottom:12px;border-bottom:1px solid #efe8de;">' +
-                        '<img src="' + esc(Data.normalizeImgPath(itemImg)) + '" alt="' + esc(itemName) + '" style="width:62px;height:62px;border-radius:12px;object-fit:cover;background:#f4f0ea;" />' +
+                      '<div style="display:flex;gap:12px;align-items:center;">' +
+                        '<img src="' + esc(Data.normalizeImgPath(itemImg)) + '" alt="' + esc(itemName) + '" style="width:52px;height:52px;border-radius:10px;object-fit:cover;background:#f4f0ea;" />' +
                         '<div style="flex:1;min-width:0;">' +
-                          '<div style="font-weight:700;font-size:14.5px;color:#161210;">' + esc(itemName) + '</div>' +
-                          '<div style="font-size:12.5px;color:#6e5648;margin-top:2px;">' + esc(itemPack) + ' × ' + itemQty + '</div>' +
+                          '<div style="font-weight:700;font-size:13.5px;color:#161210;">' + esc(itemName) + '</div>' +
+                          '<div style="font-size:12px;color:#6e5648;">' + esc(itemPack) + ' × ' + itemQty + '</div>' +
                         '</div>' +
-                        '<strong style="font-size:15px;color:#991d20;">' + fmt(itemPrice * itemQty) + '</strong>' +
+                        '<strong style="font-size:13.5px;color:#161210;">' + fmt(itemPrice * itemQty) + '</strong>' +
                       '</div>'
                     );
                   }).join('') +
                 '</div>' +
-              '</section>' +
-            '</div>' +
-
-            '<aside class="checkout-right">' +
-              '<div class="cv-card checkout-summary">' +
-                '<h2 style="font-family:var(--font-condensed-black);font-size:24px;margin:0 0 16px;">TÓM TẮT ĐƠN HÀNG</h2>' +
-                '<div style="display:flex;flex-direction:column;gap:10px;font-size:14px;">' +
+                '<div style="display:flex;flex-direction:column;gap:8px;font-size:14px;border-top:1px solid #e4ddd4;padding-top:14px;">' +
                   '<div style="display:flex;justify-content:space-between;"><span>Tạm tính</span><strong>' + fmt(subtotal) + '</strong></div>' +
                   '<div style="display:flex;justify-content:space-between;"><span>Phí giao hàng</span><strong>' + (shippingFee === 0 ? 'Miễn phí' : fmt(shippingFee)) + '</strong></div>' +
                   (discount > 0 ? '<div style="display:flex;justify-content:space-between;color:#991d20;"><span>Ưu đãi áp dụng</span><strong>-' + fmt(discount) + '</strong></div>' : '') +
@@ -526,12 +591,14 @@
                     '<strong>Tổng thanh toán</strong><strong style="color:#991d20;">' + fmt(grandTotal) + '</strong>' +
                   '</div>' +
                 '</div>' +
-                '<a href="./dat-hang-thanh-cong.html?code=' + encodeURIComponent(orderCodeDisplay) + '" class="cv-btn cv-btn--primary cv-btn--full" style="margin-top:20px;height:50px;">XÁC NHẬN &amp; HOÀN TẤT ĐƠN</a>' +
-                '<a href="./thanh-toan.html" class="cv-btn cv-btn--outline cv-btn--full" style="margin-top:10px;height:46px;">CHỈNH SỬA THÔNG TIN</a>' +
+                '<a href="./san-pham.html" class="cv-btn cv-btn--primary cv-btn--full checkout-cta-btn" style="margin-top:18px;">TIẾP TỤC MUA SẮM</a>' +
               '</div>' +
               '<div class="checkout-support-card">' +
-                '<strong>Cần hỗ trợ thay đổi đơn?</strong>' +
-                '<p>Liên hệ hotline <a href="tel:0901234567">0901 234 567</a> hoặc ghé trang <a href="./lien-he.html">Liên hệ Cổ Việt</a>.</p>' +
+                shieldSvg +
+                '<div>' +
+                  '<strong>Cần hỗ trợ thay đổi đơn?</strong>' +
+                  '<p>Liên hệ hotline <a href="tel:0901234567">0901 234 567</a> hoặc ghé trang <a href="./lien-he.html">Liên hệ Cổ Việt</a>.</p>' +
+                '</div>' +
               '</div>' +
             '</aside>' +
           '</div>';

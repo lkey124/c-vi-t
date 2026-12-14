@@ -78,7 +78,7 @@
               '<span>Tôi đồng ý để Cổ Việt dùng thông tin trên để phản hồi lời nhắn.</span>' +
             '</label>' +
             '<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">' +
-              '<button type="submit" class="cv-btn cv-btn--primary" style="min-width:152px;">Gửi lời nhắn</button>' +
+              '<button type="submit" class="cv-btn cv-btn--primary" style="min-width:152px;text-transform:none;">Gửi lời nhắn</button>' +
               '<span style="font-size:12.5px;color:#6e5648;">* Thông tin cần điền</span>' +
             '</div>' +
           '</form>' +

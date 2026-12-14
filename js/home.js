@@ -85,7 +85,14 @@
 
       if (progressEl) {
         progressEl.style.transition = 'none';
-        progressEl.style.transform = 'scaleX(1)';
+        progressEl.style.transform = 'scaleX(0)';
+        void progressEl.offsetWidth;
+        if (!isHovered) {
+          progressEl.style.transition = 'transform ' + AUTO_MS + 'ms linear';
+          progressEl.style.transform = 'scaleX(1)';
+        } else {
+          progressEl.style.transform = 'scaleX(1)';
+        }
       }
       void prevIdx;
     }
@@ -93,6 +100,13 @@
     function restartAuto() {
       if (autoTimer) clearInterval(autoTimer);
       if (isHovered) return;
+      if (progressEl) {
+        progressEl.style.transition = 'none';
+        progressEl.style.transform = 'scaleX(0)';
+        void progressEl.offsetWidth;
+        progressEl.style.transition = 'transform ' + AUTO_MS + 'ms linear';
+        progressEl.style.transform = 'scaleX(1)';
+      }
       autoTimer = setInterval(function () {
         const nextIdx = (curIndex + 1) % flavors.length;
         switchTo(flavors[nextIdx], true, true);
@@ -105,18 +119,21 @@
         if (nextKey !== flavors[curIndex]) {
           switchTo(nextKey, true, false);
         }
+        btn.blur();
+        isHovered = false;
         restartAuto();
       });
     });
 
-    hero.addEventListener('mouseenter', function () {
+    // Chỉ tạm dừng khi rê chuột trực tiếp lên cụm nút tab (KHÔNG dừng khi chuột đặt trên nền Hero)
+    tabsWrap.addEventListener('mouseenter', function () {
       isHovered = true;
       if (autoTimer) {
         clearInterval(autoTimer);
         autoTimer = null;
       }
     });
-    hero.addEventListener('mouseleave', function () {
+    tabsWrap.addEventListener('mouseleave', function () {
       isHovered = false;
       restartAuto();
     });

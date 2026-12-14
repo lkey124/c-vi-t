@@ -204,25 +204,7 @@
     const mount = document.getElementById('site-footer-mount');
     if (!mount) return;
 
-    const marqueeCycle =
-      '<div class="brand-strip__track">' +
-        '<span class="brand-strip__brand">CỔ VIỆT</span>' +
-        '<span class="brand-strip__sep"></span>' +
-        '<span class="brand-strip__text">TRỌN VỊ TRĂNG RẰM</span>' +
-        '<span class="brand-strip__sep"></span>' +
-        '<span class="brand-strip__text">GÌN GIỮ TINH HOA VIỆT</span>' +
-        '<span class="brand-strip__sep"></span>' +
-        '<span class="brand-strip__text">TRAO GỬI ĐOÀN VIÊN</span>' +
-        '<span class="brand-strip__sep"></span>' +
-      '</div>';
-
     mount.innerHTML =
-      '<div class="brand-strip" data-node-id="1778:7821">' +
-        '<div class="brand-strip__marquee" aria-hidden="false">' +
-          marqueeCycle + marqueeCycle + marqueeCycle + marqueeCycle +
-        '</div>' +
-        '<div class="brand-strip__fade"></div>' +
-      '</div>' +
       '<footer class="site-footer">' +
         '<div class="cv-container">' +
           '<div class="site-footer__grid">' +
@@ -312,6 +294,8 @@
           '</div>'
         : totals.items
             .map(function (it) {
+              const rawPack = String(it.packLabel || 'cái').trim();
+              const unitText = rawPack.replace(/^1\s+/i, '').toLowerCase();
               return (
                 '<div class="cv-cart-item cv-cart-item--figma">' +
                   '<img src="' + esc(Data.normalizeImgPath(it.img)) + '" alt="' + esc(it.name) + '" class="cv-cart-item__img" />' +
@@ -320,7 +304,7 @@
                       '<p class="cv-cart-item__name">' + esc(it.name) + '</p>' +
                       '<button type="button" class="cv-cart-item__del" data-cart-del="' + esc(it.key) + '">Xóa</button>' +
                     '</div>' +
-                    '<div class="cv-cart-item__unit">' + fmt(it.unitPrice) + ' / ' + esc(it.packLabel || 'cái') + '</div>' +
+                    '<div class="cv-cart-item__unit">' + fmt(it.unitPrice) + ' / ' + esc(unitText) + '</div>' +
                     '<div class="cv-cart-item__controls">' +
                       '<span class="cv-cart-item__price">' + fmt(it.unitPrice * it.quantity) + '</span>' +
                       '<div class="cv-qty-pill cv-qty-pill--white">' +
@@ -372,23 +356,15 @@
           '<a href="./thanh-toan.html" class="cv-btn cv-btn--primary cv-btn--full cv-cart-drawer__checkout-btn">' +
             'TIẾN HÀNH THANH TOÁN • ' + fmt(totals.subtotal) +
           '</a>' +
-          '<a href="./nhan-tai-cua-hang.html" class="cv-cart-drawer__pickup-link">Hoặc đặt nhận tại cửa hàng →</a>' +
         '</div>' +
       '</aside>' +
 
-      /* Hộp thoại Tìm kiếm 1016px chuẩn Figma 1292:3642 */
+      /* Hộp thoại Tìm kiếm chuẩn Figma 1292:3642 */
       '<div class="cv-search-modal cv-search-modal--figma ' + (isSearchOpen ? 'is-open' : '') + '" role="dialog" aria-label="Tìm kiếm bánh Cổ Việt" data-node-id="1292:3642">' +
         '<div class="cv-search-modal__top">' +
           '<img src="' + ASSETS.iconSearchDark + '" alt="" width="20" height="20" />' +
-          '<input type="search" id="cv-global-search-input" placeholder="Tìm kiếm vị bánh, nguyên liệu (Matcha, Khoai môn, Hạnh nhân)..." value="' + esc(searchKeyword || '') + '" />' +
+          '<input type="search" id="cv-global-search-input" placeholder="Tìm bánh theo tên hoặc hương vị (VD: trung thu, hạnh nhân, tiramisu...)" value="' + esc(searchKeyword || '') + '" />' +
           '<button type="button" class="cv-search-esc-btn" id="btn-close-search" aria-label="Đóng tìm kiếm">ESC</button>' +
-        '</div>' +
-        '<div class="cv-search-modal__tags cv-search-modal__tags--figma">' +
-          '<button type="button" class="cv-search-tag" data-quick-kw="Bánh trung thu">Bánh trung thu</button>' +
-          '<button type="button" class="cv-search-tag" data-quick-kw="Hạnh nhân">Hạnh nhân</button>' +
-          '<button type="button" class="cv-search-tag" data-quick-kw="Matcha">Matcha trứng muối</button>' +
-          '<button type="button" class="cv-search-tag" data-quick-kw="Socola">Socola</button>' +
-          '<button type="button" class="cv-search-tag" data-quick-kw="Khoai môn">Khoai môn</button>' +
         '</div>' +
         '<div class="cv-search-list" id="cv-global-search-results">' + searchCardsHtml + '</div>' +
       '</div>' +

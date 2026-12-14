@@ -79,7 +79,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: center bottom;
 }
 
 .hero-cv__vignette {
@@ -97,7 +97,7 @@
   flex-direction: column;
   justify-content: space-between;
   padding-top: 48px;
-  padding-bottom: 24px;
+  padding-bottom: 18px;
   min-height: 704px;
 }
 
@@ -279,11 +279,12 @@
   left: 145%;
 }
 
-/* Thanh chọn vị bánh (Matcha / Khoai môn / Mè đen) */
+/* Thanh chọn vị bánh (Matcha / Khoai môn / Mè đen) sát mép thớt gỗ chuẩn Figma */
 .hero-cv__tabs-wrap {
   display: flex;
   justify-content: flex-end;
-  padding-top: 16px;
+  padding-top: 0;
+  margin-top: -10px;
 }
 
 .hero-cv__tabs {
@@ -291,12 +292,24 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  padding-bottom: 6px;
+  padding-bottom: 8px;
+}
+
+.hero-cv__tabs::before {
+  content: '';
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background-color: rgba(255, 242, 222, 0.24);
+  pointer-events: none;
 }
 
 .hero-cv__flavor-tab {
   min-width: 138px;
-  height: 48px;
+  height: 46px;
   padding: 0 14px;
   border: none;
   background: transparent;
@@ -304,7 +317,7 @@
   font-weight: 700;
   font-size: 18px;
   line-height: 26px;
-  color: rgba(255, 242, 222, 0.82);
+  color: rgba(255, 242, 222, 0.78);
   cursor: pointer;
   transition: color 0.22s ease, transform 0.2s ease;
 }
@@ -312,6 +325,15 @@
 .hero-cv__flavor-tab:hover {
   color: #ffffff;
   transform: translateY(-1px);
+}
+
+.hero-cv__flavor-tab:focus {
+  outline: none;
+}
+
+.hero-cv__flavor-tab:focus-visible {
+  outline: 2px solid rgba(255, 205, 130, 0.7);
+  outline-offset: 2px;
 }
 
 .hero-cv__flavor-tab.is-active {
@@ -2705,11 +2727,86 @@
   margin-top: 4px;
 }
 
-.about-gift-cta {
+.about-motto {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--brand-red);
+  margin: 16px 0 0;
+}
+
+.about-copy {
+  font-size: 15.5px;
+  line-height: 1.72;
+  color: var(--text-secondary);
+  margin: 0 0 14px;
+}
+
+.about-section-title {
+  font-family: var(--font-condensed-black);
+  font-size: clamp(32px, 3.6vw, 44px);
+  line-height: 1.1;
+  color: #161210;
+  margin: 0 0 24px;
+}
+
+.about-pillar-card--cream {
+  background: #f8f5ee;
+  border: 1px solid #ebe3d7;
+  border-radius: 20px;
+  padding: 28px 24px;
+}
+
+.about-dark-title {
+  font-family: var(--font-condensed-black);
+  font-size: clamp(34px, 4vw, 48px);
+  line-height: 1.08;
+  color: #ffffff;
+  margin: 0 0 28px;
+}
+
+.about-dark-steps {
   display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 22px;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.about-dark-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.about-dark-step__num {
+  font-family: var(--font-condensed-black);
+  font-size: 20px;
+  line-height: 1.25;
+  color: #ffcd82;
+  min-width: 30px;
+  flex-shrink: 0;
+}
+
+.about-dark-step strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.about-dark-step p {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #d6cbc0;
+  margin: 0;
+}
+
+.about-gift-cta {
+  display: inline-flex;
+  margin-top: 20px;
+  text-transform: none;
+  border-radius: 9999px;
+  padding: 0 28px;
+  height: 48px;
 }
 
 /* --- 8B. LIÊN HỆ (1245:2928) --- */
@@ -2757,14 +2854,133 @@
 }
 
 .contact-tabs--figma {
-  margin-bottom: 0;
+  display: flex;
+  flex-wrap: nowrap;
   gap: 6px;
+  margin: 18px 0 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.contact-tabs--figma::-webkit-scrollbar {
+  display: none;
 }
 
 .contact-tabs--figma .contact-tab {
   padding: 0 11px;
+  height: 36px;
   font-size: 12.5px;
   white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.contact-hero-desc {
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin: 0;
+  max-width: 520px;
+}
+
+.contact-form-card__title {
+  font-family: var(--font-condensed-black);
+  font-size: 28px;
+  color: #161210;
+  margin: 0 0 6px;
+}
+
+.contact-form-card__sub {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 0 0 22px;
+}
+
+.contact-side-crimson__eyebrow {
+  display: block;
+  font-family: var(--font-condensed-black);
+  font-size: 12px;
+  letter-spacing: 1.2px;
+  color: #ffcd82;
+  margin-bottom: 10px;
+}
+
+.contact-side-crimson__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 22px;
+  border-radius: 9999px;
+  background: #ffffff;
+  color: var(--brand-red);
+  font-size: 13.5px;
+  font-weight: 700;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.contact-side-crimson__btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+.contact-side-hours__label {
+  display: block;
+  font-family: var(--font-condensed-black);
+  font-size: 12.5px;
+  letter-spacing: 1px;
+  color: var(--brand-red);
+  margin-bottom: 6px;
+}
+
+.contact-side-hours strong {
+  display: block;
+  font-family: var(--font-condensed-black);
+  font-size: 32px;
+  line-height: 1.1;
+  color: #161210;
+  margin-bottom: 8px;
+}
+
+.contact-side-note strong {
+  display: block;
+  font-family: var(--font-condensed-black);
+  font-size: 14px;
+  letter-spacing: 0.6px;
+  color: #161210;
+  margin-bottom: 6px;
+}
+
+.contact-store-card__eyebrow {
+  display: inline-block;
+  font-family: var(--font-condensed-black);
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--brand-red);
+  margin-bottom: 8px;
+}
+
+.contact-store-card__hours {
+  font-weight: 700;
+  color: #161210 !important;
+  margin-bottom: 16px !important;
+}
+
+.contact-store-card__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--brand-red);
+  color: var(--brand-red);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.contact-store-card__btn:hover {
+  background: var(--brand-red);
+  color: #ffffff;
 }
 
 .contact-body-band {
@@ -2942,10 +3158,50 @@
 }
 
 .contact-cta-band {
-  background: var(--brand-red);
-  color: #ffffff;
+  background: #ffffff;
   padding: 56px 0;
   text-align: center;
+}
+
+.contact-cta-banner {
+  background: var(--brand-red);
+  color: #ffffff;
+  border-radius: 24px;
+  padding: 56px 32px;
+  box-shadow: 0 14px 32px rgba(153, 29, 32, 0.18);
+}
+
+.contact-cta-banner h2 {
+  font-family: var(--font-condensed-black);
+  font-size: clamp(32px, 3.8vw, 46px);
+  margin: 0 0 12px;
+  color: #ffffff;
+}
+
+.contact-cta-banner p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 0 0 24px;
+}
+
+.contact-cta-banner__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  padding: 0 28px;
+  border-radius: 9999px;
+  background: #ffffff;
+  color: var(--brand-red);
+  font-size: 14px;
+  font-weight: 700;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.contact-cta-banner__btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 }
 
 .contact-cta-inner {
@@ -3030,21 +3286,92 @@
   color: #161210;
   margin: 0 0 18px;
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 10px;
 }
 
 .checkout-step-title span {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--brand-red);
-  color: #ffffff;
-  font-size: 13px;
+  font-family: var(--font-condensed-black);
+  font-size: 20px;
+  color: #161210;
   flex-shrink: 0;
+}
+
+.checkout-step-title--plain {
+  gap: 0;
+}
+
+.checkout-2col-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.checkout-2col-cards .checkout-option-card {
+  margin-bottom: 0;
+  height: 100%;
+}
+
+.checkout-method-card {
+  text-decoration: none;
+  color: inherit;
+}
+
+.checkout-slot-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.checkout-slot-pill {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--border-stone);
+  background: #ffffff;
+  color: var(--text-primary);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.checkout-slot-pill.is-active {
+  background: var(--brand-red);
+  border-color: var(--brand-red);
+  color: #ffffff;
+}
+
+.checkout-voucher-btn {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 8px;
+  border: 1px solid #e6d5c4;
+  background: #f6efe5;
+  color: var(--brand-red);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.checkout-voucher-btn:hover {
+  background: #efe3d2;
+}
+
+.checkout-cta-btn {
+  margin-top: 18px;
+  height: 50px;
+  border-radius: 10px;
+  text-transform: none;
+}
+
+.checkout-cta-note {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text-muted);
+  text-align: center;
 }
 
 .checkout-summary__head {
@@ -3082,6 +3409,50 @@
   font-size: 13.5px;
   line-height: 1.6;
   color: var(--text-secondary);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.checkout-support-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.checkout-support-card p {
+  margin: 0;
+}
+
+.confirm-pay-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 9999px;
+  background: #fdeeee;
+  color: var(--brand-red);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.confirm-next-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.confirm-next-steps strong {
+  display: block;
+  font-size: 14px;
+  color: #161210;
+  margin-bottom: 2px;
+}
+
+.confirm-next-steps span {
+  display: block;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.55;
 }
 
 .checkout-support-card strong {
@@ -3148,6 +3519,15 @@
 /* --- 8D. TÀI KHOẢN CỦA TÔI (1245:4803) --- */
 .account-head-title--crimson {
   color: var(--brand-red);
+  text-transform: none;
+  font-family: var(--font-editorial);
+  font-weight: 800;
+  font-size: clamp(32px, 3.6vw, 42px);
+}
+
+.account-greeting--muted {
+  color: var(--text-muted);
+  font-weight: 500;
 }
 
 .acc-gender-pills {
@@ -3231,10 +3611,6 @@
   gap: 4px;
 }
 
-.acc-summary-card__link::after {
-  content: '→';
-}
-
 .acc-summary-card__link:hover {
   text-decoration: underline;
 }
@@ -3264,7 +3640,12 @@
   .checkout-step-card {
     padding: 20px 18px;
   }
+  .checkout-2col-cards,
   .confirm-info-grid {
     grid-template-columns: 1fr;
+  }
+  .contact-cta-banner {
+    padding: 36px 20px;
+    border-radius: 18px;
   }
 }
