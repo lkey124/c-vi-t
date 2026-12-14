@@ -64,12 +64,33 @@
   }
 }
 
-/* ---------- HEADER CHÍNH (#991d20) — CỐ ĐỊNH KHI CUỘN TRANG ---------- */
+/* ---------- HEADER CHÍNH (#991d20) — CỐ ĐỊNH & GIỮ CHỖ SẴN 81PX CHỐNG GIỰT CLS ---------- */
 #site-header-mount {
   position: sticky;
   top: 0;
   z-index: 200;
   width: 100%;
+  min-height: 81px;
+  background-color: var(--brand-red);
+  view-transition-name: cv-site-header;
+}
+
+#site-footer-mount {
+  min-height: 280px;
+  background-color: var(--espresso-950);
+}
+
+main {
+  min-height: calc(100vh - 81px);
+}
+
+@media (max-width: 640px) {
+  #site-header-mount {
+    min-height: 65px;
+  }
+  main {
+    min-height: calc(100vh - 65px);
+  }
 }
 
 .site-header {
