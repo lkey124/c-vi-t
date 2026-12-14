@@ -462,8 +462,16 @@
           grandTotal: finalNums.grandTotal,
         });
 
-        window.location.href =
-          './xac-nhan-don-hang.html?code=' + encodeURIComponent(placed.orderCode);
+        // Phân nhánh tùy phương thức thanh toán:
+        // - Chuyển khoản VietQR -> sang trang hiển thị Mã QR & thông tin chuyển khoản
+        // - COD / Thanh toán tại cửa hàng -> hiện ngay trang ĐẶT HÀNG THÀNH CÔNG!
+        if (state.paymentMethod === 'bank') {
+          window.location.href =
+            './xac-nhan-don-hang.html?code=' + encodeURIComponent(placed.orderCode);
+        } else {
+          window.location.href =
+            './dat-hang-thanh-cong.html?code=' + encodeURIComponent(placed.orderCode);
+        }
       });
     }
 
@@ -478,11 +486,26 @@
     const type = root.getAttribute('data-status-type') || 'pending';
     const params = new URLSearchParams(window.location.search);
     const codeParam = params.get('code');
+    const isPaidParam = params.get('paid') === '1';
 
     function draw(order) {
       const isPending = type === 'pending';
       const orderCodeDisplay = order && order.orderCode ? order.orderCode : 'CV-001248';
-      const statusText = isPending ? 'Chờ bếp xác nhận · trong 15 phút' : 'Chờ xác nhận';
+      const payMethod = (order && (order.paymentMethod || order.payment_method)) || 'cod';
+      const deliveryMethod = (order && (order.deliveryMethod || order.delivery_method)) || 'delivery';
+      const isBank = payMethod === 'bank';
+      const isPickup = deliveryMethod === 'pickup';
+
+      let statusText = 'Chờ bếp xác nhận · trong 15 phút';
+      if (isPending) {
+        statusText = isBank ? 'Chờ thanh toán chuyển khoản VietQR' : 'Chờ bếp xác nhận · trong 15 phút';
+      } else if (isPaidParam || (isBank && !isPending)) {
+        statusText = 'Đã ghi nhận chuyển khoản · Đang đối soát';
+      } else if (isPickup) {
+        statusText = 'Đã ghi nhận lịch nhận tại cửa hàng';
+      } else {
+        statusText = 'Thanh toán khi nhận bánh (COD) · Chờ bếp xác nhận';
+      }
 
       if (isPending) {
         const items =
@@ -502,11 +525,19 @@
         const discount = order ? (order.discount || order.discountAmount || order.discount_amount || 0) : 0;
         const grandTotal = order && order.grandTotal ? order.grandTotal : Math.max(0, subtotal + shippingFee - discount);
         const payLabelMap = {
-          cod: 'Thanh toán khi nhận hàng (COD)',
+          cod: isPickup ? 'Thanh toán tại cửa hàng khi nhận bánh' : 'Thanh toán khi nhận hàng (COD)',
           bank: 'Chuyển khoản ngân hàng VietQR',
           ewallet: 'Ví điện tử MoMo / VNPay-QR',
         };
-        const payLabel = payLabelMap[order && order.paymentMethod] || 'Thanh toán khi nhận hàng (COD)';
+        const payLabel = payLabelMap[payMethod] || 'Thanh toán khi nhận hàng (COD)';
+        const transferNote = 'COVIET ' + orderCodeDisplay;
+        const qrUrl =
+          'https://img.vietqr.io/image/VCB-1028889999-compact2.png?amount=' +
+          Math.round(grandTotal) +
+          '&addInfo=' +
+          encodeURIComponent(transferNote) +
+          '&accountName=' +
+          encodeURIComponent('TIEM BANH CO VIET');
 
         const shieldSvg =
           '<svg class="checkout-support-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
@@ -514,11 +545,28 @@
             '<path d="M9 12.2L11.1 14.3L15.3 10.1" stroke="#991d20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
           '</svg>';
 
+        const bankTransferBlock = isBank
+          ? '<div class="vietqr-box">' +
+              '<div class="vietqr-box__qr">' +
+                '<img src="' + esc(qrUrl) + '" alt="Mã QR chuyển khoản VietQR Cổ Việt" loading="eager" />' +
+                '<span>Quét mã bằng ứng dụng Ngân hàng / Ví điện tử</span>' +
+              '</div>' +
+              '<div class="vietqr-box__details">' +
+                '<div class="vietqr-row"><span>Ngân hàng</span><strong>Vietcombank — CN Hoàn Kiếm</strong></div>' +
+                '<div class="vietqr-row"><span>Chủ tài khoản</span><strong>TIỆM BÁNH CỔ VIỆT</strong></div>' +
+                '<div class="vietqr-row"><span>Số tài khoản</span><div><strong>1028 889 999</strong> <button type="button" class="vietqr-copy-btn" data-copy-val="1028889999">Sao chép</button></div></div>' +
+                '<div class="vietqr-row"><span>Số tiền</span><div><strong style="color:#991d20;">' + fmt(grandTotal) + '</strong> <button type="button" class="vietqr-copy-btn" data-copy-val="' + Math.round(grandTotal) + '">Sao chép</button></div></div>' +
+                '<div class="vietqr-row"><span>Nội dung CK</span><div><strong style="color:#991d20;">' + esc(transferNote) + '</strong> <button type="button" class="vietqr-copy-btn" data-copy-val="' + esc(transferNote) + '">Sao chép</button></div></div>' +
+                '<a href="./dat-hang-thanh-cong.html?code=' + encodeURIComponent(orderCodeDisplay) + '&paid=1" class="cv-btn cv-btn--primary cv-btn--full checkout-cta-btn" style="margin-top:14px;">TÔI ĐÃ CHUYỂN KHOẢN — XÁC NHẬN ĐẶT HÀNG</a>' +
+              '</div>' +
+            '</div>'
+          : '';
+
         root.innerHTML =
           '<nav class="cv-breadcrumb" aria-label="Đường dẫn">' +
             '<a href="./index.html">Trang chủ</a><span>/</span><a href="./thanh-toan.html">Thanh toán</a><span>/</span><span>Xác nhận đơn hàng</span>' +
           '</nav>' +
-          '<h1 class="checkout-figma-title">ĐƠN HÀNG ĐÃ ĐƯỢC GHI NHẬN</h1>' +
+          '<h1 class="checkout-figma-title">' + (isBank ? 'CHUYỂN KHOẢN ĐỂ HOÀN TẤT ĐƠN' : 'ĐƠN HÀNG ĐÃ ĐƯỢC GHI NHẬN') + '</h1>' +
           '<p class="checkout-figma-sub">Mã đơn hàng: <strong>#' + esc(orderCodeDisplay) + '</strong> &nbsp;•&nbsp; ' + esc(statusText) + '</p>' +
           '<div class="order-stepper" style="justify-content:flex-start;margin-bottom:28px;" aria-label="Tiến trình đặt hàng">' +
             '<div class="order-stepper__step"><span class="order-stepper__num">1</span><span>Giỏ hàng</span></div>' +
@@ -531,6 +579,15 @@
           '<div class="checkout-grid">' +
             '<div class="checkout-left checkout-left--stack">' +
               '<section class="checkout-step-card">' +
+                '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap;">' +
+                  '<h2 class="checkout-step-title checkout-step-title--plain" style="margin:0;">PHƯƠNG THỨC THANH TOÁN</h2>' +
+                  '<span class="confirm-pay-badge">' + (isBank ? 'Chờ chuyển khoản' : 'Chưa thanh toán') + '</span>' +
+                '</div>' +
+                '<p style="margin:0;font-size:14.5px;color:#5c5347;">' + esc(payLabel) + '</p>' +
+                bankTransferBlock +
+              '</section>' +
+
+              '<section class="checkout-step-card">' +
                 '<h2 class="checkout-step-title checkout-step-title--plain">THÔNG TIN NHẬN BÁNH</h2>' +
                 '<div class="confirm-info-grid">' +
                   '<div><span>Người nhận</span><strong>' + esc((order && order.customerName) || 'Nguyễn Thu Hà') + '</strong></div>' +
@@ -540,22 +597,11 @@
               '</section>' +
 
               '<section class="checkout-step-card">' +
-                '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap;">' +
-                  '<h2 class="checkout-step-title checkout-step-title--plain" style="margin:0;">PHƯƠNG THỨC THANH TOÁN</h2>' +
-                  '<span class="confirm-pay-badge">Chưa thanh toán</span>' +
-                '</div>' +
-                '<p style="margin:0;font-size:14.5px;color:#5c5347;">' + esc(payLabel) + '</p>' +
-              '</section>' +
-
-              '<section class="checkout-step-card">' +
                 '<h2 class="checkout-step-title checkout-step-title--plain">TIẾP THEO LÀ GÌ?</h2>' +
                 '<div class="confirm-next-steps">' +
-                  '<div><strong>1. Bếp Cổ Việt xác nhận đơn</strong><span>Chúng mình sẽ gọi hoặc gửi thông báo xác nhận đơn trong vòng 15 phút.</span></div>' +
+                  '<div><strong>1. ' + (isBank ? 'Quét mã VietQR &amp; xác nhận chuyển khoản' : 'Bếp Cổ Việt xác nhận đơn') + '</strong><span>' + (isBank ? 'Hệ thống tự động đối soát theo nội dung ' + esc(transferNote) + ' ngay khi bạn chuyển khoản.' : 'Chúng mình sẽ gọi hoặc gửi thông báo xác nhận đơn trong vòng 15 phút.') + '</span></div>' +
                   '<div><strong>2. Chuẩn bị &amp; đóng gói mẻ bánh mới</strong><span>Từng chiếc bánh được xếp ngay ngắn trong hộp quà kèm thiệp chúc (nếu có).</span></div>' +
                   '<div><strong>3. Giao bánh hoặc giữ tại quầy</strong><span>Bạn có thể theo dõi trạng thái đơn trực tiếp tại mục <a href="./tai-khoan.html?tab=don-hang" style="color:#991d20;font-weight:700;">Tài khoản → Đơn hàng</a>.</span></div>' +
-                '</div>' +
-                '<div style="margin-top:16px;">' +
-                  '<a href="./dat-hang-thanh-cong.html?code=' + encodeURIComponent(orderCodeDisplay) + '" style="color:#991d20;font-weight:700;font-size:13.5px;text-decoration:underline;">Xem biên nhận hoàn tất đơn hàng →</a>' +
                 '</div>' +
               '</section>' +
             '</div>' +
@@ -591,19 +637,38 @@
                     '<strong>Tổng thanh toán</strong><strong style="color:#991d20;">' + fmt(grandTotal) + '</strong>' +
                   '</div>' +
                 '</div>' +
-                '<a href="./san-pham.html" class="cv-btn cv-btn--primary cv-btn--full checkout-cta-btn" style="margin-top:18px;">TIẾP TỤC MUA SẮM</a>' +
+                (isBank
+                  ? '<a href="./dat-hang-thanh-cong.html?code=' + encodeURIComponent(orderCodeDisplay) + '&paid=1" class="cv-btn cv-btn--primary cv-btn--full checkout-cta-btn" style="margin-top:18px;">TÔI ĐÃ CHUYỂN KHOẢN</a>'
+                  : '<a href="./san-pham.html" class="cv-btn cv-btn--primary cv-btn--full checkout-cta-btn" style="margin-top:18px;">TIẾP TỤC MUA SẮM</a>') +
               '</div>' +
               '<div class="checkout-support-card">' +
                 shieldSvg +
                 '<div>' +
-                  '<strong>Cần hỗ trợ thay đổi đơn?</strong>' +
+                  '<strong>Cần hỗ trợ thanh toán?</strong>' +
                   '<p>Liên hệ hotline <a href="tel:0901234567">0901 234 567</a> hoặc ghé trang <a href="./lien-he.html">Liên hệ Cổ Việt</a>.</p>' +
                 '</div>' +
               '</div>' +
             '</aside>' +
           '</div>';
+
+        root.querySelectorAll('[data-copy-val]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const val = btn.getAttribute('data-copy-val');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(val).catch(function () {});
+            }
+            Shell.showToast('Đã sao chép: ' + val);
+          });
+        });
         return;
       }
+
+      const successDescHtml =
+        isPaidParam || isBank
+          ? 'Cảm ơn bạn đã chọn Cổ Việt!<br/>Hệ thống đã ghi nhận chuyển khoản VietQR và đang đối soát để chuẩn bị mẻ bánh mới.'
+          : isPickup
+            ? 'Cảm ơn bạn đã chọn Cổ Việt!<br/>Đơn đặt hẹn nhận tại cửa hàng đã được xác nhận — bánh sẽ sẵn sàng theo khung giờ bạn chọn.'
+            : 'Cảm ơn bạn đã chọn Cổ Việt!<br/>Đơn hàng thanh toán khi nhận (COD) đã được ghi nhận và bếp đang chuẩn bị giao tới bạn.';
 
       root.innerHTML =
         '<nav class="cv-breadcrumb" aria-label="Đường dẫn">' +
@@ -611,7 +676,7 @@
           '<span>/</span>' +
           '<a href="./thanh-toan.html">Thanh toán</a>' +
           '<span>/</span>' +
-          '<span>' + (isPending ? 'Xác nhận đơn hàng' : 'Hoàn tất') + '</span>' +
+          '<span>Hoàn tất</span>' +
         '</nav>' +
 
         '<div class="order-stepper" aria-label="Tiến trình đặt hàng">' +
@@ -631,13 +696,8 @@
             '</svg>' +
           '</div>' +
 
-          '<h1 class="order-confirm-card__title">' +
-            (isPending ? 'ĐƠN HÀNG ĐANG CHỜ XÁC NHẬN' : 'ĐẶT HÀNG THÀNH CÔNG!') +
-          '</h1>' +
-          '<p class="order-confirm-card__desc">' +
-            'Cảm ơn bạn đã chọn Cổ Việt!<br/>' +
-            'Đơn hàng đã được ghi nhận và đang chờ cửa hàng xác nhận.' +
-          '</p>' +
+          '<h1 class="order-confirm-card__title">ĐẶT HÀNG THÀNH CÔNG!</h1>' +
+          '<p class="order-confirm-card__desc">' + successDescHtml + '</p>' +
           '<div class="order-confirm-card__code">' +
             'Mã đơn: <strong>#' + esc(orderCodeDisplay) + '</strong> &nbsp;•&nbsp; ' + esc(statusText) +
           '</div>' +
@@ -646,15 +706,14 @@
             ? '<div class="order-confirm-card__receipt">' +
                 '<div><span>Người nhận</span><strong>' + esc(order.customerName) + ' · ' + esc(order.customerPhone || '') + '</strong></div>' +
                 '<div><span>Hình thức</span><strong>' + esc(order.addressSummary || 'Giao tiêu chuẩn Cổ Việt') + '</strong></div>' +
+                '<div><span>Thanh toán</span><strong>' + esc(isBank ? 'Chuyển khoản VietQR' : isPickup ? 'Thanh toán tại cửa hàng' : 'Thanh toán khi nhận (COD)') + '</strong></div>' +
                 '<div><span>Tổng thanh toán</span><strong style="color:#991d20;">' + fmt(order.grandTotal || 0) + '</strong></div>' +
               '</div>'
             : '') +
         '</section>' +
 
         '<div class="order-confirm-actions">' +
-          (isPending
-            ? '<a href="./dat-hang-thanh-cong.html?code=' + encodeURIComponent(orderCodeDisplay) + '" class="cv-btn cv-btn--primary order-confirm-btn">XÁC NHẬN CHI TIẾT ĐƠN</a>'
-            : '<a href="./san-pham.html" class="cv-btn cv-btn--primary order-confirm-btn cv-magnetic-btn">TIẾP TỤC MUA SẮM</a>') +
+          '<a href="./san-pham.html" class="cv-btn cv-btn--primary order-confirm-btn cv-magnetic-btn">TIẾP TỤC MUA SẮM</a>' +
           '<a href="./index.html" class="cv-btn cv-btn--outline order-confirm-btn">VỀ TRANG CHỦ</a>' +
           '<a href="./tai-khoan.html?tab=don-hang" class="cv-btn cv-btn--ghost order-confirm-btn">THEO DÕI ĐƠN HÀNG</a>' +
         '</div>' +
