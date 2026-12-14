@@ -229,8 +229,8 @@
             '<div>' +
               '<h3 class="site-footer__col-title">HỆ THỐNG CỬA HÀNG</h3>' +
               '<ul class="site-footer__links">' +
-                '<li><strong style="color:#fff;">Hà Nội · Tràng Tiền</strong><br/>48 Tràng Tiền, Hoàn Kiếm, Hà Nội</li>' +
-                '<li><strong style="color:#fff;">TP. Hồ Chí Minh · Pasteur</strong><br/>128 Pasteur, Quận 1, TP.HCM</li>' +
+                '<li><button type="button" class="site-footer__store-btn" data-open-map="trang-tien"><strong>Hà Nội · Tràng Tiền</strong><span>48 Tràng Tiền, Hoàn Kiếm, Hà Nội</span></button></li>' +
+                '<li><button type="button" class="site-footer__store-btn" data-open-map="pasteur"><strong>TP. Hồ Chí Minh · Pasteur</strong><span>128 Pasteur, Quận 1, TP.HCM</span></button></li>' +
                 '<li><a href="./nhan-tai-cua-hang.html" class="site-footer__pickup-cta">Đặt nhận tại quầy</a></li>' +
               '</ul>' +
             '</div>' +
@@ -508,13 +508,96 @@
     }
   }
 
+  const STORE_MAPS = {
+    'trang-tien': {
+      key: 'trang-tien',
+      label: 'Hà Nội · Tràng Tiền',
+      title: 'Cổ Việt — Tràng Tiền (Hà Nội)',
+      address: '48 Tràng Tiền, Quận Hoàn Kiếm, Hà Nội',
+      hours: 'Mở cửa hàng ngày: 7:00 – 21:30 · Hotline: 0901 234 567',
+      embedUrl: 'https://maps.google.com/maps?q=48+Trang+Tien,+Hoan+Kiem,+Ha+Noi&t=&z=16&ie=UTF8&iwloc=&output=embed',
+      externalUrl: 'https://www.google.com/maps/search/?api=1&query=48+Tr%C3%A0ng+Ti%E1%BB%81n,+Ho%C3%A0n+Ki%E1%BA%BFm,+H%C3%A0+N%E1%BB%99i',
+    },
+    pasteur: {
+      key: 'pasteur',
+      label: 'TP.HCM · Pasteur',
+      title: 'Cổ Việt — Pasteur (TP. Hồ Chí Minh)',
+      address: '128 Pasteur, Quận 1, TP. Hồ Chí Minh',
+      hours: 'Mở cửa hàng ngày: 7:00 – 21:30 · Hotline: 0901 234 567',
+      embedUrl: 'https://maps.google.com/maps?q=128+Pasteur,+Quan+1,+Ho+Chi+Minh&t=&z=16&ie=UTF8&iwloc=&output=embed',
+      externalUrl: 'https://www.google.com/maps/search/?api=1&query=128+Pasteur,+Qu%E1%BA%ADn+1,+TP.+H%E1%BB%93+Ch%C3%AD+Minh',
+    },
+  };
+
+  function closeStoreMap() {
+    const existing = document.getElementById('cv-store-map-root');
+    if (existing) existing.remove();
+  }
+
+  function openStoreMap(storeKey) {
+    const store = STORE_MAPS[storeKey] || STORE_MAPS['trang-tien'];
+    closeStoreMap();
+
+    const root = document.createElement('div');
+    root.id = 'cv-store-map-root';
+    root.className = 'cv-map-overlay';
+    root.setAttribute('role', 'dialog');
+    root.setAttribute('aria-label', 'Bản đồ cửa hàng ' + store.title);
+    root.innerHTML =
+      '<div class="cv-map-modal">' +
+        '<div class="cv-map-modal__head">' +
+          '<div>' +
+            '<span class="cv-map-modal__eyebrow">HỆ THỐNG CỬA HÀNG CỔ VIỆT</span>' +
+            '<h3>' + esc(store.title) + '</h3>' +
+            '<p>' + esc(store.address) + ' · ' + esc(store.hours) + '</p>' +
+          '</div>' +
+          '<button type="button" class="cv-cart-drawer__close-round" id="btn-close-store-map" aria-label="Đóng bản đồ">✕</button>' +
+        '</div>' +
+        '<div class="cv-map-modal__tabs">' +
+          '<button type="button" class="cv-map-tab ' + (store.key === 'trang-tien' ? 'is-active' : '') + '" data-switch-map="trang-tien">Hà Nội · 48 Tràng Tiền</button>' +
+          '<button type="button" class="cv-map-tab ' + (store.key === 'pasteur' ? 'is-active' : '') + '" data-switch-map="pasteur">TP.HCM · 128 Pasteur</button>' +
+        '</div>' +
+        '<div class="cv-map-modal__frame-wrap">' +
+          '<iframe src="' + esc(store.embedUrl) + '" title="' + esc(store.title) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>' +
+        '</div>' +
+        '<div class="cv-map-modal__foot">' +
+          '<a href="./nhan-tai-cua-hang.html" class="cv-btn cv-btn--outline cv-btn--sm">Đặt nhận tại quầy</a>' +
+          '<a href="' + esc(store.externalUrl) + '" target="_blank" rel="noopener noreferrer" class="cv-btn cv-btn--primary cv-btn--sm">Mở Google Maps chỉ đường ↗</a>' +
+        '</div>' +
+      '</div>';
+
+    document.body.appendChild(root);
+
+    root.addEventListener('click', function (e) {
+      if (e.target === root) closeStoreMap();
+    });
+    const closeBtn = document.getElementById('btn-close-store-map');
+    if (closeBtn) closeBtn.addEventListener('click', closeStoreMap);
+    root.querySelectorAll('[data-switch-map]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        openStoreMap(b.getAttribute('data-switch-map'));
+      });
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    const trigger = e.target && e.target.closest ? e.target.closest('[data-open-map]') : null;
+    if (trigger) {
+      e.preventDefault();
+      openStoreMap(trigger.getAttribute('data-open-map'));
+    }
+  });
+
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && (isCartOpen || isSearchOpen || isExploreOpen)) {
-      isCartOpen = false;
-      isSearchOpen = false;
-      isExploreOpen = false;
-      renderHeader();
-      renderOverlays();
+    if (e.key === 'Escape') {
+      closeStoreMap();
+      if (isCartOpen || isSearchOpen || isExploreOpen) {
+        isCartOpen = false;
+        isSearchOpen = false;
+        isExploreOpen = false;
+        renderHeader();
+        renderOverlays();
+      }
     }
   });
 
@@ -561,6 +644,7 @@
     renderBrandLogo: renderBrandLogo,
     openCart: openCart,
     openSearch: openSearch,
+    openStoreMap: openStoreMap,
     showToast: showToast,
   };
 
