@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Đặt Nhận Tại Cửa Hàng — CỔ VIỆT</title>
+    <title>Nhận Tại Cửa Hàng — CỔ VIỆT</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -20,17 +20,18 @@
     <main class="checkout-page" data-node-id="1245:5969" data-checkout-mode="pickup">
       <div class="cv-container">
         <nav class="cv-breadcrumb">
-          <a href="./index.html">Trang chủ</a><span>/</span><span>Nhận tại cửa hàng</span>
+          <a href="./index.html">Trang chủ</a><span>/</span><span>Giỏ hàng</span><span>/</span><span>Nhận tại cửa hàng</span>
         </nav>
 
-        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px;">
-          <div>
-            <h1 class="catalog-title" style="font-size:44px;">Đặt hẹn nhận tại quầy</h1>
-            <p style="color:#5c5347;margin:6px 0 0;">Miễn phí giao hàng · Nhập mã <strong>NHANTAIQUAY</strong> giảm thêm 20.000đ.</p>
-          </div>
-          <a href="./thanh-toan.html" class="cv-btn cv-btn--outline">
-            ← CHUYỂN SANG GIAO TẬN NƠI
-          </a>
+        <h1 class="checkout-figma-title">NHẬN TẠI CỬA HÀNG</h1>
+        <p class="checkout-figma-sub">Chọn cửa hàng và khung giờ phù hợp. Cổ Việt hẹn gặp bạn tại quầy.</p>
+
+        <div class="order-stepper" aria-label="Tiến trình đặt hàng">
+          <div class="order-stepper__step"><span class="order-stepper__num">1</span><span>Giỏ hàng</span></div>
+          <span class="order-stepper__arrow">›</span>
+          <div class="order-stepper__step is-current"><span class="order-stepper__num">2</span><span>Thanh toán</span></div>
+          <span class="order-stepper__arrow">›</span>
+          <div class="order-stepper__step is-muted"><span class="order-stepper__num">3</span><span>Hoàn tất</span></div>
         </div>
 
         <div class="checkout-grid" id="checkout-root"></div>

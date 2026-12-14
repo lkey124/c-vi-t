@@ -8,32 +8,32 @@
   background-color: var(--surface-cream);
 }
 
-/* Hero đỏ thẫm — Chuyển vị Trung thu (1731:7409) */
+/* Hero đỏ thẫm — Chuyển vị Trung thu Smart Animate chuẩn Figma (1731:7409) */
 .hero-cv--crimson {
+  --hero-smart-duration: 780ms;
   position: relative;
   width: 100%;
   min-height: 704px;
   overflow: hidden;
-  background: linear-gradient(108deg, #410514 3%, #901728 66%, #4b0516 93%);
+  background: linear-gradient(107.72deg, rgb(65, 5, 20) 2.7%, rgb(144, 23, 40) 65.77%, rgb(75, 5, 22) 92.79%);
   display: flex;
   align-items: stretch;
-  transition: background 0.7s ease;
+  transition: background var(--hero-smart-duration) cubic-bezier(0.42, 0, 0.58, 1);
 }
 
 .hero-cv--crimson[data-active-flavor='khoaimon'] {
-  background: linear-gradient(108deg, #410514 3%, #781840 66%, #4b0516 93%);
+  background: linear-gradient(107.72deg, rgb(65, 5, 20) 2.7%, rgb(120, 24, 64) 65.77%, rgb(75, 5, 22) 92.79%);
 }
 
 .hero-cv--crimson[data-active-flavor='meden'] {
-  background: linear-gradient(108deg, #410514 3%, #64152a 66%, #4b0516 93%);
+  background: linear-gradient(107.72deg, rgb(65, 5, 20) 2.7%, rgb(100, 21, 42) 65.77%, rgb(75, 5, 22) 92.79%);
 }
 
 .hero-cv__scenes {
   position: absolute;
-  inset: -16px;
+  inset: 0;
   z-index: 1;
   pointer-events: none;
-  will-change: transform;
 }
 
 .hero-cv__scene {
@@ -41,35 +41,37 @@
   inset: 0;
   opacity: 0;
   z-index: 1;
+  transform-origin: top left;
+  transform: translate3d(-1.39%, -0.71%, 0) scale(1.0833);
+  transition:
+    opacity var(--hero-smart-duration) cubic-bezier(0.42, 0, 0.58, 1),
+    transform var(--hero-smart-duration) cubic-bezier(0.42, 0, 0.58, 1);
   will-change: opacity, transform;
 }
 
-.hero-cv__scene.is-prev {
-  opacity: 1;
+.hero-cv__scene.is-next {
+  opacity: 0;
   z-index: 1;
+  transform: translate3d(-1.39%, -0.71%, 0) scale(1.0833);
+}
+
+.hero-cv__scene.is-prev {
+  opacity: 0;
+  z-index: 1;
+  transform: translate3d(-7.78%, -7.81%, 0) scale(1.0833);
 }
 
 .hero-cv__scene.is-active {
   opacity: 1;
   z-index: 2;
-}
-
-.hero-cv__scene.is-active img {
-  animation: cv-hero-breathe 9s ease-in-out infinite alternate;
-}
-
-@keyframes cv-hero-breathe {
-  0% {
-    transform: scale(1);
-  }
-  100% {
-    transform: scale(1.032);
-  }
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-cv__scene.is-active img {
-    animation: none;
+  .hero-cv--crimson,
+  .hero-cv__scene,
+  .hero-cv__flavor-copy {
+    transition: none !important;
   }
 }
 
@@ -189,14 +191,27 @@
   top: 0;
   max-width: 480px;
   opacity: 0;
-  visibility: hidden;
+  transform: translate3d(0, 32.5px, 0);
   pointer-events: none;
+  transition:
+    opacity var(--hero-smart-duration) cubic-bezier(0.42, 0, 0.58, 1),
+    transform var(--hero-smart-duration) cubic-bezier(0.42, 0, 0.58, 1);
+  will-change: opacity, transform;
+}
+
+.hero-cv__flavor-copy.is-next {
+  opacity: 0;
+  transform: translate3d(0, 32.5px, 0);
+}
+
+.hero-cv__flavor-copy.is-prev {
+  opacity: 0;
+  transform: translate3d(0, -32.5px, 0);
 }
 
 .hero-cv__flavor-copy.is-active {
-  position: relative;
   opacity: 1;
-  visibility: visible;
+  transform: translate3d(0, 0, 0);
   pointer-events: auto;
 }
 
@@ -2413,6 +2428,16 @@
 .checkout-right {
   margin-top: 0;
   padding-top: 0;
+  min-width: 0;
+}
+
+.checkout-saved-addr-btn {
+  white-space: normal;
+  text-align: left;
+  height: auto;
+  padding: 8px 12px;
+  line-height: 1.4;
+  max-width: 100%;
 }
 
 .checkout-summary {
@@ -2551,6 +2576,695 @@
   .account-layout,
   .cv-grid-2,
   .voucher-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   8. ĐỒNG BỘ FIGMA CHI TIẾT: GIỚI THIỆU, LIÊN HỆ, THANH TOÁN, XÁC NHẬN & TÀI KHOẢN
+   ========================================================================== */
+
+/* --- 8A. GIỚI THIỆU (1245:2749) --- */
+.about-band {
+  padding: 64px 0;
+}
+
+.about-band--cream {
+  background: var(--surface-cream);
+}
+
+.about-band--white {
+  background: #ffffff;
+}
+
+.about-band--dark {
+  background: #161210;
+  color: #f6efe6;
+}
+
+.about-eyebrow {
+  font-family: var(--font-condensed-black);
+  font-size: 13px;
+  letter-spacing: 1.4px;
+  color: var(--brand-red);
+  margin: 0 0 12px;
+  text-transform: uppercase;
+}
+
+.about-eyebrow--gold {
+  color: #ffcd82;
+}
+
+.about-hero-title {
+  font-family: var(--font-condensed-black);
+  font-size: clamp(36px, 4.4vw, 56px);
+  line-height: 1.06;
+  color: #161210;
+  margin: 0 0 20px;
+}
+
+.about-hero-title--sm {
+  font-size: clamp(32px, 3.6vw, 44px);
+}
+
+.about-hero-title--light {
+  color: #ffffff;
+}
+
+.about-lead {
+  font-size: 15.5px;
+  line-height: 1.72;
+  color: var(--text-secondary);
+  margin: 0 0 14px;
+}
+
+.about-lead--light {
+  color: #d6cbc0;
+}
+
+.about-photo-card {
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--border-warm);
+  background: #f4efe8;
+  box-shadow: var(--shadow-card);
+}
+
+.about-photo-card img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.about-photo-card--dark {
+  border-color: rgba(255, 205, 130, 0.2);
+  background: #231d19;
+}
+
+.about-pillars-grid--figma {
+  margin-top: 0;
+}
+
+.about-pillar--figma {
+  background: #f8f5ee;
+  border: 1px solid #ebe3d7;
+  border-radius: 20px;
+  padding: 28px 24px;
+}
+
+.about-dark-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.about-dark-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.about-dark-stats strong {
+  display: block;
+  font-family: var(--font-condensed-black);
+  font-size: 32px;
+  color: #ffcd82;
+  line-height: 1.1;
+}
+
+.about-dark-stats span {
+  display: block;
+  font-size: 12.5px;
+  color: #cfc4b8;
+  margin-top: 4px;
+}
+
+.about-gift-cta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+/* --- 8B. LIÊN HỆ (1245:2928) --- */
+.contact-hero-band {
+  background: var(--surface-cream);
+  padding: 36px 0 48px;
+}
+
+.contact-hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.contact-hero-title {
+  font-family: var(--font-condensed-black);
+  font-size: clamp(36px, 4.2vw, 54px);
+  line-height: 1.08;
+  color: #161210;
+  margin: 0 0 16px;
+}
+
+.contact-hero-lead {
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin: 0 0 24px;
+  max-width: 520px;
+}
+
+.contact-hero-photo {
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--border-warm);
+  box-shadow: var(--shadow-card);
+  background: #f4efe8;
+}
+
+.contact-hero-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.contact-tabs--figma {
+  margin-bottom: 0;
+  gap: 6px;
+}
+
+.contact-tabs--figma .contact-tab {
+  padding: 0 11px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.contact-body-band {
+  background: #ffffff;
+  padding: 52px 0;
+}
+
+.contact-figma-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.contact-form-card {
+  background: #ffffff;
+  border: 1px solid var(--border-warm);
+  border-radius: 22px;
+  padding: 32px;
+}
+
+.contact-section-heading {
+  font-family: var(--font-condensed-black);
+  font-size: 26px;
+  color: #161210;
+  margin: 0 0 18px;
+  text-transform: uppercase;
+}
+
+.contact-side-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.contact-side-crimson {
+  background: var(--brand-red);
+  color: #ffffff;
+  border-radius: 22px;
+  padding: 28px 26px;
+}
+
+.contact-side-eyebrow {
+  font-family: var(--font-condensed-black);
+  font-size: 12px;
+  letter-spacing: 1.2px;
+  color: #ffcd82;
+  margin: 0 0 8px;
+}
+
+.contact-side-crimson h3 {
+  font-family: var(--font-condensed-black);
+  font-size: 28px;
+  line-height: 1.14;
+  margin: 0 0 12px;
+  color: #ffffff;
+}
+
+.contact-side-crimson p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0 0 16px;
+}
+
+.contact-side-hotline {
+  display: inline-block;
+  font-family: var(--font-condensed-black);
+  font-size: 32px;
+  color: #ffcd82;
+  margin-bottom: 6px;
+}
+
+.contact-side-meta {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.contact-side-hours {
+  background: #f8f5ee;
+  border: 1px solid #ebe3d7;
+  border-radius: 18px;
+  padding: 22px 24px;
+}
+
+.contact-side-hours h4,
+.contact-side-note h4 {
+  font-family: var(--font-condensed-black);
+  font-size: 16px;
+  letter-spacing: 0.6px;
+  color: var(--brand-red);
+  margin: 0 0 6px;
+}
+
+.contact-hours-big {
+  font-family: var(--font-condensed-black);
+  font-size: 32px;
+  color: #161210;
+  margin: 0 0 4px;
+}
+
+.contact-side-hours p:last-child,
+.contact-side-note p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.contact-side-note {
+  background: #ffffff;
+  border: 1px solid var(--border-warm);
+  border-radius: 18px;
+  padding: 20px 24px;
+}
+
+.contact-stores-band {
+  background: var(--surface-cream);
+  padding: 56px 0;
+}
+
+.contact-stores-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 32px;
+}
+
+.contact-stores-title {
+  font-family: var(--font-condensed-black);
+  font-size: clamp(30px, 3.4vw, 42px);
+  color: #161210;
+  margin: 0;
+}
+
+.contact-stores-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.contact-store-card {
+  background: #ffffff;
+  border: 1px solid var(--border-warm);
+  border-radius: 20px;
+  padding: 28px;
+}
+
+.contact-store-city {
+  display: inline-block;
+  font-family: var(--font-condensed-black);
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--brand-red);
+  margin-bottom: 8px;
+}
+
+.contact-store-card h3 {
+  font-family: var(--font-condensed-black);
+  font-size: 26px;
+  margin: 0 0 10px;
+  color: #161210;
+}
+
+.contact-store-card p {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin: 0 0 8px;
+}
+
+.contact-store-hours {
+  font-weight: 700;
+  color: #161210 !important;
+  margin-bottom: 16px !important;
+}
+
+.contact-cta-band {
+  background: var(--brand-red);
+  color: #ffffff;
+  padding: 56px 0;
+  text-align: center;
+}
+
+.contact-cta-inner {
+  max-width: 680px;
+}
+
+.contact-cta-inner h2 {
+  font-family: var(--font-condensed-black);
+  font-size: clamp(32px, 3.8vw, 46px);
+  margin: 0 0 12px;
+  color: #ffffff;
+}
+
+.contact-cta-inner p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0 0 24px;
+}
+
+.contact-cta-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* --- 8C. THANH TOÁN, NHẬN TẠI QUẦY & XÁC NHẬN ĐƠN --- */
+.checkout-figma-title {
+  font-family: var(--font-condensed-black);
+  font-size: clamp(34px, 4vw, 46px);
+  line-height: 1.1;
+  color: var(--brand-red);
+  margin: 0 0 8px;
+  text-transform: uppercase;
+}
+
+.checkout-figma-sub {
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin: 0 0 22px;
+}
+
+.order-stepper__step.is-muted {
+  opacity: 0.55;
+}
+
+.checkout-left--stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.checkout-login-bar {
+  background: #fdf6ee;
+  border: 1px solid #ecd9c4;
+  border-radius: 14px;
+  padding: 13px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13.5px;
+}
+
+.checkout-login-bar a {
+  color: var(--brand-red);
+  font-weight: 700;
+}
+
+.checkout-step-card {
+  background: #ffffff;
+  border: 1px solid var(--border-warm);
+  border-radius: 20px;
+  padding: 26px 28px;
+}
+
+.checkout-step-title {
+  font-family: var(--font-condensed-black);
+  font-size: 22px;
+  color: #161210;
+  margin: 0 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.checkout-step-title span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--brand-red);
+  color: #ffffff;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.checkout-summary__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.checkout-summary__head h2 {
+  font-size: 20px !important;
+  line-height: 1.2;
+}
+
+.checkout-edit-cart-btn {
+  border: none;
+  background: none;
+  color: var(--brand-red);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.checkout-support-card {
+  margin-top: 16px;
+  background: #f8f5ee;
+  border: 1px solid #ebe3d7;
+  border-radius: 16px;
+  padding: 18px 20px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.checkout-support-card strong {
+  display: block;
+  color: #161210;
+  margin-bottom: 4px;
+}
+
+.checkout-support-card a {
+  color: var(--brand-red);
+  font-weight: 700;
+}
+
+.confirm-banner-card {
+  background: #fdf6f0;
+  border-color: #ebd7c4;
+}
+
+.confirm-banner-card__badge {
+  display: inline-block;
+  font-family: var(--font-condensed-black);
+  font-size: 12px;
+  letter-spacing: 0.8px;
+  color: var(--brand-red);
+  background: #ffffff;
+  border: 1px solid #e6cec2;
+  border-radius: 9999px;
+  padding: 5px 12px;
+  margin-bottom: 12px;
+}
+
+.confirm-banner-card__title {
+  font-family: var(--font-condensed-black);
+  font-size: 28px;
+  color: #161210;
+  margin: 0 0 8px;
+}
+
+.confirm-banner-card__desc {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.confirm-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+  font-size: 14px;
+}
+
+.confirm-info-grid span {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.confirm-info-grid strong {
+  color: #161210;
+}
+
+/* --- 8D. TÀI KHOẢN CỦA TÔI (1245:4803) --- */
+.account-head-title--crimson {
+  color: var(--brand-red);
+}
+
+.acc-gender-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.acc-gender-pill {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-stone);
+  background: #ffffff;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.acc-gender-pill.is-active {
+  background: var(--brand-red);
+  border-color: var(--brand-red);
+  color: #ffffff;
+}
+
+.acc-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.acc-summary-card {
+  background: #ffffff;
+  border: 1px solid var(--border-warm);
+  border-radius: 18px;
+  padding: 20px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.acc-summary-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-red);
+}
+
+.acc-summary-card__eyebrow {
+  font-family: var(--font-condensed-black);
+  font-size: 11.5px;
+  letter-spacing: 0.8px;
+  color: var(--brand-red);
+}
+
+.acc-summary-card strong {
+  font-size: 16px;
+  color: #161210;
+}
+
+.acc-summary-card__meta {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.acc-summary-card__link {
+  margin-top: auto;
+  padding: 8px 0 0;
+  border: none;
+  background: transparent;
+  color: var(--brand-red);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.acc-summary-card__link::after {
+  content: '→';
+}
+
+.acc-summary-card__link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 960px) {
+  .about-dark-grid,
+  .contact-hero-grid,
+  .contact-figma-grid,
+  .contact-stores-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .acc-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .about-band {
+    padding: 44px 0;
+  }
+  .about-dark-stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .contact-form-card,
+  .checkout-step-card {
+    padding: 20px 18px;
+  }
+  .confirm-info-grid {
     grid-template-columns: 1fr;
   }
 }

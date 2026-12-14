@@ -62,28 +62,44 @@
       }
 
       box.innerHTML =
-        '<div class="contact-grid">' +
-          '<div class="cv-card" style="background:#991d20;color:#ffffff;">' +
-            '<h2 style="font-family:var(--font-condensed-black);font-size:28px;margin:0 0 16px;">HỆ THỐNG CỬA HÀNG CỔ VIỆT</h2>' +
-            '<p style="margin:0 0 14px;"><strong>Cơ sở Hà Nội — Tràng Tiền</strong><br/>48 Tràng Tiền, Quận Hoàn Kiếm, Hà Nội<br/>Giờ mở cửa: 07:00 – 21:30 mỗi ngày</p>' +
-            '<p style="margin:0 0 14px;"><strong>Cơ sở TP.HCM — Pasteur</strong><br/>128 Pasteur, Quận 1, TP. Hồ Chí Minh<br/>Giờ mở cửa: 07:00 – 21:30 mỗi ngày</p>' +
-            '<p style="margin:0 0 20px;"><strong>Hotline CSKH:</strong> 1900 6868 · <strong>Email:</strong> cskh@coviet.vn</p>' +
-            '<a href="./nhan-tai-cua-hang.html" class="cv-btn cv-btn--outline" style="width:100%;">ĐẶT LỊCH NHẬN BÁNH TẠI QUẦY</a>' +
-          '</div>' +
-
-          '<form class="cv-card" id="contact-message-form">' +
-            '<h2 style="font-family:var(--font-condensed-black);font-size:26px;margin:0 0 14px;">GỬI LỜI NHẮN CHO BẾP BÁNH</h2>' +
+        '<div class="contact-figma-grid">' +
+          '<form class="contact-form-card" id="contact-message-form">' +
+            '<h2 class="contact-form-card__title">THÔNG TIN LIÊN HỆ</h2>' +
+            '<p class="contact-form-card__sub">Để lại thông tin và điều bạn cần hỗ trợ nhé.</p>' +
             '<div class="cv-grid-2">' +
-              '<div class="cv-field"><label>Họ và tên *</label><input class="cv-input" id="ct-name" required placeholder="Nhập họ tên của bạn" /></div>' +
-              '<div class="cv-field"><label>Số điện thoại *</label><input class="cv-input" id="ct-phone" required placeholder="0908 xxx xxx" /></div>' +
+              '<div class="cv-field"><label for="ct-name">Họ và tên *</label><input class="cv-input contact-input" id="ct-name" required placeholder="Tên của bạn" /></div>' +
+              '<div class="cv-field"><label for="ct-phone">Số điện thoại</label><input class="cv-input contact-input" id="ct-phone" placeholder="Số điện thoại liên hệ" /></div>' +
             '</div>' +
-            '<div class="cv-grid-2">' +
-              '<div class="cv-field"><label>Email</label><input class="cv-input" type="email" id="ct-email" placeholder="email@gmail.com" /></div>' +
-              '<div class="cv-field"><label>Chủ đề</label><select class="cv-select" id="ct-topic"><option>Tư vấn đặt bánh & hộp quà</option><option>Đặt quà doanh nghiệp số lượng lớn</option><option>Góp ý chất lượng dịch vụ</option></select></div>' +
+            '<div class="cv-field"><label for="ct-email">Email *</label><input class="cv-input contact-input" type="email" id="ct-email" required placeholder="Địa chỉ email của bạn" /></div>' +
+            '<div class="cv-field"><label for="ct-topic">Bạn cần hỗ trợ về điều gì? *</label><select class="cv-select contact-input" id="ct-topic"><option>Chọn nội dung cần tư vấn</option><option>Tư vấn đặt bánh & hộp quà</option><option>Đặt quà doanh nghiệp số lượng lớn</option><option>Góp ý chất lượng dịch vụ</option></select></div>' +
+            '<div class="cv-field"><label for="ct-msg">Lời nhắn *</label><textarea class="cv-textarea contact-input" rows="4" id="ct-msg" required placeholder="Chia sẻ với Cổ Việt điều bạn đang quan tâm..."></textarea></div>' +
+            '<label class="auth-check-label" style="margin:4px 0 18px;font-size:13px;color:#6e5648;">' +
+              '<input type="checkbox" checked required />' +
+              '<span>Tôi đồng ý để Cổ Việt dùng thông tin trên để phản hồi lời nhắn.</span>' +
+            '</label>' +
+            '<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">' +
+              '<button type="submit" class="cv-btn cv-btn--primary" style="min-width:152px;">Gửi lời nhắn</button>' +
+              '<span style="font-size:12.5px;color:#6e5648;">* Thông tin cần điền</span>' +
             '</div>' +
-            '<div class="cv-field"><label>Nội dung lời nhắn *</label><textarea class="cv-textarea" rows="4" id="ct-msg" required placeholder="Nhập yêu cầu của bạn..."></textarea></div>' +
-            '<button type="submit" class="cv-btn cv-btn--primary">GỬI LỜI NHẮN</button>' +
           '</form>' +
+
+          '<aside class="contact-side-stack">' +
+            '<div class="contact-side-crimson">' +
+              '<span class="contact-side-crimson__eyebrow">HẸN BẠN Ở CỔ VIỆT</span>' +
+              '<h3>BẠN MUỐN<br/>TRÒ CHUYỆN<br/>TRỰC TIẾP?</h3>' +
+              '<p>Ghé cửa hàng để cùng chọn vị bánh, tham khảo hộp quà và chia sẻ điều bạn mong muốn.</p>' +
+              '<a href="#contact-stores-section" class="contact-side-crimson__btn">Xem địa chỉ cửa hàng</a>' +
+            '</div>' +
+            '<div class="contact-side-hours">' +
+              '<span class="contact-side-hours__label">GIỜ MỞ CỬA</span>' +
+              '<strong>7:00 – 21:30</strong>' +
+              '<p>Một chiếc bánh ngon và một cuộc hẹn ấm áp đang chờ bạn.</p>' +
+            '</div>' +
+            '<div class="contact-side-note">' +
+              '<strong>VỀ THÔNG TIN CỦA BẠN</strong>' +
+              '<p>Thông tin trong biểu mẫu chỉ dùng để liên hệ và hỗ trợ yêu cầu của bạn.</p>' +
+            '</div>' +
+          '</aside>' +
         '</div>';
 
       const form = document.getElementById('contact-message-form');

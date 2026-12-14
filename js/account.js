@@ -103,32 +103,74 @@
       let panelHtml = '';
 
       if (activeTab === 'ho-so') {
-        const u = user || { fullName: 'Nguyễn Thu Hà', email: 'khachhang@coviet.vn', phone: '0908 234 567', birthday: '1996-09-12' };
+        const u = user || { fullName: 'Nguyễn Thu Hà', email: 'khachhang@coviet.vn', phone: '0908 234 567', birthday: '1996-09-12', gender: 'Nữ' };
+        const curGender = u.gender || localStorage.getItem('cov_gender_v4') || 'Nữ';
+        const genders = ['Nam', 'Nữ', 'Khác', 'Không muốn tiết lộ'];
         panelHtml =
           '<div class="cv-card" style="margin-bottom:20px;">' +
-            '<h2 style="font-family:var(--font-condensed-black);font-size:24px;margin:0 0 16px;">THÔNG TIN CÁ NHÂN</h2>' +
+            '<h2 style="font-family:var(--font-condensed-black);font-size:24px;margin:0 0 6px;">HỒ SƠ CÁ NHÂN</h2>' +
+            '<p style="font-size:13.5px;color:#6e5648;margin:0 0 18px;">Cập nhật thông tin để việc đặt bánh thuận tiện hơn.</p>' +
             '<form id="acc-profile-form">' +
               '<div class="cv-grid-2">' +
-                '<div class="cv-field"><label>Họ và tên *</label><input class="cv-input" id="pf-name" value="' + esc(u.fullName) + '" required /></div>' +
+                '<div class="cv-field"><label>Họ và tên</label><input class="cv-input" id="pf-name" value="' + esc(u.fullName) + '" required /></div>' +
                 '<div class="cv-field"><label>Số điện thoại</label><input class="cv-input" id="pf-phone" value="' + esc(u.phone || '') + '" /></div>' +
               '</div>' +
               '<div class="cv-grid-2">' +
-                '<div class="cv-field"><label>Email *</label><input class="cv-input" type="email" id="pf-email" value="' + esc(u.email) + '" required /></div>' +
+                '<div class="cv-field"><label>Email</label><input class="cv-input" type="email" id="pf-email" value="' + esc(u.email) + '" required /></div>' +
                 '<div class="cv-field"><label>Ngày sinh</label><input class="cv-input" type="date" id="pf-dob" value="' + esc(u.birthday || '1996-09-12') + '" /></div>' +
               '</div>' +
-              '<button type="submit" class="cv-btn cv-btn--primary">LƯU THAY ĐỔI</button>' +
+              '<div class="cv-field">' +
+                '<label>Giới tính</label>' +
+                '<div class="acc-gender-pills">' +
+                  genders
+                    .map(function (g) {
+                      return (
+                        '<button type="button" class="acc-gender-pill ' + (curGender === g ? 'is-active' : '') + '" data-gender-val="' + esc(g) + '">' + esc(g) + '</button>'
+                      );
+                    })
+                    .join('') +
+                '</div>' +
+              '</div>' +
+              '<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:8px;">' +
+                '<button type="submit" class="cv-btn cv-btn--primary" style="border-radius:8px;min-width:152px;">LƯU THAY ĐỔI</button>' +
+                '<span style="font-size:12.5px;color:#6e5648;">Thông tin của bạn luôn được bảo mật.</span>' +
+              '</div>' +
             '</form>' +
           '</div>' +
 
-          '<div class="cv-card">' +
-            '<h2 style="font-family:var(--font-condensed-black);font-size:24px;margin:0 0 16px;">ĐỔI MẬT KHẨU BẢO MẬT</h2>' +
-            '<form id="acc-pass-form">' +
+          '<div class="cv-card" style="margin-bottom:20px;">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">' +
+              '<div>' +
+                '<h2 style="font-family:var(--font-editorial);font-size:18px;font-weight:800;margin:0 0 4px;">Bảo mật tài khoản</h2>' +
+                '<p style="font-size:13.5px;color:#6e5648;margin:0;">Chủ động đổi mật khẩu để bảo vệ tài khoản của bạn.</p>' +
+              '</div>' +
+              '<button type="button" class="cv-btn cv-btn--outline cv-btn--sm" id="btn-toggle-pw-form" style="border-radius:8px;">Đổi mật khẩu</button>' +
+            '</div>' +
+            '<form id="acc-pass-form" hidden style="margin-top:18px;padding-top:16px;border-top:1px solid #ede6dc;">' +
               '<div class="cv-grid-2">' +
                 '<div class="cv-field"><label>Mật khẩu hiện tại *</label><input class="cv-input" type="password" id="pw-cur" required /></div>' +
                 '<div class="cv-field"><label>Mật khẩu mới (≥ 6 ký tự) *</label><input class="cv-input" type="password" minlength="6" id="pw-new" required /></div>' +
               '</div>' +
-              '<button type="submit" class="cv-btn cv-btn--outline">CẬP NHẬT MẬT KHẨU</button>' +
+              '<button type="submit" class="cv-btn cv-btn--primary cv-btn--sm" style="border-radius:8px;">CẬP NHẬT MẬT KHẨU</button>' +
             '</form>' +
+          '</div>' +
+
+          '<div class="acc-summary-grid">' +
+            '<div class="cv-card acc-summary-card">' +
+              '<h3>ĐỊA CHỈ</h3>' +
+              '<p>' + (addresses.length ? 'Bạn đã lưu ' + addresses.length + ' địa chỉ giao hàng.' : 'Chưa có địa chỉ giao hàng. Thêm địa chỉ để đặt bánh nhanh hơn.') + '</p>' +
+              '<button type="button" class="acc-summary-card__link" data-acc-tab="dia-chi">' + (addresses.length ? 'Xem sổ địa chỉ' : 'Thêm địa chỉ') + '</button>' +
+            '</div>' +
+            '<div class="cv-card acc-summary-card">' +
+              '<h3>VÍ VOUCHER</h3>' +
+              '<p>' + (wallet.length ? 'Bạn đang có ' + wallet.length + ' mã ưu đãi sẵn sàng áp dụng.' : 'Chưa có voucher khả dụng. Ưu đãi mới sẽ được cập nhật tại đây.') + '</p>' +
+              '<button type="button" class="acc-summary-card__link" data-acc-tab="voucher">Xem ví voucher</button>' +
+            '</div>' +
+            '<div class="cv-card acc-summary-card">' +
+              '<h3>ĐƠN HÀNG</h3>' +
+              '<p>' + (orders.length ? 'Bạn có ' + orders.length + ' đơn bánh trong lịch sử.' : 'Bạn chưa có đơn hàng nào. Chọn món bánh yêu thích ngay nhé!') + '</p>' +
+              '<button type="button" class="acc-summary-card__link" data-acc-tab="don-hang">Xem đơn hàng</button>' +
+            '</div>' +
           '</div>';
       } else if (activeTab === 'dia-chi') {
         panelHtml =
@@ -256,8 +298,8 @@
           '<span>' + esc(meta.crumb) + '</span>' +
         '</nav>' +
 
-        '<h1 class="account-head-title">' + esc(meta.title) + '</h1>' +
-        '<p class="account-greeting">Xin chào, ' + esc((user && user.fullName) || 'Nguyễn Thu Hà') + '</p>' +
+        '<h1 class="account-head-title account-head-title--crimson">Tài khoản của tôi</h1>' +
+        '<p class="account-greeting">Quản lý thông tin cá nhân và những trải nghiệm ngọt ngào cùng Cổ Việt.</p>' +
 
         guestNotice +
 
@@ -277,6 +319,24 @@
         '</div>';
 
       const pfForm = document.getElementById('acc-profile-form');
+      if (pfForm) {
+        pfForm.querySelectorAll('[data-gender-val]').forEach(function (gBtn) {
+          gBtn.addEventListener('click', function () {
+            pfForm.querySelectorAll('[data-gender-val]').forEach(function (b) {
+              b.classList.remove('is-active');
+            });
+            gBtn.classList.add('is-active');
+            localStorage.setItem('cov_gender_v4', gBtn.getAttribute('data-gender-val'));
+          });
+        });
+      }
+      const togglePwBtn = document.getElementById('btn-toggle-pw-form');
+      const pwFormBox = document.getElementById('acc-pass-form');
+      if (togglePwBtn && pwFormBox) {
+        togglePwBtn.addEventListener('click', function () {
+          pwFormBox.hidden = !pwFormBox.hidden;
+        });
+      }
       if (pfForm) {
         pfForm.addEventListener('submit', async function (e) {
           e.preventDefault();

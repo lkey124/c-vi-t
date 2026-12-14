@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Thanh Toán Giao Hàng — CỔ VIỆT</title>
+    <title>Thanh Toán — CỔ VIỆT</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -20,17 +20,18 @@
     <main class="checkout-page" data-node-id="1245:4137" data-checkout-mode="delivery">
       <div class="cv-container">
         <nav class="cv-breadcrumb">
-          <a href="./index.html">Trang chủ</a><span>/</span><span>Thanh toán giao hàng</span>
+          <a href="./index.html">Trang chủ</a><span>/</span><span>Giỏ hàng</span><span>/</span><span>Thanh toán</span>
         </nav>
 
-        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px;">
-          <div>
-            <h1 class="catalog-title" style="font-size:44px;">Thanh toán đơn hàng</h1>
-            <p style="color:#5c5347;margin:6px 0 0;">Giao bánh tươi tận nơi hoặc chuyển sang nhận trực tiếp tại cửa hàng.</p>
-          </div>
-          <a href="./nhan-tai-cua-hang.html" class="cv-btn cv-btn--outline">
-            CHUYỂN SANG NHẬN TẠI CỬA HÀNG →
-          </a>
+        <h1 class="checkout-figma-title">THANH TOÁN</h1>
+        <p class="checkout-figma-sub">Một chút nữa thôi, những chiếc bánh ngon sẽ đến bên bạn.</p>
+
+        <div class="order-stepper" aria-label="Tiến trình đặt hàng">
+          <div class="order-stepper__step"><span class="order-stepper__num">1</span><span>Giỏ hàng</span></div>
+          <span class="order-stepper__arrow">›</span>
+          <div class="order-stepper__step is-current"><span class="order-stepper__num">2</span><span>Thanh toán</span></div>
+          <span class="order-stepper__arrow">›</span>
+          <div class="order-stepper__step is-muted"><span class="order-stepper__num">3</span><span>Hoàn tất</span></div>
         </div>
 
         <div class="checkout-grid" id="checkout-root"></div>

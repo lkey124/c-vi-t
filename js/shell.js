@@ -305,7 +305,7 @@
 
     const cartRowsHtml =
       totals.items.length === 0
-        ? '<div style="text-align:center;padding:48px 16px;color:#6e5648;">' +
+        ? '<div style="text-align:center;padding:56px 16px;color:#6e5648;">' +
             '<p style="font-weight:700;font-size:16px;margin-bottom:8px;">Giỏ bánh của bạn đang trống</p>' +
             '<p style="font-size:13.5px;margin-bottom:18px;">Hãy chọn những mẻ bánh tươi mới vừa ra lò từ bếp Cổ Việt.</p>' +
             '<a href="./san-pham.html" class="cv-btn cv-btn--primary">KHÁM PHÁ THỰC ĐƠN</a>' +
@@ -313,20 +313,20 @@
         : totals.items
             .map(function (it) {
               return (
-                '<div class="cv-cart-item">' +
+                '<div class="cv-cart-item cv-cart-item--figma">' +
                   '<img src="' + esc(Data.normalizeImgPath(it.img)) + '" alt="' + esc(it.name) + '" class="cv-cart-item__img" />' +
                   '<div class="cv-cart-item__info">' +
-                    '<p class="cv-cart-item__name">' + esc(it.name) + '</p>' +
-                    '<div style="font-size:12px;color:#6e5648;">Quy cách: ' + esc(it.packLabel) + '</div>' +
+                    '<div class="cv-cart-item__top">' +
+                      '<p class="cv-cart-item__name">' + esc(it.name) + '</p>' +
+                      '<button type="button" class="cv-cart-item__del" data-cart-del="' + esc(it.key) + '">Xóa</button>' +
+                    '</div>' +
+                    '<div class="cv-cart-item__unit">' + fmt(it.unitPrice) + ' / ' + esc(it.packLabel || 'cái') + '</div>' +
                     '<div class="cv-cart-item__controls">' +
                       '<span class="cv-cart-item__price">' + fmt(it.unitPrice * it.quantity) + '</span>' +
-                      '<div style="display:flex;align-items:center;gap:8px;">' +
-                        '<div class="cv-qty-pill">' +
-                          '<button type="button" data-cart-dec="' + esc(it.key) + '">-</button>' +
-                          '<span>' + it.quantity + '</span>' +
-                          '<button type="button" data-cart-inc="' + esc(it.key) + '">+</button>' +
-                        '</div>' +
-                        '<button type="button" data-cart-del="' + esc(it.key) + '" style="border:none;background:none;color:#991d20;font-size:12px;font-weight:700;cursor:pointer;">Xóa</button>' +
+                      '<div class="cv-qty-pill cv-qty-pill--white">' +
+                        '<button type="button" data-cart-dec="' + esc(it.key) + '">-</button>' +
+                        '<span>' + it.quantity + '</span>' +
+                        '<button type="button" data-cart-inc="' + esc(it.key) + '">+</button>' +
                       '</div>' +
                     '</div>' +
                   '</div>' +
@@ -339,12 +339,13 @@
       .slice(0, 6)
       .map(function (p) {
         return (
-          '<a href="./chi-tiet-san-pham.html?slug=' + encodeURIComponent(p.slug) + '" class="cv-cart-item" style="text-decoration:none;">' +
-            '<img src="' + esc(p.catalogImg) + '" alt="' + esc(p.fullName) + '" class="cv-cart-item__img" />' +
-            '<div class="cv-cart-item__info">' +
-              '<p class="cv-cart-item__name">' + esc(p.fullName) + '</p>' +
-              '<span class="cv-cart-item__price">' + fmt(p.price) + '</span>' +
+          '<a href="./chi-tiet-san-pham.html?slug=' + encodeURIComponent(p.slug) + '" class="cv-search-row">' +
+            '<img src="' + esc(p.catalogImg) + '" alt="' + esc(p.fullName) + '" class="cv-search-row__img" />' +
+            '<div class="cv-search-row__info">' +
+              '<p class="cv-search-row__name">' + esc(p.fullName) + '</p>' +
+              '<p class="cv-search-row__desc">' + esc(p.shortSummary) + '</p>' +
             '</div>' +
+            '<span class="cv-search-row__price">' + fmt(p.price) + '</span>' +
           '</a>'
         );
       })
@@ -353,41 +354,43 @@
     wrap.innerHTML =
       '<div class="cv-backdrop ' + (isCartOpen || isSearchOpen ? 'is-open' : '') + '" id="cv-overlay-backdrop"></div>' +
 
-      /* Ngăn kéo Giỏ hàng 480px (1255:2261) */
-      '<aside class="cv-cart-drawer ' + (isCartOpen ? 'is-open' : '') + '" aria-label="Giỏ hàng Cổ Việt">' +
-        '<div class="cv-cart-drawer__head">' +
-          '<h2 class="cv-cart-drawer__title">GIỎ HÀNG (' + totals.count + ')</h2>' +
-          '<button type="button" class="cv-explore-menu__close" id="btn-close-cart">✕</button>' +
+      /* Ngăn kéo Giỏ hàng 480px chuẩn Figma 1255:2261 */
+      '<aside class="cv-cart-drawer ' + (isCartOpen ? 'is-open' : '') + '" aria-label="Giỏ hàng Cổ Việt" data-node-id="1255:2261">' +
+        '<div class="cv-cart-drawer__head cv-cart-drawer__head--dark">' +
+          '<div>' +
+            '<span class="cv-cart-drawer__eyebrow">TIỆM BÁNH CỔ VIỆT</span>' +
+            '<h2 class="cv-cart-drawer__title">GIỎ HÀNG (' + totals.count + ')</h2>' +
+          '</div>' +
+          '<button type="button" class="cv-cart-drawer__close-round" id="btn-close-cart" aria-label="Đóng giỏ hàng">✕</button>' +
         '</div>' +
-        '<div class="cv-cart-drawer__body">' + cartRowsHtml + '</div>' +
+        '<div class="cv-cart-drawer__body cv-cart-drawer__body--white">' + cartRowsHtml + '</div>' +
         '<div class="cv-cart-drawer__foot">' +
           '<div class="cv-cart-drawer__row">' +
-            '<span>Tạm tính (' + totals.count + ' món)</span>' +
+            '<span>Tạm tính (' + totals.count + ' sản phẩm)</span>' +
             '<strong>' + fmt(totals.subtotal) + '</strong>' +
           '</div>' +
-          '<a href="./thanh-toan.html" class="cv-btn cv-btn--primary cv-btn--full">TIẾN HÀNH THANH TOÁN</a>' +
-          '<a href="./nhan-tai-cua-hang.html" class="cv-btn cv-btn--outline cv-btn--full">ĐẶT NHẬN TẠI CỬA HÀNG</a>' +
+          '<a href="./thanh-toan.html" class="cv-btn cv-btn--primary cv-btn--full cv-cart-drawer__checkout-btn">' +
+            'TIẾN HÀNH THANH TOÁN • ' + fmt(totals.subtotal) +
+          '</a>' +
+          '<a href="./nhan-tai-cua-hang.html" class="cv-cart-drawer__pickup-link">Hoặc đặt nhận tại cửa hàng →</a>' +
         '</div>' +
       '</aside>' +
 
-      /* Hộp thoại Tìm kiếm 1016px (1292:3642) */
-      '<div class="cv-search-modal ' + (isSearchOpen ? 'is-open' : '') + '" role="dialog" aria-label="Tìm kiếm bánh Cổ Việt">' +
-        '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">' +
-          '<strong style="font-family:var(--font-condensed-black);font-size:22px;text-transform:uppercase;">TÌM KIẾM VỊ BÁNH CỔ VIỆT</strong>' +
-          '<button type="button" class="cv-explore-menu__close" id="btn-close-search">✕</button>' +
+      /* Hộp thoại Tìm kiếm 1016px chuẩn Figma 1292:3642 */
+      '<div class="cv-search-modal cv-search-modal--figma ' + (isSearchOpen ? 'is-open' : '') + '" role="dialog" aria-label="Tìm kiếm bánh Cổ Việt" data-node-id="1292:3642">' +
+        '<div class="cv-search-modal__top">' +
+          '<img src="' + ASSETS.iconSearchDark + '" alt="" width="20" height="20" />' +
+          '<input type="search" id="cv-global-search-input" placeholder="Tìm kiếm vị bánh, nguyên liệu (Matcha, Khoai môn, Hạnh nhân)..." value="' + esc(searchKeyword || '') + '" />' +
+          '<button type="button" class="cv-search-esc-btn" id="btn-close-search" aria-label="Đóng tìm kiếm">ESC</button>' +
         '</div>' +
-        '<div class="cv-search-modal__bar">' +
-          '<img src="' + ASSETS.iconSearchDark + '" alt="" width="18" height="18" />' +
-          '<input type="search" id="cv-global-search-input" placeholder="Tìm bánh trung thu, bánh quy hạnh nhân, hộp quà..." value="' + esc(searchKeyword || '') + '" />' +
-        '</div>' +
-        '<div class="cv-search-modal__tags">' +
+        '<div class="cv-search-modal__tags cv-search-modal__tags--figma">' +
           '<button type="button" class="cv-search-tag" data-quick-kw="Bánh trung thu">Bánh trung thu</button>' +
           '<button type="button" class="cv-search-tag" data-quick-kw="Hạnh nhân">Hạnh nhân</button>' +
           '<button type="button" class="cv-search-tag" data-quick-kw="Matcha">Matcha trứng muối</button>' +
           '<button type="button" class="cv-search-tag" data-quick-kw="Socola">Socola</button>' +
-          '<button type="button" class="cv-search-tag" data-quick-kw="Tiramisu">Tiramisu</button>' +
+          '<button type="button" class="cv-search-tag" data-quick-kw="Khoai môn">Khoai môn</button>' +
         '</div>' +
-        '<div class="cv-search-results" id="cv-global-search-results">' + searchCardsHtml + '</div>' +
+        '<div class="cv-search-list" id="cv-global-search-results">' + searchCardsHtml + '</div>' +
       '</div>' +
 
       '<div class="cv-toast" id="cv-toast-banner" role="status">' +
@@ -477,17 +480,18 @@
     });
     box.innerHTML =
       list.length === 0
-        ? '<p style="grid-column:1/-1;color:#6e5648;">Không tìm thấy sản phẩm khớp từ khóa.</p>'
+        ? '<p style="padding:20px 24px;color:#6e5648;margin:0;">Không tìm thấy sản phẩm khớp từ khóa.</p>'
         : list
             .slice(0, 6)
             .map(function (p) {
               return (
-                '<a href="./chi-tiet-san-pham.html?slug=' + encodeURIComponent(p.slug) + '" class="cv-cart-item">' +
-                  '<img src="' + esc(p.catalogImg) + '" alt="' + esc(p.fullName) + '" class="cv-cart-item__img" />' +
-                  '<div class="cv-cart-item__info">' +
-                    '<p class="cv-cart-item__name">' + esc(p.fullName) + '</p>' +
-                    '<span class="cv-cart-item__price">' + fmt(p.price) + '</span>' +
+                '<a href="./chi-tiet-san-pham.html?slug=' + encodeURIComponent(p.slug) + '" class="cv-search-row">' +
+                  '<img src="' + esc(p.catalogImg) + '" alt="' + esc(p.fullName) + '" class="cv-search-row__img" />' +
+                  '<div class="cv-search-row__info">' +
+                    '<p class="cv-search-row__name">' + esc(p.fullName) + '</p>' +
+                    '<p class="cv-search-row__desc">' + esc(p.shortSummary) + '</p>' +
                   '</div>' +
+                  '<span class="cv-search-row__price">' + fmt(p.price) + '</span>' +
                 '</a>'
               );
             })

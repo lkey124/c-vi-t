@@ -743,6 +743,206 @@
   color: var(--brand-red);
 }
 
+.cv-cart-drawer__head--dark {
+  background: #0a0908;
+  border-bottom: none;
+  color: #ffffff;
+  padding: 20px 24px;
+}
+
+.cv-cart-drawer__eyebrow {
+  display: block;
+  font-family: var(--font-condensed-black);
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #ffcd82;
+  margin-bottom: 2px;
+}
+
+.cv-cart-drawer__head--dark .cv-cart-drawer__title {
+  color: #ffffff;
+}
+
+.cv-cart-drawer__close-round {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cv-cart-drawer__close-round:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.cv-cart-drawer__body--white {
+  background: #ffffff;
+}
+
+.cv-cart-item--figma {
+  background: #f8f5ee;
+  border: 1px solid #ede6dc;
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.cv-cart-item__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cv-cart-item__del {
+  border: none;
+  background: none;
+  color: #6e5648;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+.cv-cart-item__del:hover {
+  color: var(--brand-red);
+}
+
+.cv-cart-item__unit {
+  font-size: 12.5px;
+  color: #6e5648;
+  margin-top: 2px;
+}
+
+.cv-qty-pill--white {
+  background: #ffffff;
+  border: 1px solid #e4ddd4;
+}
+
+.cv-cart-drawer__checkout-btn {
+  border-radius: 8px;
+  height: 48px;
+}
+
+.cv-cart-drawer__pickup-link {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--brand-red);
+}
+
+/* Hộp thoại Tìm kiếm nhanh chuẩn Figma (1292:3642) */
+.cv-search-modal--figma {
+  background: #ffffff;
+  padding: 0;
+  border-radius: 20px;
+}
+
+.cv-search-modal__top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 24px;
+  border-bottom: 1px solid #ede6dc;
+}
+
+.cv-search-modal__top input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 15.5px;
+  color: var(--text-primary);
+}
+
+.cv-search-modal__top input:focus {
+  outline: none;
+}
+
+.cv-search-esc-btn {
+  border: 1px solid #e4ddd4;
+  background: #f6f3ed;
+  color: #5c5347;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cv-search-esc-btn:hover {
+  border-color: var(--brand-red);
+  color: var(--brand-red);
+}
+
+.cv-search-modal__tags--figma {
+  padding: 12px 24px 4px;
+  margin: 0;
+}
+
+.cv-search-list {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 16px 16px;
+}
+
+.cv-search-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 10px;
+  border-radius: 12px;
+  transition: background-color 0.16s ease;
+}
+
+.cv-search-row:hover {
+  background-color: #f8f5ee;
+}
+
+.cv-search-row__img {
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #f4f0ea;
+}
+
+.cv-search-row__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cv-search-row__name {
+  font-family: var(--font-condensed-black);
+  font-size: 17px;
+  color: #161210;
+  text-transform: uppercase;
+  margin: 0 0 3px;
+}
+
+.cv-search-row__desc {
+  font-size: 13px;
+  color: #6e5648;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cv-search-row__price {
+  font-family: var(--font-condensed-black);
+  font-size: 18px;
+  color: var(--brand-red);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
 .cv-search-results {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -759,6 +959,9 @@
   .cv-search-modal {
     top: 68px;
     padding: 18px;
+  }
+  .cv-search-modal--figma {
+    padding: 0;
   }
   .cv-search-results {
     grid-template-columns: 1fr;

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Liên Hệ &amp; Chăm Sóc Khách Hàng — CỔ VIỆT</title>
+    <title>Liên Hệ &amp; Hỗ Trợ Khách Hàng — CỔ VIỆT</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -17,27 +17,81 @@
   <body>
     <div id="site-header-mount"></div>
 
-    <main class="contact-page" data-node-id="1245:2928">
-      <div class="cv-container">
-        <nav class="cv-breadcrumb">
-          <a href="./index.html">Trang chủ</a><span>/</span><span>Liên hệ</span>
-        </nav>
+    <main data-node-id="1245:2928">
+      <!-- HERO LIÊN HỆ (nền kem #f8f5ee chuẩn Figma 1245:2928) -->
+      <section class="contact-hero-band">
+        <div class="cv-container">
+          <nav class="cv-breadcrumb" aria-label="Đường dẫn">
+            <a href="./index.html">Trang chủ</a><span>/</span><span>Liên hệ</span>
+          </nav>
 
-        <h1 class="catalog-title">Liên hệ Cổ Việt</h1>
-        <p style="color:#5c5347;max-width:640px;margin:8px 0 0;">
-          Bếp bánh Cổ Việt luôn sẵn lòng lắng nghe yêu cầu đặt hộp quà đoàn viên, tiệc trà doanh nghiệp
-          và giải đáp mọi thắc mắc giao nhận của bạn.
-        </p>
+          <div class="contact-hero-grid">
+            <div>
+              <p class="about-eyebrow">LIÊN HỆ &amp; HỖ TRỢ KHÁCH HÀNG</p>
+              <h1 class="contact-hero-title">MỘT LỜI NHẮN,<br />THÊM KẾT NỐI.</h1>
+              <p class="contact-hero-desc">
+                Bạn đang tìm một vị bánh, một món quà hay chỉ muốn gửi đôi lời? Chúng mình luôn sẵn lòng lắng nghe.
+              </p>
 
-        <div class="contact-tabs" id="contact-tabs">
-          <button type="button" class="contact-tab is-active" data-contact-tab="info">Thông tin liên hệ</button>
-          <button type="button" class="contact-tab" data-contact-tab="huong-dan">Hướng dẫn đặt hàng</button>
-          <button type="button" class="contact-tab" data-contact-tab="doi-tra">Chính sách đổi trả</button>
-          <button type="button" class="contact-tab" data-contact-tab="faq">Câu hỏi thường gặp</button>
+              <div class="contact-tabs" id="contact-tabs">
+                <button type="button" class="contact-tab is-active" data-contact-tab="info">Thông tin liên hệ</button>
+                <button type="button" class="contact-tab" data-contact-tab="huong-dan">Hướng dẫn đặt hàng</button>
+                <button type="button" class="contact-tab" data-contact-tab="doi-tra">Chính sách đổi trả</button>
+                <button type="button" class="contact-tab" data-contact-tab="faq">Câu hỏi thường gặp</button>
+              </div>
+            </div>
+
+            <div class="contact-hero-photo">
+              <img
+                src="./assets/v3/contact-figma-1.webp"
+                alt="Bánh Trung thu nướng vàng óng Cổ Việt"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </div>
+          </div>
         </div>
+      </section>
 
-        <div id="contact-tab-content"></div>
-      </div>
+      <!-- PHẦN NỘI DUNG TAB (nền trắng #ffffff) -->
+      <section class="contact-body-band">
+        <div class="cv-container" id="contact-tab-content"></div>
+      </section>
+
+      <!-- ĐỊA CHỈ CỬA HÀNG: HAI ĐIỂM HẸN, MỘT CHÚT NGỌT NGÀO (nền kem #f8f5ee) -->
+      <section class="contact-stores-band" id="contact-stores-section">
+        <div class="cv-container">
+          <p class="about-eyebrow">ĐỊA CHỈ CỬA HÀNG</p>
+          <h2 class="about-section-title">HAI ĐIỂM HẸN, MỘT CHÚT NGỌT NGÀO.</h2>
+          <div class="contact-stores-grid">
+            <article class="contact-store-card">
+              <span class="contact-store-card__eyebrow">01 · HÀ NỘI</span>
+              <h3>Cổ Việt — Tràng Tiền</h3>
+              <p>48 Tràng Tiền, Hoàn Kiếm, Hà Nội</p>
+              <p class="contact-store-card__hours">Giờ mở cửa: 7:00 – 21:30</p>
+              <a href="./nhan-tai-cua-hang.html" class="contact-store-card__btn">Xem đường đi</a>
+            </article>
+            <article class="contact-store-card">
+              <span class="contact-store-card__eyebrow">02 · TP. HỒ CHÍ MINH</span>
+              <h3>Cổ Việt — Pasteur</h3>
+              <p>128 Pasteur, Quận 1, TP.HCM</p>
+              <p class="contact-store-card__hours">Giờ mở cửa: 7:00 – 21:30</p>
+              <a href="./nhan-tai-cua-hang.html" class="contact-store-card__btn">Xem đường đi</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- BANNER ĐỎ CUỐI TRANG: MỘT CHIẾC BÁNH, MỘT CUỘC HẸN -->
+      <section class="contact-cta-band">
+        <div class="cv-container">
+          <div class="contact-cta-banner">
+            <h2>MỘT CHIẾC BÁNH, MỘT CUỘC HẸN.</h2>
+            <p>Cổ Việt hẹn gặp bạn trong những khoảnh khắc thật đời thường.</p>
+            <a href="./san-pham.html" class="contact-cta-banner__btn">Khám phá những vị bánh</a>
+          </div>
+        </div>
+      </section>
     </main>
 
     <div id="site-footer-mount"></div>
